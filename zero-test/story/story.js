@@ -2,7 +2,7 @@
 // 用法：Story.play('c1s1', { name: '主角名字', base: '../', onDone() {} })
 //       Story.video('../video/c1_drama.mp4', onDone)
 (function () {
-  const NAMES = { hero: null, zero: '零', he: '小禾', doc: '博士', radio: '收音機', gen: '？？？', zhou: '老周', zhen: '阿珍', yeh: '葉醫生', kai: '阿凱', zs: '零（小聲）', clerk: '殭屍店員', hound: '機械獵犬' };
+  const NAMES = { hero: null, zero: '零', he: '小禾', doc: '博士', radio: '收音機', gen: '？？？', zhou: '老周', zhen: '阿珍', yeh: '葉醫生', kai: '阿凱', crew: '車隊的人', zs: '零（小聲）', clerk: '殭屍店員', hound: '機械獵犬' };
   const PORTRAIT = { zero: e => `img/story/p_zero_${e || 'n'}.webp`, he: e => `img/story/p_he_${e || 'cold'}.webp`, hero: e => `img/face${e || 0}.webp`, doc: () => 'img/story/p_doc.webp', clerk: () => 'img/e_clerk.webp', hound: () => 'img/e_wolf.webp', zhou: () => 'img/story/p_zhou.webp', zhen: () => 'img/story/p_zhen.webp', yeh: () => 'img/story/p_yeh.webp', kai: () => 'img/story/p_kai.webp' };
   const SIDE = { yeh: 'R', kai: 'R', hero: 'L', zero: 'R', he: 'R', doc: 'R', radio: 'R', zhou: 'R', zhen: 'R', clerk: 'R', hound: 'R' };
   const css = `
@@ -26,6 +26,7 @@
   #sty .nm.he{background:#ffb35c}#sty .nm.hero{background:#e8edf2}#sty .nm.doc{background:#c9b48a}#sty .nm.radio{background:#8a949e}#sty .nm.gen{background:#ff2d3c;color:#fff}#sty .nm.zhou{background:#b8c98a}#sty .nm.zhen{background:#e9b1cf}#sty .nm.zs{background:rgba(63,240,255,.45);color:#dffcff}#sty .nm.clerk,#sty .nm.hound{background:#ff2d3c;color:#fff}#sty .pt.clerk,#sty .pt.hound{border-color:#ff2d3c;object-fit:contain;background:#1a0b0d}
   #sty .tb.gl{animation:stygl .18s steps(2) 6;color:#ff8a8a;text-shadow:2px 0 #3ff0ff,-2px 0 #ff2d3c}
   @keyframes stygl{50%{transform:translate(3px,-2px) skewX(-6deg)}}
+  #sty .loc{position:absolute;left:30px;right:30px;top:34%;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;pointer-events:none;z-index:3}#sty .loc.on{opacity:1;transform:none}#sty .loc b{display:inline-block;padding:12px 26px;border-top:2px solid #3ff0ff;border-bottom:2px solid #3ff0ff;background:rgba(3,14,20,.82);color:#e8fdff;font:900 26px sans-serif;letter-spacing:3px;text-shadow:0 0 12px rgba(63,240,255,.6)}#sty .loc.big b{font-size:34px;padding:18px 34px}   /* 2026-11-29 地點卡、章節卡 */
   #sty .tb.narr{border-color:rgba(255,255,255,.12);color:#c8d2da;font-style:italic;font-size:23px}
   #sty .tb.sys{border-color:#3ff0ff;background:rgba(3,30,38,.92);color:#bff8ff;font-weight:700;font-size:23px;box-shadow:0 0 24px rgba(63,240,255,.35)}
   #sty .nx{position:absolute;right:20px;bottom:12px;color:#3ff0ff;font-size:18px;animation:styb 1s infinite}
@@ -119,7 +120,7 @@
       const ptL = el('img', 'pt L'), ptR = el('img', 'pt R');
       ptL.onerror = ptR.onerror = function () { this.style.visibility = 'hidden'; };
       const ttl = el('div', 'ttl'); ttl.textContent = sc.title ? '— ' + sc.title + ' —' : '';
-      const ph = el('div', 'ph'); const pop = el('div', 'pop');
+      const ph = el('div', 'ph'); const pop = el('div', 'pop'); const loc = el('div', 'loc');
       const tb = el('div', 'tb'), nm = el('div', 'nm', tb), tx = el('div', '', tb), nx = el('div', 'nx', tb); nx.textContent = '▼';
       const top = el('div', 'top'), bAuto = el('button', Story.auto ? 'on' : '', top), bFast = Story.fastBtn(top, () => { if (audio) audio.playbackRate = Story.sp(); }), bSkip = el('button', '', top);
       bAuto.textContent = '自動'; bSkip.textContent = '跳過 ▶▶';
@@ -150,7 +151,8 @@
           pop.querySelector('b').textContent = L.popT || ''; pop.className = 'pop on' + (L.popW ? ' w' : ''); } else { pop.classList.remove('on'); pop.dataset.src = ''; }   // 中間放大的圖（資源／小插圖）
         if (L.shake) { box.classList.remove('shk'); void box.offsetWidth; box.classList.add('shk'); }
         full = L.t.replace(/\{名字\}/g, name);
-        tb.className = 'tb' + (L.w === 'narr' ? ' narr' : L.w === 'sys' ? ' sys' : '') + (L.glitch ? ' gl' : '');
+        tb.className = 'tb' + (L.w === 'narr' ? ' narr' : (L.w === 'sys' || L.w === 'card') ? ' sys' : '') + (L.glitch ? ' gl' : '');
+        if (L.w === 'loc') { loc.innerHTML = '<b></b>'; loc.querySelector('b').textContent = full; loc.className = 'loc on' + (L.big ? ' big' : ''); } else loc.classList.remove('on');   // 2026-11-29 地點卡：畫面中間一行，1.5 秒自動往下
         if (L.ark) { try { o.onArk && o.onArk(); } catch (e) {} }
         const who = L.w;
         if (NAMES.hasOwnProperty(who)) { nm.style.display = ''; nm.className = 'nm ' + who; nm.textContent = who === 'hero' ? name : NAMES[who]; } else nm.style.display = 'none';
@@ -159,8 +161,9 @@
         [ptL, ptR].forEach(p => p.classList.remove('on'));
         if (side && src) { const p = side === 'L' ? ptL : ptR; p.style.visibility = ''; if (p.dataset.src !== src) { p.src = base + src; p.dataset.src = src; } p.className = 'pt ' + side + ' ' + who + ' on'; }
         // 手機通知
+        if (L.w === 'loc') { tb.style.visibility = 'hidden'; clearInterval(typing); typing = null; stopAudio(); clearTimeout(autoT); autoT = setTimeout(next, (L.big ? 2000 : 1500) / Story.sp()); return; }
         if (L.phone) { ph.innerHTML = `<small>${L.phoneT || '◈ 零・收到訊息'}</small>`; ph.appendChild(document.createTextNode(full)); ph.classList.add('on'); tb.style.visibility = 'hidden'; } else { ph.classList.remove('on'); tb.style.visibility = ''; }
-        if (L.end) { endEl.innerHTML = (o.endHtml || '<b>第零章</b><i>一切從零開始　完</i><small style="margin-top:34px;color:#9aa6b2;font-size:18px;letter-spacing:3px">下一章　一號廢域：難民營</small>'); endEl.classList.add('on'); tb.style.visibility = 'hidden'; ptL.classList.remove('on'); ptR.classList.remove('on'); }
+        if (L.end) { endEl.innerHTML = (L.endHtml || o.endHtml || '<b>第零章</b><i>一切從零開始　完</i><small style="margin-top:34px;color:#9aa6b2;font-size:18px;letter-spacing:3px">下一章　一號廢域：難民營</small>'); endEl.classList.add('on'); tb.style.visibility = 'hidden'; ptL.classList.remove('on'); ptR.classList.remove('on'); }
         // 打字效果
         clearInterval(typing); let k = 0; tx.textContent = ''; nx.style.visibility = 'hidden';
         typing = setInterval(() => { k += 2 * Story.sp(); tx.textContent = full.slice(0, k); if (k >= full.length) { clearInterval(typing); typing = null; nx.style.visibility = ''; } }, 28);
