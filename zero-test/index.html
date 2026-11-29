@@ -311,12 +311,12 @@
   <div id="toast"></div>
 </div>
 
-<script src="i18n.js?v=11291718"></script>
-<script src="story/ch1.js?v=11291718"></script>
-<script src="story/intro.js?v=11291718"></script>
-<script src="story/story.js?v=11291718"></script>
-<script src="gear.js?v=11291718"></script>
-<script src="wide.js?v=11291718"></script>
+<script src="i18n.js?v=11292040"></script>
+<script src="story/ch1.js?v=11292040"></script>
+<script src="story/intro.js?v=11292040"></script>
+<script src="story/story.js?v=11292040"></script>
+<script src="gear.js?v=11292040"></script>
+<script src="wide.js?v=11292040"></script>
 <script>
 // ═══ 畫面縮放：540×960 等比放大，置中 ═══
 const stage = document.getElementById('stage');
@@ -344,6 +344,8 @@ function newSave() {
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+// 2026-11-29 正式版換成新故事：11/25 舊正式版的存檔（沒有 c0v）先備份起來，從新故事開始
+if (S && S.v === 1 && !S.c0v && KEY === 'zw-save-v1') { try { localStorage.setItem('zw-save-v1-1125', JSON.stringify(S)); } catch (e) {} S = null; setTimeout(() => { try { toast('遊戲改版成新故事了！舊進度已經備份，從頭開始。', 4000); } catch (e) {} }, 2500); }
 if (!S || S.v !== 1) S = newSave();
 ZW_GEAR.ensure(S);   // 隊伍等級＋裝備（舊存檔自動補上）
 S.dev = Object.assign({ food: 0, scrap: 0, oil: 0, power: 0 }, S.dev || {}); if (S.res.power == null) S.res.power = 60; if (!S.devTs) S.devTs = NOW(); if (S.pedalSeen == null) S.pedalSeen = (S.stats && S.stats.clears) || 0;   // 2026-11-26 設備＝機器人（舊存檔補上）
@@ -1221,9 +1223,9 @@ if (window.ZW_WIDE) {
   setInterval(wideTick, 1000); wideTick();
 }
 </script>
-<script src="extras.js?v=11291718"></script>
-<script src="team.js?v=11291718"></script>
-<script src="puzzle.js?v=11291718"></script>
+<script src="extras.js?v=11292040"></script>
+<script src="team.js?v=11292040"></script>
+<script src="puzzle.js?v=11292040"></script>
 <script>   // 2026-11-26 拼圖試玩：網址加 ?puzzle=3（3～6）直接打開合成拼圖，不影響存檔
 (() => { const m = location.search.match(/[?&]puzzle=([3-6])/); if (!m) return;
   const go = n => Puzzle.open({ img: 'img/v1.webp', size: n, title: '合成：三輪車', onDone: r => { toast('合成成功！用了 ' + r.moves + ' 步', 2400); setTimeout(() => go(Math.min(6, n + 1)), 2500); }, onCancel: () => toast('離開拼圖') });
@@ -1344,7 +1346,7 @@ if (ACCOUNT_ON && FIREBASE_CONFIG) {
   window.zwA2hsManual = function () {
     track('a2hs_manual', { kind: kind, standalone: standalone });
     if (standalone) {
-      showHelp('<h3>你現在是從主畫面的捷徑打開的</h3><ol><li>用手機的瀏覽器（Chrome 或 Safari）打開<br><b>talkmakesgames.github.io/zero-test/</b></li><li>在那裡再按一次「📲 加到主畫面」</li></ol><p style="font-size:14px;opacity:.7;margin:12px 0 0">如果主畫面已經有「廢域方舟」，就不用再加了</p>');
+      showHelp('<h3>你現在是從主畫面的捷徑打開的</h3><ol><li>用手機的瀏覽器（Chrome 或 Safari）打開<br><b>talkmakesgames.github.io/zero/</b></li><li>在那裡再按一次「📲 加到主畫面」</li></ol><p style="font-size:14px;opacity:.7;margin:12px 0 0">如果主畫面已經有「廢域方舟」，就不用再加了</p>');
       return;
     }
     if (!kind) kind = 'android';

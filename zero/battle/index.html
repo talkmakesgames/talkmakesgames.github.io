@@ -10,19 +10,24 @@
 <title>零號廢域｜試玩原型</title>
 <style>
 html,body{margin:0;height:100%;background:#05070b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-canvas{display:block;margin:0 auto;touch-action:none}
+canvas{display:block;margin:0 auto;touch-action:none;position:relative;z-index:1}
 </style>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="動嘴做遊戲">
+<meta name="apple-mobile-web-app-title" content="廢域方舟">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#1a1d2e">
+<meta name="theme-color" content="#05070b">
 </head>
 <body>
 <canvas id="c"></canvas>
+<script src="../i18n.js?v=11292037"></script>
+<script src="../story/ch1.js?v=11292037"></script>
+<script src="../story/story.js?v=11292037"></script>
+<script src="../gear.js?v=11292037"></script>
+<script src="../wide.js?v=11292037"></script>
 <script>
 "use strict";
 // ═══════════════ 零號廢域：戰鬥原型（回合制轉珠合成） ═══════════════
@@ -57,11 +62,18 @@ const HERO = { x: 70, y: 470 };
 const CYAN = '#3ff0ff', RED = '#ff2d3c';
 // ── 正式關卡（?stage=1～11）：讀遊戲存檔；沒有 stage 參數＝試玩（247 天後、第 6 階青晶房車）──
 const STAGE = +((location.search.match(/[?&]stage=(\d+)/) || [])[1] || 0);
-const SAVE_KEY = 'zw-save-v1';
+const OS = STAGE ? (STAGE <= 7 ? [0, 1, 3, 4, 5, 8, 9, 10][STAGE] : 100 + STAGE - 7) : 0;   // 2026-11-28 第一章（第 8～17 關）→ 規則編號 101～110   // 2026-11-28 第零章 10 關併成 7 關：新關卡 → 原本的規則／劇情編號
+const SAVE_KEY = /zero-test/.test(location.pathname) ? 'zw-save-test' : 'zw-save-v1';
 let SV = null;
 if (STAGE) { try { SV = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) {} if (!SV) location.href = '../'; }
-const TIER = SV ? Math.min(SV.tier || 1, 3) : 6, SUB = SV ? (SV.sub || 0) : 0;
-const VEH_NAMES = ['廢鐵三輪貨車', '改裝邊車機車', '鐵網皮卡', '越野房車', '裝甲房車', '青晶房車', '履帶堡壘', '末日堡壘', '方舟'];
+const OT = !STAGE && /[?&]ot=1/.test(location.search);
+const BOSS_IMG = OS === 101 ? '../img/e_hemech.webp' : OS === 105 ? '../img/e_horde.webp' : OS === 110 ? '../img/e_titan.webp' : OS === 5 ? '../img/e_clerk.webp' : OS === 10 ? '../img/e_wolf.webp' : '';   // 2026-11-28 第零章：第 5 關殭屍店員、第 10 關機械獵犬
+const DS = STAGE ? 0.03 : 1, HPK = STAGE ? 0.48 : 1;   // HPK：2026-11-28 新連擊規則（倍率比較平緩）→ 敵人血量跟著調低
+//   // 2026-11-28 正式關卡數字縮小約 33 倍（前期傷害幾十到幾百）；試玩維持大數字   // 加班模式：每天同一個盤面、無限波次、能力統一
+const OT_DAY = (d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)(new Date()), OT_SEED = +OT_DAY.replace(/-/g, '') % 100000;
+const GE = (STAGE && SV && window.ZW_GEAR) ? ZW_GEAR.eff(SV) : { atk: 1, hp: 1, emp: 1, energy: 1, start: 0, crit: 0, critDmg: 1, dogScrap: 20, he: 1, synth: 0.1 };   // 隊伍等級＋裝備的加成
+const TIER = OT ? 3 : SV ? Math.min(SV.tier || 1, 3) : 6, SUB = SV ? (SV.sub || 0) : 0;
+const VEH_NAMES = ['廢鐵三輪車', '使命必達小貨車', '露營房車', '越野房車', '裝甲房車', '青晶房車', '履帶堡壘', '末日堡壘', '方舟'];
 const SLOTS = ({ 1: [0], 2: [0, 1], 3: [0, 1, 2] })[TIER] || [0, 1, 2];   // 這台車裝了哪些武器（0 閃電、1 火焰、2 機槍）；沒裝的顏色只有主角的弱攻擊
 const TURRET_AT = { 1: [[0.20, 0.07]], 2: [[0.20, 0.06], [0.47, 0.30]], 3: [[0.17, 0.07], [0.30, 0.07], [0.43, 0.07]], 6: [[0.22, 0.09], [0.50, 0.09], [0.76, 0.09]] };
 const RV_W = { 1: 230, 2: 250, 3: 290, 6: 300 };
@@ -78,13 +90,17 @@ for (const [k, src] of Object.entries(ASSETS)) {
     if (k === 'rv') setRV(im);
   };
   if (k === 'rv' && TIER !== 6) continue;   // 正式關卡用存檔裡的載具圖
+  if (k === 'boss' && BOSS_IMG) continue;
   im.src = src;
 }
 function setRV(im) { IMG.rv = im; const w = RV_W[TIER] || 300; RV.w = w; RV.x = 104 + (300 - w) / 2; RV.h = Math.round(w * im.height / im.width); RV.y = 388 - RV.h; }
-if (TIER !== 6) { const im = new Image(); im.onload = () => setRV(im); im.src = '../img/v' + TIER + '.webp'; }
+const BIKE = !!(STAGE && SV && !(SV.flags && SV.flags.trike));   // 還沒合成三輪車＝騎腳踏車
+if (TIER !== 6) { const im = new Image(); im.onload = () => setRV(im); im.src = '../img/v' + (BIKE ? 0 : TIER) + '.webp'; }
+{ const im = new Image(); im.onload = () => { IMG.drone = im; TINT.drone_w = tintCanvas(im, 'rgba(255,255,255,0.8)'); TINT.drone_c = tintCanvas(im, 'rgba(63,240,255,0.9)'); }; im.src = '../img/e_drone.webp'; }   // 2026-11-28 一號廢域：紅眼偵察無人機
+if (BOSS_IMG) { const im = new Image(); im.onload = () => { IMG.boss = im; TINT.boss_w = tintCanvas(im, 'rgba(255,255,255,0.8)'); TINT.boss_c = tintCanvas(im, 'rgba(63,240,255,0.9)'); }; im.src = BOSS_IMG; }
 const SPRITE_ON = Object.keys(ASSETS).length > 0;
 // 動畫幀：敵人 8 格（0-3 待機／走路循環，4-7 攻擊），主角合成 12 格（0-7 伸手到蓄力、8-11 推出光球）
-const EANIM = { zombie: 'za', dasher: 'da', heavy: 'va', boss: 'ba' };
+const EANIM = { zombie: 'za', dasher: 'da', heavy: 'va', boss: BOSS_IMG ? 'nb' : 'ba' };
 const FPS_ANIM = 15;
 function enemyFrame(e) {
   const pre = EANIM[e.k]; if (!IMG[pre + '0']) return null;
@@ -105,29 +121,70 @@ const TYPES = [
   { name: '燃料', fx: '火焰砲', color: '#ff5240', dark: '#5a1410' },
   { name: '彈藥', fx: '機槍', color: '#ffd23f', dark: '#5a4608' },
   { name: '鋼鐵', fx: '修補', color: '#a9b3bd', dark: '#2c3238' },
-  { name: '能量', fx: 'AI 充能', color: '#b46bff', dark: '#33155a' },
+  { name: '充能', fx: '零的大招充能', color: '#b46bff', dark: '#33155a' },   // 2026-11-28 改名：避免跟青晶核心（AI 能量）搞混
 ];
 
 const KINDS = {
   zombie: { name: '機械殭屍', hp: 11500, cd: 2, atk: 900, s: 1.0 },
   dasher: { name: '衝刺型', hp: 6200, cd: 1, atk: 600, s: 0.9 },
   heavy: { name: '重裝型', hp: 26000, cd: 3, atk: 1600, s: 1.15 },
+  drone: { name: '偵察無人機', hp: 5200, cd: 1, atk: 430, s: 0.9 },   // 2026-11-28 一號廢域
   boss: { name: '巨型機甲', hp: 125000, cd: 3, atk: 2200, s: 1.0 },
 };
+if (OS === 5) KINDS.boss = { name: '殭屍店員', hp: 36000, cd: 2, atk: 1200, s: 1.0 };
+if (OS === 101) KINDS.boss = { name: '小禾的改裝機', hp: 34000, cd: 2, atk: 700, s: 0.9 };   // 2026-11-28 第一章
+if (OS === 105) KINDS.boss = { name: '屍群首領', hp: 62000, cd: 3, atk: 1500, s: 1.0 };
+if (OS === 110) KINDS.boss = { name: '屍潮巨獸', hp: 105000, cd: 3, atk: 1800, s: 1.05 };
+if (OS === 10) KINDS.boss = { name: '機械獵犬', hp: 95000, cd: 2, atk: 2100, s: 1.0 };
 // 試玩版（247 天後、第 6 階青晶房車）：主角傷害 ×POW；第一波血量打折，讓新手先覺得自己很強
 // 從遊戲流程進來（?trial=1）：結算按鈕變「繼續」，回到遊戲（解說影片 A）
 const TRIAL_FLOW = /[?&]trial=1/.test(location.search);
-const POW = STAGE ? Math.round(100 * (1 + 0.08 * SUB) * (1 + 0.05 * (TIER - 1))) : 120;
-const ARMOR0 = STAGE ? Math.round(5000 * (1 + 0.15 * (TIER - 1)) * (1 + 0.1 * SUB)) : 14000;
+const POW = OT ? 112 : STAGE ? (3 * (1 + 0.08 * SUB) * (1 + 0.05 * (TIER - 1)) * GE.atk) : 120;
+const ARMOR0 = OT ? 7000 : STAGE ? Math.round(150 * (1 + 0.15 * (TIER - 1)) * (1 + 0.1 * SUB) * GE.hp) : 14000;
 const WAVE_HP = [0.75, 1, 1.05, 1];
-const STAGE_HP = 0.62 + 0.03 * (STAGE - 1), ATK_MUL = STAGE ? 0.45 + 0.04 * (STAGE - 1) : 1;
-const STAGE_WAVES = {   // 零號廢域 10 關＋第 11 關頭目
-  1: [['zombie', 'zombie', 'zombie']], 2: [['zombie', 'dasher'], ['zombie', 'zombie']], 3: [['zombie', 'dasher', 'zombie'], ['dasher', 'dasher']],
-  4: [['zombie', 'zombie', 'dasher'], ['heavy']], 5: [['dasher', 'zombie', 'dasher'], ['zombie', 'heavy']], 6: [['zombie', 'heavy', 'zombie'], ['dasher', 'dasher', 'zombie']],
-  7: [['heavy', 'dasher'], ['zombie', 'heavy', 'zombie']], 8: [['dasher', 'zombie', 'dasher', 'zombie'], ['heavy', 'heavy']],
-  9: [['zombie', 'heavy', 'dasher'], ['heavy', 'zombie', 'heavy']], 10: [['dasher', 'heavy', 'zombie'], ['heavy', 'zombie', 'heavy']],
-  11: [['zombie', 'dasher'], ['boss']],
+const CH1_HP = [1.0, 1.2, 1.3, 1.4, 1.3, 1.5, 1.6, 1.65, 1.7, 1.45], CH1_ATK = [0.55, 0.7, 0.75, 0.8, 0.78, 0.85, 0.88, 0.9, 0.9, 0.85];   // 2026-11-28 第一章 10 關
+const SL = OS;   // 2026-11-28 7 關：規則用原本的編號   // 2026-11-28 第零章 10 關，規則直接用關卡編號   // 2026-11-26 新增 1-1 肚子餓：1-1、1-2 用同一套規則，後面的關卡往後移一關（SL＝原本的關卡規則編號）
+const STAGE_HP = [0, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.9, 1.0][SL] || CH1_HP[SL - 101] || 1, ATK_MUL = STAGE ? ([0, 0.35, 0.4, 0.45, 0.5, 0.42, 0.6, 0.65, 0.7, 0.65, 0.5][SL] || CH1_ATK[SL - 101] || 1) : 1;   // 第一章：1-3 追逐打得最兇
+const SCODE = n => (n <= 7 ? '0-' : '1-') + (n <= 7 ? n : n - 7);   // 2026-11-28 使用者：關卡編號 0-1～0-7、1-1～1-10
+const ZN = STAGE > 7 ? 17 : 7;   // 2026-11-28 章末頭目：第零章第 7 關、第一章第 17 關   // 2026-11-28 改 7 關（第 4 關中頭目、第 7 關大頭目）   // 第零章（零號廢域）：10 關，第 5 關中型頭目、第 10 關大頭目
+const STAGE_WAVES = {   // 2026-11-28 第零章：小關 1 波、第 5 關 2 波、第 10 關 3 波
+  1: [['zombie', 'zombie', 'zombie']],
+  2: [['zombie', 'dasher']],
+  3: [['zombie', 'dasher'], ['zombie', 'dasher', 'zombie']],   // 新第 2 關（彎腰＋當機）2 波
+  4: [['dasher', 'zombie', 'dasher']],
+  5: [['zombie', 'zombie'], ['boss']],
+  6: [['zombie', 'heavy']],
+  7: [['dasher', 'dasher', 'zombie']],
+  8: [['zombie', 'heavy', 'dasher']],
+  9: [['dasher', 'dasher', 'zombie'], ['heavy', 'dasher', 'zombie', 'dasher']],   // 新第 6 關（狗叫聲＋煙）2 波
+  10: [['zombie', 'dasher'], ['heavy', 'dasher'], ['boss']],
+  // 2026-11-28 第一章：小關 2 波、第 5 關（105）中型頭目、第 10 關（110）屍潮防守 4 波
+  101: [['boss']],   // 2026-11-28 使用者：第一章第 1 關只打小禾的改裝機
+  102: [['zombie', 'drone', 'zombie'], ['dasher', 'heavy']],
+  103: [['zombie', 'zombie', 'dasher'], ['heavy', 'dasher', 'zombie']],
+  104: [['drone', 'dasher', 'drone'], ['heavy', 'zombie', 'heavy']],
+  105: [['zombie', 'dasher', 'zombie'], ['heavy', 'dasher'], ['boss']],
+  106: [['zombie', 'heavy', 'drone'], ['heavy', 'drone', 'zombie', 'dasher']],
+  107: [['dasher', 'zombie', 'dasher'], ['heavy', 'heavy', 'zombie']],
+  108: [['zombie', 'drone', 'dasher', 'drone'], ['heavy', 'dasher', 'heavy']],
+  109: [['heavy', 'dasher', 'zombie'], ['heavy', 'heavy', 'dasher', 'zombie']],
+  110: [['zombie', 'drone', 'zombie', 'dasher'], ['heavy', 'drone', 'zombie', 'heavy'], ['drone', 'dasher', 'heavy', 'zombie', 'drone'], ['boss', 'heavy']],
 };
+const CHASE = 0;          // 追逐：撐過 6 回合就到地下入口
+const DOG_ON = STAGE >= 8;   // 2026-11-28 鐵鏽（第零章最後淨化）第一章起上場：點頭像擋一次小攻擊、每關多撿廢鐵                  // 鐵鏽（1-2 之後加入）：每關多撿零件、擋一次小攻擊
+const HE_ON = STAGE >= 9;   // 2026-11-28 第一章第 2 關起：小禾的改裝                     // 2026-11-26 第一章 v2：小禾搬到第二章（之後第二章再打開）
+const RUST_ON = false;               // 頭目會把零件鏽掉
+const RUST = 9;                             // 鏽塊的零件種類（不會被合成）
+const C1 = () => window.STORY_C1 || { battle: {}, scenes: {} };
+const CLEARED0 = (SV && SV.cleared && SV.cleared.zero) || 0;
+const EMP_ON = true;   // 2026-11-28 使用者：零的大招第 1 關就能用
+function sayV(key) {   // 有配音的戰鬥台詞（第一章）
+  const L = C1().battle[key]; if (!L) return;
+  if (L.w === 'he') { G.heLine = L.t; G.heLineT = 2.8; G.ai.lineT = 0; } else say(L.t);
+  try { const a = new Audio('../' + L.v); a.volume = 0.9; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+}
+const ICON = {};
+if (STAGE) for (const [k, src] of [['dog', '../img/story/i_dog.webp'], ['he', '../img/story/p_he_cold.webp'], ['he2', '../img/story/p_he_smile.webp']]) { const im = new Image(); im.onload = () => { ICON[k] = im; }; im.src = src; }
 // 大數字：一萬以下照寫（9,850），一萬以上用「萬」（12.5萬）
 function fmt(n) { n = Math.round(n); const a = Math.abs(n); if (a >= 10000) return (n / 10000).toFixed(a >= 1000000 ? 0 : 1).replace(/\.0$/, '') + '萬'; return n.toLocaleString(); }
 const WAVES_TRIAL = [
@@ -136,20 +193,23 @@ const WAVES_TRIAL = [
   ['heavy', 'zombie', 'dasher', 'zombie', 'heavy'],
   ['boss'],
 ];
-const WAVES = STAGE ? STAGE_WAVES[STAGE] : WAVES_TRIAL;
-const LAST = () => G.wave >= WAVES.length - 1;
-const BOSS_WAVE = () => WAVES[G.wave] && WAVES[G.wave].includes('boss');
+const WAVES = STAGE ? STAGE_WAVES[SL] : WAVES_TRIAL;
+const LAST = () => !CHASE && !OT && G.wave >= WAVES.length - 1;
+const OT_POOL = ['zombie', 'dasher', 'zombie', 'heavy', 'dasher', 'heavy'];
+function otWave(n) { const k = Math.min(5, 2 + Math.floor(n / 2)), out = []; for (let i = 0; i < k; i++) out.push(OT_POOL[(n * 3 + i * 5) % Math.min(OT_POOL.length, 2 + n)]); return out; }
+const BOSS_WAVE = () => !OT && WAVES[G.wave] && WAVES[G.wave].includes('boss');
 const CARDS = [
   { id: 'light', t: '閃電砲強化', d: '閃電砲傷害 +30%' },
   { id: 'burn', t: '燃燒彈', d: '火焰砲附加燃燒\n敵人每回合再受傷' },
   { id: 'time', t: '神經加速', d: '轉珠時間 +1 秒' },
-  { id: 'armor', t: '加厚裝甲', d: '房車裝甲上限 +2,000\n並且補滿' },
+  { id: 'armor', t: '加厚裝甲', d: `車子裝甲上限 +${Math.round(2000 * DS).toLocaleString()}
+並且補滿` },
   { id: 'plus', t: '精密合成', d: '高級零件門檻\n從 5 個降為 4 個' },
   { id: 'energy', t: 'AI 超頻', d: 'AI 充能速度 +50%' },
   { id: 'steel', t: '鋼鐵尖刺', d: '鋼鐵零件也會\n造成少量傷害' },
 ];
 const AI_LINES = {
-  start: STAGE ? ['出發。別把車弄壞，零件很貴。', '敵人接近。建議你動手，而不是發呆。'] : ['第 247 天。你的手速總算能看了。', '敵人接近。青晶房車全武裝，別浪費。'],
+  start: OT ? ['加班開始。我不支付加班費。', '今天的盤面跟所有人一樣。輸了不能怪運氣。'] : ({ 1: ['先打倒前面的，才有廢鐵。'], 2: ['廢鐵越多，機器人越多。'], 3: ['三隻。排好再消。'], 4: ['腳踏車在前面。先清路。'], 5: ['她還在上班。別跟她客氣。'], 6: ['收費亭。這次不用付錢。'], 7: ['狗叫聲越來越近。快一點。'], 8: ['那台小貨車，引擎還是好的。'], 9: ['煙在東邊。清掉擋路的。'], 10: ['牠在聞你的味道。別慌。'] })[STAGE] || ['存活機率 3%。不過你的運氣一向很差。'],
   combo: ['不錯。你的手比你的腦袋有用。', '連擊有效。繼續保持，別得意。', '這種程度……勉強及格。'],
   hurt: ['裝甲受損。我建議你認真一點。', '再被打幾下，我們就一起變廢鐵。'],
   low: ['裝甲剩 30%。我建議你認真一點。'],
@@ -157,7 +217,7 @@ const AI_LINES = {
   emp: ['過載 EMP。看好，這才叫效率。'],
   full: ['能量滿了。點我。別讓我說第二次。'],
   win: ['……你居然活下來了。數據異常。'],
-  lose: ['房車失去機能。下次記得先動腦。'],
+  lose: ['車子失去機能。下次記得先動腦。'],
   wave: ['這波清除。下一波更麻煩，別鬆懈。'],
 };
 const pick = a => a[ri(a.length)];
@@ -167,7 +227,7 @@ let G;
 function newGame(s) {
   if (s != null) seed = s;
   G = {
-    state: 'title', t: 0, board: [], held: null, dragX: 0, dragY: 0, swapped: false, timer: 0, timeLimit: 6,
+    state: 'title', t: 0, board: [], held: null, dragX: 0, dragY: 0, swapped: false, timer: 0, timeLimit: CHASE ? 5 : 6,   /* 追逐：手忙腳亂，轉珠只有 5 秒 */
     wave: 0, enemies: [], armor: ARMOR0, armorMax: ARMOR0, hitstop: 0, critSfxT: 0, tutKey: '', tutPath: null, moves: 0, maxHit: 0, ptype: [0, 0, 0, 0, 0], kills: {}, energy: 0, combo: 0, maxCombo: 0, totalDmg: 0, turns: 0, parts: 0,
     queue: [], groups: [], phaseT: 0, attackIdx: 0, enemyIdx: 0,
     mods: { light: 1, burn: false, time: 0, plus: 5, energy: 1, steel: false },
@@ -176,9 +236,11 @@ function newGame(s) {
     ai: { x: SPRITE_ON ? 468 : 330, y: SPRITE_ON ? 286 : 292, ox: 0, line: '', lineT: 0, hurtMove: 0, lowSaid: false, fullSaid: false },
     turretAng: [-1.2, -1.4, -1.6], turretKick: [0, 0, 0],
     cards: null, cardT: 0, bannerText: '', bannerT: 0, bossTaunt: 0, result: null, empT: 0,
+    he: SL === 102 ? 70 : STAGE === ZN ? 100 : 0, heLine: '', heLineT: 0, dogUsed: false, dogT: 0, rustSaid: false, orb: null, firstSaid: false,
   };
   G.board = makeBoard();
 }
+function newType() { return SL === 4 && rnd() < 0.12 ? 3 : ri(5); }   // 1-4（避難所外）：灰色零件比較多，小禾比較好充能
 function makeCell(t, c, r, fromY) {
   const p = cellPos(c, r);
   return { t, plus: false, x: p.x, y: fromY != null ? fromY : p.y, vy: 0, s: 1, born: 0 };
@@ -190,7 +252,7 @@ function makeBoard() {
     b.push([]);
     for (let c = 0; c < COLS; c++) {
       let t;
-      do { t = ri(5); } while ((c >= 2 && b[r][c - 1].t === t && b[r][c - 2].t === t) || (r >= 2 && b[r - 1][c].t === t && b[r - 2][c].t === t));
+      do { t = newType(); } while ((c >= 2 && b[r][c - 1].t === t && b[r][c - 2].t === t) || (r >= 2 && b[r - 1][c].t === t && b[r - 2][c].t === t));
       b[r].push(makeCell(t, c, r));
     }
   }
@@ -201,11 +263,11 @@ function makeBoard() {
 function findGroups(b) {
   const mark = [...Array(ROWS)].map(() => Array(COLS).fill(false));
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS - 2; c++) {
-    const a = b[r][c]; if (!a) continue;
+    const a = b[r][c]; if (!a || a.t === RUST) continue;
     if (b[r][c + 1] && b[r][c + 2] && b[r][c + 1].t === a.t && b[r][c + 2].t === a.t) { mark[r][c] = mark[r][c + 1] = mark[r][c + 2] = true; }
   }
   for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS - 2; r++) {
-    const a = b[r][c]; if (!a) continue;
+    const a = b[r][c]; if (!a || a.t === RUST) continue;
     if (b[r + 1][c] && b[r + 2][c] && b[r + 1][c].t === a.t && b[r + 2][c].t === a.t) { mark[r][c] = mark[r + 1][c] = mark[r + 2][c] = true; }
   }
   const seen = [...Array(ROWS)].map(() => Array(COLS).fill(false)), groups = [];
@@ -311,15 +373,16 @@ function drawMusicBtn() {
 
 // ── 波次 ──
 function spawnWave() {
-  const list = WAVES[G.wave], n = list.length, sc = STAGE ? STAGE_HP * (1 + 0.1 * G.wave) : (1 + 0.12 * G.wave) * WAVE_HP[G.wave], bsc = STAGE ? 0.55 : 1;
+  const list = OT ? otWave(G.wave) : WAVES[G.wave], n = list.length, sc = OT ? 0.55 * (1 + 0.22 * G.wave) : STAGE ? STAGE_HP * (1 + 0.1 * G.wave) : (1 + 0.12 * G.wave) * WAVE_HP[G.wave], bsc = STAGE ? 0.41 * (TIER === 1 ? 0.86 : 1) * (STAGE === ZN ? Math.pow(0.88, Math.min(2, (SV && SV.bossFails) || 0)) : 1) : 1;
   G.enemies = list.map((k, i) => {
     const K = KINDS[k], boss = k === 'boss';
-    const x = boss ? W / 2 : lerp(80, W - 80, n === 1 ? 0.5 : i / (n - 1));
+    const x = boss ? W / 2 : lerp(80, W - 112, n === 1 ? 0.5 : i / (n - 1));
     const y = boss ? (SPRITE_ON ? 228 : 185) : 150 + ((i % 2) ? 60 : 0) + (k === 'heavy' ? -10 : 0) + (k === 'dasher' ? 20 : 0);
-    return { k, K, hp: Math.round(K.hp * (boss ? bsc : sc)), maxHp: Math.round(K.hp * (boss ? bsc : sc)), cd: K.cd, cdMax: K.cd, atk: Math.round(K.atk * ATK_MUL),
-      x, y: -120 - i * 30, tx: x, ty: y, hit: 0, dead: false, dieT: 0, stun: false, burn: 0, lunge: 0, enraged: false, bob: rnd() * 6 };
+    return { k, K, hp: Math.round(K.hp * DS * HPK * (boss ? bsc : sc)), maxHp: Math.round(K.hp * DS * HPK * (boss ? bsc : sc)), cd: (boss && RUST_ON) ? 1 : K.cd, cdMax: K.cd, atk: Math.round(K.atk * DS * ATK_MUL * (OT ? 0.55 + 0.07 * G.wave : 1)),
+      x, y: -120 - i * 30, tx: x, ty: y, hit: 0, dead: false, dieT: 0, stun: false, burn: 0, lunge: 0, enraged: false, bob: rnd() * 6, vs: boss ? 1 : [1, 0.92, 1.07, 0.96, 1.03][i % 5] };
   });
-  G.bannerText = BOSS_WAVE() ? '⚠ 頭目來襲' : `第 ${G.wave + 1} 波`; G.bannerT = 1.6;
+  if (TRIAL_FLOW && G.wave === 1 && !G.t0b && window.Story && C1().scenes.t0b) { G.t0b = 1; setTimeout(() => { if (G.state !== 'player') return; G.energy = 100; useEMP(); setTimeout(() => { if (G.state !== 'player') return; G.state = 'story'; Story.play('t0b', { name: '我', base: '../', onDone: () => { G.state = 'player'; } }); }, 2600); }, 1900); }
+  G.bannerText = BOSS_WAVE() ? '⚠ 頭目來襲' : CHASE ? '又追上來了！' : OT ? `加班第 ${G.wave + 1} 波` : `第 ${G.wave + 1} 波`; G.bannerT = 1.6;
   if (BOSS_WAVE()) {
     G.shake = 18; SFX.boss(); G.bossTaunt = 3.2; G.ai.lineT = 0; playBGM('boss');
     setTimeout(() => say(AI_LINES.boss[0]), 1800);
@@ -330,11 +393,16 @@ function frontEnemy() {
   const a = alive(); if (!a.length) return null;
   return a.slice().sort((p, q) => q.ty - p.ty || p.tx - q.tx)[0];
 }
-function say(s) { G.ai.line = s; G.ai.lineT = 2.8; }
+function say(s) { G.ai.line = s; G.ai.lineT = 2.8; G.heLineT = 0; }
 
 // ── 主流程 ──
 function startGame() {
-  newGame(); G.state = 'intro'; G.phaseT = 0; spawnWave(); say(pick(AI_LINES.start)); playBGM('battle');
+  newGame(OT ? OT_SEED : undefined); G.state = 'intro'; G.phaseT = 0; spawnWave(); say(pick(AI_LINES.start)); playBGM('battle');
+  if (STAGE && GE.start && EMP_ON) G.energy = GE.start;
+  if (STAGE === 1) { G.bannerText = '目標：往東'; G.bannerT = 2.2; }
+  if (OS === 3) setTimeout(() => { const e = G.enemies[0]; if (e && !e.dead) { e.cyanT = 1.2; e.stun = true; G.bannerText = '……剛剛那隻，停了一下？'; G.bannerT = 1.8; } }, 1500);   // 2026-11-29 主角注意到   // 伏筆：殭屍當機、紅眼閃青光（不說破）
+  if (CHASE) { G.bannerText = `撐 ${CHASE} 回合！轉珠只有 5 秒`; G.bannerT = 2.2; setTimeout(() => say('鐵鏽能護車一次。快被打的那一回合，點牠。'), 2600); }
+  if (SL === 4) setTimeout(() => { G.heLine = '灰色的零件給我，我來改。'; G.heLineT = 3; G.ai.lineT = 0; }, 1600);
 }
 function update(dt) {
   if (G.hitstop > 0) { G.hitstop -= dt; return; }
@@ -366,7 +434,8 @@ function update(dt) {
   for (const t of G.texts) { t.t += d; t.y -= 40 * d; }
   G.texts = G.texts.filter(t => t.t < t.life);
   G.shake = Math.max(0, G.shake - dt * 40); G.flash = Math.max(0, G.flash - dt * 3);
-  G.comboShow = Math.max(0, G.comboShow - dt);
+  G.comboShow = Math.max(0, G.comboShow - dt); G.multPop = Math.max(0, (G.multPop || 0) - dt);
+  for (const e of G.enemies) { if (e.cyanT > 0) e.cyanT -= dt; if (OS === 10 && e.k === 'boss' && !e.dead && !G.houndPause && e.hp < e.maxHp / 2) { G.houndPause = 1; e.stun = true; e.cyanT = 0.8; } }   // 獵犬血量一半：停下來看主角一眼
   G.hero.poseT = Math.max(0, G.hero.poseT - d); if (G.hero.poseT <= 0) G.hero.pose = 0;
   // 主角合成動畫：in（0-7 伸手到蓄力）→ hold（連擊中，6-7 蓄力循環）→ out（8-11 推出光球）
   { const h = G.hero;
@@ -379,14 +448,15 @@ function update(dt) {
     } }
   for (const e of G.enemies) if (e.atkT != null) { e.atkT += d; if (e.atkT > 1) e.atkT = null; }
   G.hero.glow = Math.max(0, G.hero.glow - d * 1.5); G.hero.hurt = Math.max(0, G.hero.hurt - d * 2);
-  G.ai.lineT = Math.max(0, G.ai.lineT - dt); G.ai.hurtMove = Math.max(0, G.ai.hurtMove - d * 1.4);
+  G.ai.lineT = Math.max(0, G.ai.lineT - dt); G.heLineT = Math.max(0, (G.heLineT || 0) - dt); G.dogT = Math.max(0, (G.dogT || 0) - dt); G.ai.hurtMove = Math.max(0, G.ai.hurtMove - d * 1.4);
   for (let i = 0; i < 3; i++) G.turretKick[i] = Math.max(0, G.turretKick[i] - d * 6);
   G.bannerT = Math.max(0, G.bannerT - dt); G.bossTaunt = Math.max(0, G.bossTaunt - dt); G.empT = Math.max(0, G.empT - dt);
   if (G.energy >= 100 && !G.ai.fullSaid && G.state === 'player') { G.ai.fullSaid = true; say(AI_LINES.full[0]); }
 
   G.phaseT += d;
   switch (G.state) {
-    case 'intro': if (G.phaseT > 1.4) { G.state = 'player'; } break;
+    case 'intro': if (G.phaseT > 1.4) { G.state = 'player'; if (!G.tipShown && TIPS[SL] && STAGE !== ZN && !tipSeen(SL)) { G.tipShown = true; G.state = 'tip'; G.tipT = 0; } } break;
+    case 'tip': G.tipT = (G.tipT || 0) + dt; break;
     case 'drag':
       if (G.swapped) { G.timer -= dt; if (G.timer <= 0) endDrag(); }
       break;
@@ -397,6 +467,8 @@ function update(dt) {
     case 'clear':
       if (G.phaseT > 1.0) {
         if (LAST()) { finish(true); }
+        else if (SL === 1) { G.wave++; G.state = 'intro'; G.phaseT = 0; spawnWave(); if (STAGE === 1) { G.bannerText = '商場街 還有 2.7 km'; G.bannerT = 1.6; } else { G.bannerText = '商場街 還有 2.0 km'; G.bannerT = 1.6; } }   // 1-1、1-2 不抽卡
+        else if (CHASE) { G.wave = (G.wave + 1) % WAVES.length; G.state = 'intro'; G.phaseT = 0; spawnWave(); G.turns++; if (G.turns >= CHASE) finish(true); }
         else { openCards(); }
       }
       break;
@@ -445,13 +517,15 @@ function stepResolve() {
     if (G.phaseT < 0.38) return;
     const more = findGroups(G.board);
     if (more.length) { G.queue = more; G.subPhase = 'pop'; G.phaseT = 0.1; return; }
-    if (!G.groups.length) { G.state = 'enemy'; G.phaseT = 0; G.enemyIdx = 0; return; }
+    if (!G.groups.length) { if (STAGE === 1 && !G.firstSaid) { G.firstSaid = true; sayV('c1_bad'); } G.state = 'enemy'; G.phaseT = 0; G.enemyIdx = 0; return; }
     G.state = 'attack'; G.phaseT = 0; G.attackIdx = 0;
-    if (G.combo >= 3) say(pick(AI_LINES.combo));
+    if (STAGE === 1 && !G.firstSaid) { G.firstSaid = true; sayV(G.combo >= 3 ? 'c1_good' : 'c1_bad'); }
+    else if (G.combo >= 3) say(pick(AI_LINES.combo));
   }
 }
 function popGroup(g) {
-  G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); G.comboShow = 1.3;
+  G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo); G.comboShow = 1.3; G.multPop = 0.25;
+  if (G.combo === 5) { try { SFX.charge(); } catch (e) {} if (typeof VIB === 'function') VIB(40); }   // 2026-11-28 第一次連到 5：鏘＋輕震
   const T = TYPES[g.t], hand = heroHand();
   let plusAt = null;
   if (g.cells.length >= G.mods.plus) { plusAt = g.cells[Math.floor(g.cells.length / 2)]; }
@@ -463,7 +537,9 @@ function popGroup(g) {
     }
     G.fx.push({ type: 'orb', x0: p.x, y0: p.y, x1: hand.x, y1: hand.y, t: -rnd() * 0.12, dur: 0.42, color: T.color });
     G.board[r][c] = null; G.parts++;
+    if (RUST_ON && g.t === 3) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = c + dx, y = r + dy; const q = G.board[y] && G.board[y][x]; if (q && q.t === RUST) { breakRust(x, y); if (HE_ON) G.he = Math.min(100, G.he + 6); } }
   }
+  if (HE_ON && g.t === 3) { const was = G.he; G.he = Math.min(100, G.he + 9 * GE.he * g.cells.length); if (was < 100 && G.he >= 100) sayV('c1_he_ready'); }
   if (plusAt) {
     const [c, r] = plusAt; const cell = makeCell(g.t, c, r); cell.plus = true; cell.s = 1.6; G.board[r][c] = cell;
     G.fx.push({ type: 'forge', x: cellPos(c, r).x, y: cellPos(c, r).y, t: 0, dur: 0.6, color: T.color });
@@ -473,7 +549,7 @@ function popGroup(g) {
   const pose = plusAt ? 3 : G.combo >= 10 ? 2 : G.combo >= 5 ? 2 : 1;
   G.hero.pose = pose; G.hero.poseT = 0.45; G.hero.glow = Math.min(1.6, 0.5 + G.combo * 0.1);
   if (!G.hero.cast) { G.hero.cast = 'in'; G.hero.castT = 0; G.hero.castFrame = 0; }
-  if (G.combo === 10) { G.slow = 0.6; G.flash = 0.6; }
+  if (G.combo === 10) { G.slow = 0.6; G.flash = 0.6; VIB(120); }
   G.shake = Math.max(G.shake, 3 + Math.min(G.combo, 10));
   SFX.pop(G.combo); if (plusAt) SFX.charge();
 }
@@ -484,26 +560,29 @@ function gravity() {
     let k = 0;
     for (let r = ROWS - 1; r >= 0; r--) {
       if (k < col.length) G.board[r][c] = col[k++];
-      else { const nc = makeCell(ri(5), c, r, BY - CELL * (ROWS - r) * 0.9 - 30); nc.born = 0.2; G.board[r][c] = nc; }
+      else { const nc = makeCell(newType(), c, r, BY - CELL * (ROWS - r) * 0.9 - 30); nc.born = 0.2; G.board[r][c] = nc; }
     }
   }
 }
 
 // ── 攻擊 ──
 function heroHand() { return IMG.hc0 ? { x: HERO.x + 52, y: HERO.y - 112 } : IMG.ha0 ? { x: HERO.x + 36, y: HERO.y - 122 } : IMG.hero0 ? { x: HERO.x + 52, y: HERO.y - 108 } : { x: HERO.x + 34, y: HERO.y - 52 }; }
-function mult() { return 1 + 0.25 * (G.combo - 1); }
+function mult() { return STAGE ? 1 + GE.synth * G.combo : 1 + 0.25 * (G.combo - 1); }   // 2026-11-28 正式關卡：每連擊 +X%（主角合成加成 Lv.1 10% ～ Lv.5 20%）
 // 暴擊率：基本 10%，每 1 連擊 +2%（最高 60%）；暴擊傷害 ×2
-function critRate() { return Math.min(0.6, 0.10 + 0.02 * G.combo); }
+function critRate() { return Math.min(0.6, 0.10 + GE.crit + 0.02 * G.combo); }
 function hitFX(e, kind) {   // 每種武器自己的命中效果
   const x = e.x, y = e.y - 40;
   if (kind === 'light' || kind === 'emp') for (let i = 0; i < 10; i++) { const a = rnd() * Math.PI * 2, sp = 150 + rnd() * 260; G.parts_.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, life: 0.25 + rnd() * 0.2, color: rnd() < 0.5 ? '#e8ffff' : CYAN, size: 2 + rnd() * 2, rot: a, vr: 0, g: 0, spark: true }); }
   else if (kind === 'fire' || kind === 'burn') for (let i = 0; i < 12; i++) G.parts_.push({ x: x + (rnd() - 0.5) * 50, y: y + 20 - rnd() * 40, vx: (rnd() - 0.5) * 60, vy: -60 - rnd() * 120, t: 0, life: 0.5 + rnd() * 0.4, color: rnd() < 0.5 ? '#ffb347' : '#ff5a2a', size: 5 + rnd() * 6, rot: 0, vr: 0, g: -120, ember: true });
   else if (kind === 'mg') for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (rnd() - 0.5) * 2.4, sp = 160 + rnd() * 280; G.parts_.push({ x: x + (rnd() - 0.5) * 24, y: y + (rnd() - 0.5) * 24, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, life: 0.4 + rnd() * 0.3, color: rnd() < 0.5 ? '#ffe066' : '#8b939c', size: 3 + rnd() * 4, rot: rnd() * 6, vr: (rnd() - 0.5) * 20, shard: true }); }
 }
+const VIB = ms => { try { if (localStorage.getItem('zw-vib') !== '0' && navigator.vibrate) navigator.vibrate(ms); } catch (er) {} };   // 2026-11-28 手機震動（設定可關；不支援的裝置自動略過）
+let vibT = 0;
 function dealDamage(e, dmg, color, kind) {
+  if (performance.now() - vibT > 90) { vibT = performance.now(); VIB(12); }
   if (!e || e.dead) return 0;
   const crit = kind && kind !== 'burn' && kind !== 'emp' && rnd() < critRate();
-  if (crit) dmg *= 2;
+  if (crit) dmg *= 1 + (GE.critDmg || 1);   // 2026-11-27 暴擊傷害：預設 +100%（兩倍），主角和零升級會再加
   dmg = Math.round(dmg); e.hp -= dmg; e.hit = 1; G.totalDmg += dmg; if (dmg > G.maxHit) G.maxHit = dmg;
   const tier = dmg >= 10000 ? 2 : crit ? 1 : 0;
   G.texts.push({ x: e.x + (rnd() - 0.5) * 30, y: e.y - 60, s: dmg, t: 0, life: tier ? 1.15 : 0.9, color: tier === 2 ? '#ff7a2a' : crit ? '#ffe14d' : (color || '#fff'), tier, crit });
@@ -511,10 +590,11 @@ function dealDamage(e, dmg, color, kind) {
   G.hitstop = Math.max(G.hitstop, crit ? 0.07 : kind === 'burn' ? 0 : 0.025);
   if (crit) { G.shake = Math.max(G.shake, 9); if (G.t - G.critSfxT > 0.12) { G.critSfxT = G.t; SFX.crit(); } }
   if (e.hp <= 0) killEnemy(e);
-  else if (e.k === 'boss' && !e.enraged && e.hp < e.maxHp / 2) { e.enraged = true; e.cdMax = 2; e.cd = Math.min(e.cd, 2); G.bannerText = '⚠ 巨型機甲 暴走'; G.bannerT = 1.4; G.shake = 14; SFX.boss(); }
+  else if (e.k === 'boss' && !e.enraged && e.hp < e.maxHp / 2) { e.enraged = true; e.cdMax = 2; e.cd = Math.min(e.cd, 2); G.bannerText = '⚠ ' + KINDS.boss.name + ' 暴走'; G.bannerT = 1.4; G.shake = 14; SFX.boss(); }
   return dmg;
 }
 function killEnemy(e) {
+  if (e.k === 'boss') { VIB([90, 40, 220]); G.slow = Math.max(G.slow || 0, 0.3); }
   e.dead = true; e.dieT = 0; e.hp = 0; G.kills[e.k] = (G.kills[e.k] || 0) + 1; SFX.boom(); G.hitstop = Math.max(G.hitstop, e.k === 'boss' ? 0.25 : 0.06); G.shake = Math.max(G.shake, e.k === 'boss' ? 26 : 10);
   // 淨化：零件碎片
   for (let i = 0; i < (e.k === 'boss' ? 60 : 22); i++) {
@@ -556,14 +636,14 @@ function stepAttack() {
       dealDamage(f, 15 * POW * g.n * m, '#ffe066', 'mg'); SFX.mg();
     }
   } else if (g.t === 3) {   // 鋼鐵：修補
-    const heal = Math.round(3 * POW * g.n * (g.plus ? 2 : 1) * (0.5 + 0.5 * mult()));
-    G.armor = Math.min(G.armorMax, G.armor + heal);
+    const heal = Math.round(3 * POW * g.n * (g.plus ? 2 : 1) * (0.5 + 0.5 * mult()) * (CLEARED0 >= 13 ? 1.5 : 1));   // 2026-11-28 葉醫生的修補
+    G.armor = Math.min(G.armorMax, G.armor + heal); G.healed = (G.healed || 0) + heal;
     G.texts.push({ x: RV.x + RV.w / 2, y: RV.y - 30, s: '+' + fmt(heal), t: 0, life: 0.9, color: '#9fffb0' });
     G.fx.push({ type: 'bolt', x0: hand.x, y0: hand.y, x1: RV.x + RV.w / 2, y1: RV.y + 20, t: 0, dur: 0.18, color: CYAN });
     if (G.mods.steel) { const f = frontEnemy(); if (f) dealDamage(f, 4 * POW * g.n * m, '#cfd6dd', 'mg'); }
     SFX.heal();
   } else {   // 能量：AI 充能
-    G.energy = Math.min(100, G.energy + 5 * g.n * (g.plus ? 2 : 1) * G.mods.energy);
+    if (EMP_ON) G.energy = Math.min(100, G.energy + 5 * g.n * (g.plus ? 2 : 1) * G.mods.energy * GE.energy);
     G.fx.push({ type: 'bolt', x0: hand.x, y0: hand.y, x1: G.ai.x, y1: G.ai.y, t: 0, dur: 0.2, color: '#b46bff' });
     SFX.energy();
   }
@@ -574,7 +654,12 @@ function stepEnemy() {
   const list = G.elist;
   if (G.enemyIdx >= list.length) {
     if (G.armor <= 0) { finish(false); return; }
-    G.turns++; G.state = 'player'; G.phaseT = 0; return;
+    if (G.dogBlocked) { G.dogBlocked = false; G.dogArmed = false; G.dogUsed = true; }
+    if (RUST_ON) { const nR = G.board.flat().filter(p => p && p.t === RUST).length; if (nR) { const rd = nR * 40; G.armor = Math.max(0, G.armor - rd); G.texts.push({ x: RV.x + RV.w / 2, y: RV.y - 46, s: `鏽蝕 -${rd}`, t: 0, life: 1.1, color: '#d08a50' }); if (G.armor <= 0) { finish(false); return; } } }
+    G.turns++; G.state = 'player'; G.phaseT = 0;
+    if (G.tipPending) { G.tipPending = false; G.tipShown = true; G.state = 'tip'; G.tipT = 0; }
+    if (CHASE) { if (G.turns >= CHASE) { finish(true); return; } const left = CHASE - G.turns; G.bannerText = left === 1 ? '入口就在前面！' : `入口還有 ${left} 回合`; G.bannerT = 1.2; if (left === 3) sayV('c1_chase'); }
+    return;
   }
   const e = list[G.enemyIdx++]; G.phaseT = 0;
   if (e.dead) return;
@@ -583,19 +668,55 @@ function stepEnemy() {
   e.cd--;
   if (e.cd <= 0) {
     e.cd = e.cdMax; e.lunge = 1; e.atkT = 0;
-    const dmg = e.atk + (e.enraged ? 400 : 0);
+    const dmg = e.atk + (e.enraged ? (STAGE ? Math.round(e.atk * 0.4) : 400) : 0);   // 2026-11-28 暴走加成改成比例（正式關數值縮小後，固定 +400 會一擊打爆車子）
+    if (e.k === 'boss' && RUST_ON) rustify(e.enraged ? 4 : 3);
+    if (DOG_ON && G.dogArmed && e.k !== 'boss') {   // 玩家叫鐵鏽護車：這一回合的小攻擊全部擋下
+      G.dogBlocked = true; G.dogT = 1.4; SFX.hit(); G.shake = Math.max(G.shake, 6);
+      G.texts.push({ x: RV.x + RV.w / 2, y: RV.y - 30, s: '鐵鏽擋下！', t: 0, life: 1.4, color: '#ffd28a', tier: 2 });
+      return;
+    }
     G.armor = Math.max(0, G.armor - dmg); G.shake = Math.max(G.shake, 12); G.flash = 0.25;
     G.hero.hurt = 1; G.hero.pose = 4; G.hero.poseT = 0.5; G.ai.hurtMove = 1;
     G.texts.push({ x: RV.x + RV.w / 2, y: RV.y - 20, s: '-' + fmt(dmg), t: 0, life: 0.9, color: '#ff5a5a', tier: 1 });
     for (let i = 0; i < 12; i++) G.parts_.push({ x: RV.x + 40 + rnd() * (RV.w - 80), y: RV.y + rnd() * 30, vx: (rnd() - 0.5) * 300, vy: -100 - rnd() * 260, t: 0, life: 0.6, color: rnd() < 0.5 ? '#ffb347' : '#ff4a3d', size: 3 + rnd() * 4, rot: 0, vr: 0 });
     SFX.hit();
-    if (G.armor <= G.armorMax * 0.3 && !G.ai.lowSaid) { G.ai.lowSaid = true; say(AI_LINES.low[0]); }
-    else if (rnd() < 0.35) say(pick(AI_LINES.hurt));
+    if (STAGE === 1 && !G.hurtSaid) { G.hurtSaid = true; G.bannerText = '這個……算工傷嗎？'; G.bannerT = 1.6; setTimeout(() => say('這裡沒有勞保。'), 1300); }   // 1-1 第一次被打
+    else if (G.armor <= G.armorMax * 0.3 && !G.ai.lowSaid) { G.ai.lowSaid = true; say(AI_LINES.low[0]); }
+    else if (rnd() < 0.35 && G.armor < G.armorMax * 0.6) say(pick(AI_LINES.hurt)); else if (rnd() < 0.2) say(pick(['擦傷而已。繼續。', '這點傷，車子還撐得住。']));
   }
 }
+function rustify(n) {   // 頭目攻擊時把幾顆零件鏽掉（同時最多 5 格）
+  const now = G.board.flat().filter(p => p && p.t === RUST).length; n = Math.min(n, 5 - now); if (n <= 0) return;
+  G.bannerText = '⚠ 鏽化攻擊'; G.bannerT = 1.2; G.ai.lineT = 0; G.heLineT = 0;
+  const cand = []; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const p = G.board[r][c]; if (p && p.t !== RUST && !p.plus) cand.push([c, r]); }
+  for (let i = 0; i < n && cand.length; i++) {
+    const [c, r] = cand.splice(ri(cand.length), 1)[0], p = G.board[r][c]; p.rt = p.t; p.t = RUST; p.s = 1.4;
+    if (!G.tipShown && !tipSeen(ZN)) { G.tipPending = true; const q0 = cellPos(c, r); TIPS[ZN].x = q0.x; TIPS[ZN].y = q0.y; TIPS[ZN].r = 50; }
+    const q = cellPos(c, r); for (let k = 0; k < 8; k++) { const a = rnd() * 6.3; G.parts_.push({ x: q.x, y: q.y, vx: Math.cos(a) * 160, vy: Math.sin(a) * 160, t: 0, life: 0.5, color: '#a0522d', size: 4, rot: 0, vr: 0 }); }
+  }
+  if (!G.rustSaid) { G.rustSaid = true; setTimeout(() => sayV('c1_rust'), 700); }
+}
+function breakRust(c, r) {
+  const q = cellPos(c, r); G.board[r][c] = null; tone(180, 60, 0.18, 'square', 0.12); noise(0.15, 0.3, 300, 2500);
+  for (let k = 0; k < 12; k++) { const a = rnd() * 6.3, sp = 120 + rnd() * 240; G.parts_.push({ x: q.x, y: q.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 100, t: 0, life: 0.7, color: rnd() < 0.5 ? '#8b4a2b' : '#c0703a', size: 4 + rnd() * 5, rot: rnd() * 6, vr: 8, shard: true }); }
+  G.texts.push({ x: q.x, y: q.y - 10, s: '碎！', t: 0, life: 0.6, color: '#ffb27a' });
+}
+const HE_BTN = { x: 8, y: 218, w: 76, h: 76 };
+let pickRects = [];
+function heColors() { return [0, 1, 2, 4]; }   // 四色都能選（車上沒裝的武器，主角會自己丟能量彈）
+function heConvert(t) {   // 小禾改裝：玩家點的那一排（沒點就挑灰色＋鏽塊最多的）→ 選的顏色
+  let best = 0, bestN = -1;
+  if (G.heRowSel != null) { best = G.heRowSel; bestN = 1e9; G.heRowSel = null; }
+  else for (let r = 0; r < ROWS; r++) { const n = G.board[r].filter(p => p && (p.t === 3 || p.t === RUST)).length * 10 + (G.board[r].some(p => p && p.t === RUST) ? 5 : 0); if (n > bestN) { bestN = n; best = r; } }
+  let k = 0;
+  for (let c = 0; c < COLS; c++) { const p = G.board[best][c]; if (p && (p.t === 3 || p.t === RUST)) { p.t = t; p.s = 1.5; k++; const q = cellPos(c, best); G.fx.push({ type: 'forge', x: q.x, y: q.y, t: -c * 0.04, dur: 0.6, color: TYPES[t].color }); } }
+  G.state = 'player'; if (k) { G.he = 0; SFX.charge(); SFX.card(); }
+  G.heLine = k ? pick(['改好了。別浪費。', '這排給你。', '……還行吧。']) : '這排沒什麼好改的。'; G.heLineT = 2.4; G.ai.lineT = 0;
+}
 function useEMP() {
+  VIB([60, 30, 200]); G.slow = Math.max(G.slow || 0, 0.3);
   if (G.energy < 100 || G.state !== 'player') return;
-  G.energy = 0; G.ai.fullSaid = false; G.state = 'emp'; G.phaseT = 0; G.empFired = false; say(AI_LINES.emp[0]);
+  G.energy = 0; G.ai.fullSaid = false; G.empUsed = true; G.state = 'emp'; G.phaseT = 0; G.empFired = false; say(AI_LINES.emp[0]);
   tone(200, 900, 0.7, 'sawtooth', 0.08);   // 蓄力聲
 }
 // AI 大招演出：飛到中央（0～0.35 秒）→ 8 格過載動畫 → 0.85 秒爆發（震波＋閃電＋傷害）→ 1.7 秒飛回 → 2.0 秒結束
@@ -612,7 +733,7 @@ function stepEMP() {
     G.empFired = true; G.empT = 0.8; G.flash = 0.9; G.shake = 22; SFX.emp();
     for (const e of alive()) {
       for (let k = 0; k < 3; k++) G.fx.push({ type: 'light', x0: EMP_POS.x, y0: EMP_POS.y, x1: e.x, y1: e.y - 40, t: -k * 0.08, dur: 0.35 });
-      dealDamage(e, (70 + 25 * G.wave) * POW, '#d9f6ff', 'emp'); if (!e.dead) e.stun = true;
+      dealDamage(e, (70 + 25 * G.wave) * POW * GE.emp, '#d9f6ff', 'emp'); if (!e.dead) e.stun = true;
     }
     for (let i = 0; i < 40; i++) { const a = rnd() * Math.PI * 2, sp = 200 + rnd() * 500; G.parts_.push({ x: EMP_POS.x, y: EMP_POS.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, life: 0.6, color: rnd() < 0.5 ? CYAN : '#e8ffff', size: 3 + rnd() * 4, rot: 0, vr: 0, g: 0 }); }
   }
@@ -628,7 +749,7 @@ function chooseCard(i) {
   if (c.id === 'light') G.mods.light += 0.3;
   if (c.id === 'burn') G.mods.burn = true;
   if (c.id === 'time') G.mods.time += 1;
-  if (c.id === 'armor') { G.armorMax += 2000; G.armor = G.armorMax; }
+  if (c.id === 'armor') { G.armorMax += Math.round(2000 * DS); G.armor = G.armorMax; }
   if (c.id === 'plus') G.mods.plus = 4;
   if (c.id === 'energy') G.mods.energy += 0.5;
   if (c.id === 'steel') G.mods.steel = true;
@@ -638,37 +759,51 @@ function chooseCard(i) {
 function stageSave(win) {   // 資源、圖鑑、星星、過關進度寫回手機存檔
   let S0 = null; try { S0 = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) {}
   if (!S0) return null;
+  if (window.ZW_GEAR) ZW_GEAR.ensure(S0);   // 先補好裝備欄，才不會把這次要掉的裝備當成舊的
   const k = win ? 1 : 0.3, pt = G.ptype, nk = Object.values(G.kills).reduce((a, b) => a + b, 0);
-  const r = { coin: Math.round((80 + 20 * STAGE) * k), scrap: Math.round((pt[3] * 4 + 30 + 6 * STAGE) * k), chip: Math.round((pt[0] + nk * 2) * k), fuel: Math.round(pt[1] / 6 * k), core: 0, blueprint: 0 };
-  const before = (S0.cleared && S0.cleared.zero) || 0;
-  if (win) { if (rnd() < 0.25) r.core += 1; if (STAGE === 11) { r.core += 3; if (before < 11) r.blueprint = 1; } }
-  if (!win) r.fuel += STAGE === 11 ? 10 : 5;   // 打輸退一半燃料
-  const stars = win ? 1 + (G.armor >= G.armorMax * 0.5 ? 1 : 0) + (G.maxCombo >= 6 ? 1 : 0) : 0;
+  const before = (S0.cleared && S0.cleared.zero) || 0, hiw = Math.max(before, win ? STAGE : 0);
+  const r = { coin: hiw >= 4 ? Math.round((80 + 20 * (SL > 100 ? SL - 90 : SL)) * k) : 0, scrap: Math.round((pt[3] * 4 + 30 + 6 * (SL > 100 ? SL - 90 : SL)) * k), chip: SL > 100 ? Math.round((3 + SL - 100) * k) : 0, fuel: (S0.tier || 1) >= 2 ? Math.round((8 + pt[1] / 6) * k) : 0, core: win && STAGE === ZN && before >= ZN ? 2 + (rnd() < 0.5 ? 1 : 0) : 0, blueprint: 0 };   // 2026-11-28 青晶核心：只有大頭目重打才掉   // 2026-11-28 資源用到才出現
+  if (DOG_ON) r.scrap += GE.dogScrap;   // 鐵鏽多撿的一份   // 打輸退一半燃料
+  const stars = win ? 1 + (G.armor >= G.armorMax * 0.5 ? 1 : 0) + (G.maxCombo >= STAR_COMBO ? 1 : 0) : 0;
   const cap = 2000 * ((S0.fac && S0.fac.store) || 1);
-  for (const key in r) { if (key === 'scrap' || key === 'chip') S0.res[key] = Math.min(cap, (S0.res[key] || 0) + r[key]); else if (key === 'fuel') S0.res.fuel = Math.min(100 + ((S0.fac.tank || 1) - 1) * 20, S0.res.fuel + r.fuel); else S0.res[key] = (S0.res[key] || 0) + r[key]; }
+  for (const key in r) { /* 2026-11-28 資源沒有上限 */ S0.res[key] = (S0.res[key] || 0) + r[key]; }
   S0.codex = S0.codex || { seen: {}, kills: {} };
-  for (const kk in G.kills) { const id = kk === 'boss' ? 'mech' : kk; S0.codex.kills[id] = (S0.codex.kills[id] || 0) + G.kills[kk]; S0.codex.seen[id] = 1; }
+  for (const kk in G.kills) { const id = kk === 'boss' ? (OS === 5 ? 'clerk' : OS === 10 ? 'hound' : OS === 101 ? 'hemech' : OS === 105 ? 'horde' : OS === 110 ? 'titan' : 'mech') : kk; S0.codex.kills[id] = (S0.codex.kills[id] || 0) + G.kills[kk]; S0.codex.seen[id] = 1; }
   S0.stats.maxCombo = Math.max(S0.stats.maxCombo || 0, G.maxCombo); S0.stats.maxHit = Math.max(S0.stats.maxHit || 0, G.maxHit); S0.stats.clears = (S0.stats.clears || 0) + (win ? 1 : 0);
   S0.stars = S0.stars || {}; S0.stars['zero-' + STAGE] = Math.max(S0.stars['zero-' + STAGE] || 0, stars);
   const d = Math.floor((Date.now() - S0.firstDay) / 86400000) + 1;
   if (win && STAGE > before) {
     S0.cleared = S0.cleared || {}; S0.cleared.zero = STAGE;
-    if (STAGE === 1) S0.diary.push({ day: d, text: '第一次出門打殭屍。三輪車沒散架，我也沒散架。' });
-    if (STAGE === 5) S0.diary.push({ day: d, text: '零說我的轉珠「勉強及格」。這是它講過最溫柔的一句話。' });
-    if (STAGE === 11) S0.diary.push({ day: d, text: '打倒巨型機甲了！地圖上的零號廢域變成青色。零說：「數據異常。」我當作是稱讚。' });
+    const DI = { 1: '餓到不行。附近只有廢鐵。零說可以合成一台會做吃的東西的機器人。',
+      3: '殭屍身上有電池。拆下來給機器人用。我現在是拆殭屍電池的社畜。',
+      4: '把壞掉的腳踏車拼成三輪車。零說總有一天它會變成方舟。',
+      5: '便利商店的店員還在上班。我救不了她。名牌在我口袋裡。',
+      9: '我說我想躺一下。零說了一句「不要放棄」，又說它是說躺著會被吃掉。',
+      8: '撿到一台有車斗的小貨車。零說方舟進度百分之二。',
+      101: '遇到一個叫小禾的女生。她想把零拆了。',
+      104: '小禾的照片裡，有一間堆滿零件的工作室。',
+      105: '難民營。營長老周說我是騎小貨車的瘋子。',
+      106: '葉醫生問我幾天沒睡了。我答不出來。',
+      109: '營裡的人幫我把小貨車拼成房車。零說這台車歸它管。',
+      110: '屍潮退了。零當著全營的人放了電磁脈衝。今晚，大家什麼都沒看到。',
+      10: '救回一隻機械狗。項圈上寫著 H-01。我叫牠鐵鏽。' };
+    if (DI[SL]) S0.diary.push({ day: d, text: DI[SL] });
   }
+  let item = null; if (win && window.ZW_GEAR) item = ZW_GEAR.drop(S0, STAGE);   // 第一次過關掉裝備
+  let frag = null;   // 2026-11-26 拼圖碎片（設備的特殊材料）：不同關卡掉不同的碎片
+  if (win) { const FK = 'scrap', FIRST = { 1: 'scrap' }[STAGE];   // 第零章只有廢鐵採集機器人用碎片；第 1 關第一次過關給 9 塊
+    if (FK) { const n = STAGE > before && FIRST ? 9 : 2 + Math.floor(rnd() * 3); S0.frag = S0.frag || {}; S0.frag[FK] = (S0.frag[FK] || 0) + n; frag = { k: FK, n }; } }
   S0.lastSeen = Date.now();
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(S0)); } catch (e) {}
-  return { r, stars };
+  return { r, stars, item, frag };
 }
+const STAR_COMBO = STAGE <= 1 ? 3 : 5;   // 2026-11-28 第三顆星＝5 連擊（第 1、2 關 3 連擊）   // 第三顆星要幾連擊
 let btn2Rect = null, fuelMsg = '';
 function goStage(n) {   // 結算直接打下一關／再試一次：燃料規則跟首頁一樣（每 6 分鐘回 1；新手前 3 天免費；頭目 20）
   let S0 = null; try { S0 = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) {}
   if (!S0) { location.href = '../'; return; }
-  const max = 100 + ((S0.fac && S0.fac.tank) || 1) * 20 - 20, per = 360000, k = Math.floor((Date.now() - S0.fuelTs) / per);
-  if (k > 0) { S0.res.fuel = Math.min(max, S0.res.fuel + k); S0.fuelTs += k * per; }
-  const cost = n === 11 ? 20 : 10, free = Date.now() - S0.firstDay < 3 * 86400000;
-  if (!free && S0.res.fuel < cost) { fuelMsg = `燃料不夠（剩 ${S0.res.fuel}，需要 ${cost}）。回基地等它回復吧。`; return; }
+  const cost = n === ZN ? 20 : 10, free = (S0.tier || 1) < 2;   // 2026-11-28 小貨車（第 8 關）以後才吃汽油   // 2026-11-26：燃料由首頁的石油收集器產出；還沒裝＝踩腳踏車，不花汽油
+  if (!free && S0.res.fuel < cost) { fuelMsg = `汽油不夠（剩 ${S0.res.fuel}，需要 ${cost}）。回去等石油收集器收集吧。`; return; }
   if (!free) S0.res.fuel -= cost;
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(S0)); } catch (e) {}
   location.href = '?stage=' + n;
@@ -677,6 +812,47 @@ function finish(win) {
   G.state = 'result'; G.result = { win }; G.phaseT = 0; playBGM(null);
   if (STAGE) G.reward = stageSave(win);
   if (win) { SFX.win(); say(AI_LINES.win[0]); } else { SFX.lose(); say(AI_LINES.lose[0]); }
+  if (win && STAGE && window.Story) postStory();
+  if (OT) otRecord();
+  if (STAGE === ZN && !win) { try { const s0 = JSON.parse(localStorage.getItem(SAVE_KEY)); s0.bossFails = (s0.bossFails || 0) + 1; localStorage.setItem(SAVE_KEY, JSON.stringify(s0)); } catch (e) {} say('鏽塊別放著。點小禾，把有鏽的那一排改掉。'); }
+}
+function otRecord() {
+  let b = null; try { b = JSON.parse(localStorage.getItem('zw-ot-best')); } catch (e) {}
+  b = b || { all: 0 }; if (b.date !== OT_DAY) { b.date = OT_DAY; b.today = 0; }
+  const w = G.wave; G.otPrev = { today: b.today, all: b.all }; G.otNew = w > b.all;
+  b.today = Math.max(b.today, w); b.all = Math.max(b.all, w);
+  try { localStorage.setItem('zw-ot-best', JSON.stringify(b)); } catch (e) {}
+  try {   // 2026-11-28 排行榜（預留）：先存在手機，之後上傳到伺服器 { v, entries: [{ name, waves, day, ts }] }
+    const L = JSON.parse(localStorage.getItem('zw-ot-board') || 'null') || { v: 1, entries: [] };
+    L.entries.push({ name: (SV && SV.hero) || '', waves: w, day: OT_DAY, ts: Date.now() }); L.entries = L.entries.sort((a, c) => c.waves - a.waves).slice(0, 50);
+    localStorage.setItem('zw-ot-board', JSON.stringify(L)); } catch (e) {}
+  try { window.tmgTrack && window.tmgTrack('zw_ot_end', { waves: w }); } catch (e) {}
+}
+// 2026-11-28 阿凱（第一章第 8 關＝全域第 15 關）：第一次打到這關時，青晶核心有 100 個就救得回來（用掉 100）
+const KAI = (() => { if (STAGE !== 15 || !SV) return ''; SV.flags = SV.flags || {}; if (SV.flags.kai) return SV.flags.kai;
+  const k = ((SV.res && SV.res.core) || 0) >= 100 ? 'saved' : 'lost';
+  try { const s0 = JSON.parse(localStorage.getItem(SAVE_KEY)); s0.flags = s0.flags || {}; s0.flags.kai = k; if (k === 'saved') s0.res.core -= 100; localStorage.setItem(SAVE_KEY, JSON.stringify(s0)); } catch (e) {}
+  return k; })();
+const PRE = { 1: 'c0s1', 2: 'c0m2', 3: 'c0s4', 4: 'c0s5', 5: 'c0s8', 6: 'c0m6', 7: 'c0s10',
+  8: 'k1s1', 9: 'k1s2', 10: 'k1s3', 11: 'k1s4', 12: 'k1s5', 13: 'k1s6', 14: 'k1s7', 15: KAI === 'saved' ? 'k1s8x' : 'k1s8', 16: 'k1s9', 17: 'k1s10' },
+  POST = { 4: 'c0s5b', 6: 'c0m6b', 7: 'c0s10b', 8: 'k1s1b', 9: 'k1s2b', 10: 'k1s3b', 11: 'k1s4b', 12: 'k1s5b', 13: 'k1s6b', 14: 'k1s7b', 15: KAI === 'saved' ? 'k1s8xb' : 'k1s8b', 17: (SV && SV.flags && SV.flags.kai === 'saved') ? 'k1s10bx' : 'k1s10b' };   // 2026-11-29 阿凱救回來：營門外沒有紅眼   // 2026-11-28 7 關：合併的關卡用合併段落（台詞不變）   // 2026-11-28 第零章（其他關的打完劇情在首頁播，因為要解鎖東西）
+const HOME_AFTER = [1, 2, 3, 4, 5, 9, 10, 11, 12, 16, 17];   // 2026-11-28 第一章：小禾加入、石油收集器、電能機器人、難民營、房車、章末   // 第一次打完要回首頁解鎖東西的關   // 2026-11-26 第一章 v2
+const STORY_EVERY = /zero-test/.test(location.pathname);   // 2026-11-27 測試版：每次打都播劇情（正式版只播第一次）
+function storySeen(k) { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return !!(s && s.story && s.story[k]); } catch (e) { return false; } }
+function storyMark(k) { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (!s) return; s.story = s.story || {}; s.story[k] = 1; localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch (e) {} }
+function heroName() { return (SV && SV.hero) || '我'; }
+function postStory() {
+  const back = () => { G.state = 'result'; G.phaseT = 0; };
+  const k = POST[STAGE]; if (!k || (!STORY_EVERY && storySeen(k))) return;
+  G.state = 'story';
+  setTimeout(() => Story.play(k, { name: heroName(), base: '../', onDone: () => { storyMark(k); back(); } }), 1200);
+}
+function tapOrb() {   // 玩家親手按掉報告珠
+  const o = G.orb; if (!o || o.broke) return; o.broke = true;
+  const q = cellPos(o.c, o.r); G.shake = 14; G.flash = 0.4; SFX.boom();
+  for (let i = 0; i < 40; i++) { const a = rnd() * 6.3, sp = 120 + rnd() * 420; G.parts_.push({ x: q.x, y: q.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 120, t: 0, life: 0.9, color: rnd() < 0.6 ? '#15171b' : '#ff3b4a', size: 4 + rnd() * 7, rot: rnd() * 6, vr: 10, shard: true }); }
+  G.board[o.r][o.c] = makeCell(ri(5), o.c, o.r, BY - 60);
+  setTimeout(() => { G.orb = null; G.state = 'story'; o.cb(); }, 900);
 }
 
 // ═══════════════ 繪圖 ═══════════════
@@ -720,12 +896,26 @@ const BG = document.createElement('canvas'); BG.width = W; BG.height = FIELD_H +
   b.fillStyle = fog; b.fillRect(0, 200, W, 120);
 })();
 
+// 每關不同的戰場：1-2 巷弄、1-4 白天的公路；1-3 追逐有速度線；頭目關偏紅
+const FIELD_ALT = STAGE === 1 ? ['../img/story/c1_truck.webp', 0.50] : { 2: ['../img/story/bg_alley.webp', 0.50], 4: ['../img/story/bg_road.webp', 0.52] }[SL];   // 1-1：翻倒的便利商店貨車旁
+if (FIELD_ALT) { const im = new Image(); im.onload = () => { IMG.field = im; }; im.src = FIELD_ALT[0]; }
 function drawField() {
-  if (IMG.bg) {
+  if (IMG.field) {   // 直式背景圖：裁一條橫的當戰場
+    const im = IMG.field, sh = im.width * FIELD_H / W, sy = (im.height - sh) * FIELD_ALT[1];
+    ctx.drawImage(im, 0, sy, im.width, sh, 0, 0, W, FIELD_H);
+    const v = ctx.createLinearGradient(0, 0, 0, FIELD_H); v.addColorStop(0, 'rgba(5,7,11,0.45)'); v.addColorStop(0.5, 'rgba(5,7,11,0.15)'); v.addColorStop(1, 'rgba(5,7,11,0.55)');
+    ctx.fillStyle = v; ctx.fillRect(0, 0, W, FIELD_H);
+  } else if (IMG.bg) {
     ctx.drawImage(IMG.bg, 0, 0, W, FIELD_H);
     const v = ctx.createLinearGradient(0, 0, 0, FIELD_H); v.addColorStop(0, 'rgba(5,7,11,0.35)'); v.addColorStop(0.5, 'rgba(5,7,11,0.05)'); v.addColorStop(1, 'rgba(5,7,11,0.45)');
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, FIELD_H);
   } else ctx.drawImage(BG, 0, 0);
+  if (STAGE === ZN) { ctx.fillStyle = 'rgba(120,0,10,0.18)'; ctx.fillRect(0, 0, W, FIELD_H); }
+  if (CHASE && G.state !== 'result') {   // 追逐：往後飛的速度線
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 14; i++) { const y = 40 + ((i * 53) % (FIELD_H - 60)), x = W - ((G.t * 900 + i * 157) % (W + 200)); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 60 + (i % 3) * 30, y); ctx.stroke(); }
+    ctx.restore();
+  }
 }
 function glowLine(x0, y0, x1, y1, col, w, blur) {
   ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.shadowColor = col; ctx.shadowBlur = blur || 12; ctx.lineCap = 'round';
@@ -740,6 +930,22 @@ function sigil(x, y, s, col, a) {
 
 // ── 零件（不同形狀＋顏色） ──
 function drawPiece(p, x, y, s) {
+  if (p.t === RUST) {   // 鏽塊：原本的零件被鏽蝕（褐色蓋過去＋鏽斑＋裂痕）
+    const r0 = CELL * 0.4 * s, base = IMG['p' + (p.rt != null ? p.rt : 3)];
+    if (base) {
+      const key = 'rust' + (p.rt != null ? p.rt : 3); if (!TINT[key]) TINT[key] = tintCanvas(base, 'rgba(122,62,24,0.78)');
+      const im = TINT[key], sz = CELL * 0.9 * s, k = sz / Math.max(im.width, im.height);
+      ctx.save(); ctx.drawImage(im, x - im.width * k / 2, y - im.height * k / 2, im.width * k, im.height * k);
+      ctx.fillStyle = 'rgba(60,24,6,0.65)'; for (const [dx, dy, rr] of [[-0.35, -0.2, 0.14], [0.3, 0.32, 0.17], [0.32, -0.38, 0.09], [-0.15, 0.42, 0.1]]) { ctx.beginPath(); ctx.arc(x + dx * r0, y + dy * r0, rr * r0, 0, 7); ctx.fill(); }
+      ctx.strokeStyle = 'rgba(255,170,110,0.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x - r0 * 0.5, y - r0 * 0.1); ctx.lineTo(x - r0 * 0.1, y + r0 * 0.05); ctx.lineTo(x + r0 * 0.15, y - r0 * 0.3); ctx.lineTo(x + r0 * 0.45, y - r0 * 0.15); ctx.stroke();
+      ctx.restore(); return;
+    }
+    ctx.save();
+    const gr = ctx.createRadialGradient(x - r0 * 0.3, y - r0 * 0.3, 2, x, y, r0 * 1.2); gr.addColorStop(0, '#b0683a'); gr.addColorStop(1, '#4a2614');
+    ctx.fillStyle = gr; ctx.strokeStyle = '#2a140a'; ctx.lineWidth = 2; roundRect(x - r0, y - r0, r0 * 2, r0 * 2, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(30,12,4,0.55)'; for (const [dx, dy, rr] of [[-0.4, -0.2, 0.16], [0.3, 0.3, 0.2], [0.35, -0.4, 0.1], [-0.2, 0.45, 0.12]]) { ctx.beginPath(); ctx.arc(x + dx * r0, y + dy * r0, rr * r0, 0, 7); ctx.fill(); }
+    ctx.restore(); return;
+  }
   const T = TYPES[p.t], r = CELL * 0.38 * s;
   const im = IMG[p.plus ? 'p' + p.t + 'x' : 'p' + p.t] || IMG['p' + p.t];
   if (im) {
@@ -859,7 +1065,7 @@ function drawAI() {
     ctx.save(); ctx.shadowColor = full ? '#ffd23f' : CYAN; ctx.shadowBlur = full ? 26 : 14;
     ctx.drawImage(im, x - im.width * k / 2, y - im.height * k / 2, im.width * k, im.height * k); ctx.restore();
     if (full) { ctx.save(); ctx.strokeStyle = '#ffd23f'; ctx.globalAlpha = 0.5 + 0.5 * Math.sin(G.t * 8); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 46 + 4 * Math.sin(G.t * 8), 0, 7); ctx.stroke(); ctx.restore();
-      ctx.fillStyle = '#ffd23f'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('點我 EMP', x, y + 56); }
+      ctx.fillStyle = '#ffd23f'; ctx.font = '800 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('點我 EMP', x, y + 56); }
   } else {
   // 線纜
   ctx.strokeStyle = '#1c2228'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 10, y + 18); ctx.quadraticCurveTo(x - 30, y + 40, RV.x + RV.w - 20, RV.y + 10); ctx.stroke();
@@ -880,13 +1086,13 @@ function drawAI() {
   ctx.shadowColor = bandCol; ctx.shadowBlur = full ? 22 : 12; ctx.fillStyle = bandCol; ctx.fillRect(x - 16, y - 2, 34, 5);
   ctx.shadowBlur = 0; ctx.fillStyle = '#05080a'; ctx.fillRect(x - 1, y - 2, 4, 5); ctx.restore();
   if (full) { ctx.save(); ctx.strokeStyle = '#ffd23f'; ctx.globalAlpha = 0.5 + 0.5 * Math.sin(G.t * 8); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 34 + 4 * Math.sin(G.t * 8), 0, 7); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = '#ffd23f'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('點我 EMP', x, y + 44); }
+    ctx.fillStyle = '#ffd23f'; ctx.font = '800 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('點我 EMP', x, y + 44); }
   }
   a.drawX = x; a.drawY = y;
   // 台詞泡泡
-  if (a.lineT > 0 && G.state !== 'result' && G.state !== 'cards') {
+  if (a.lineT > 0 && G.state !== 'result' && G.state !== 'cards' && G.state !== 'tip' && G.comboShow <= 0) {
     const al = Math.min(1, a.lineT * 3, (2.8 - a.lineT) * 6 + 0.01);
-    ctx.save(); ctx.globalAlpha = al; ctx.font = '700 15px "Microsoft JhengHei","PingFang TC",sans-serif';
+    ctx.save(); ctx.globalAlpha = al; ctx.font = '700 17px "Microsoft JhengHei","PingFang TC",sans-serif';
     const lines = wrap(a.line, 190); const bw = 214, bh = 16 + lines.length * 20, bx = clamp(x - bw + 40, 8, W - bw - 8), by = y - 60 - bh;
     ctx.fillStyle = 'rgba(4,14,18,0.92)'; ctx.strokeStyle = CYAN; ctx.lineWidth = 1.5; roundRect(bx, by, bw, bh, 8); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x - 6, by + bh); ctx.lineTo(x + 2, by + bh + 12); ctx.lineTo(x + 10, by + bh); ctx.fillStyle = 'rgba(4,14,18,0.92)'; ctx.fill();
@@ -971,8 +1177,8 @@ HERO.handAt = () => { return heroHand(); };
 
 // ── 敵人（剪影＋紅色發光眼） ──
 function drawEnemy(e) {
-  const K = e.K, s = K.s, boss = e.k === 'boss';
-  const dieA = e.dead ? Math.max(0, 1 - e.dieT / 0.35) : 1;
+  const K = e.K, s = K.s * (e.vs || 1), boss = e.k === 'boss';   // 同一種敵人大小略有不同
+  const dieA = e.dead ? Math.max(0, 1 - e.dieT / (OS === 101 && e.k === 'boss' ? 1.4 : 0.35)) : 1;   // 小禾的機器停機慢一點
   if (dieA <= 0) return;
   const lungeY = e.lunge > 0 ? Math.sin((1 - e.lunge) * Math.PI) * 60 : 0;
   const x = e.x + (e.hit > 0 ? Math.sin(G.t * 90) * 4 * e.hit : 0), y = e.y + lungeY + Math.sin(G.t * 3 + e.bob) * 2;
@@ -981,13 +1187,19 @@ function drawEnemy(e) {
   ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.beginPath(); ctx.ellipse(0, 4, boss ? 80 : 26, boss ? 12 : 6, 0, 0, 7); ctx.fill();
   const fk = enemyFrame(e);
   if (fk || IMG[e.k]) {
-    const im = IMG[fk] || IMG[e.k], SH = { zombie: 112, dasher: 108, heavy: 122, boss: 205 }[e.k], k = SH / im.height, w = im.width * k;
+    const im = IMG[fk] || IMG[e.k], SH = { zombie: 112, dasher: 108, heavy: 122, drone: 84, boss: OS === 5 ? 170 : OS === 101 ? 185 : 205 }[e.k], k = SH / im.height, w = im.width * k;
+    if (e.k === 'drone') ctx.translate(0, -58 + 7 * Math.sin(G.t * 3 + (e.bob || 0)));   // 無人機飄在空中
     const tw = TINT[(fk || e.k) + '_w'], tc = TINT[(fk || e.k) + '_c'];
     const squash = e.lunge > 0 ? 1 + 0.12 * Math.sin((1 - e.lunge) * Math.PI) : 1;
     ctx.scale(1 / squash, squash);
     ctx.drawImage(im, -w / 2, -SH, w, SH);
     if (e.hit > 0 && tw) { ctx.globalAlpha = dieA * Math.min(1, e.hit) * 0.75; ctx.drawImage(tw, -w / 2, -SH, w, SH); }
-    if (e.dead && tc) { ctx.globalAlpha = Math.min(1, e.dieT * 5) * dieA; ctx.drawImage(tc, -w / 2, -SH, w, SH); }   // 淨化：整隻閃青光
+    if (e.dead && OS === 101 && e.k === 'boss') {   // 2026-11-28 小禾的機器是人開的：不閃淨化青光，改成變暗、冒煙停機
+      ctx.save(); ctx.globalAlpha = Math.min(1, e.dieT * 3) * dieA; ctx.filter = 'grayscale(1) brightness(0.45)'; ctx.drawImage(im, -w / 2, -SH, w, SH); ctx.restore();
+      for (let i = 0; i < 6; i++) { const t = (e.dieT * 0.8 + i / 6) % 1; ctx.globalAlpha = (1 - t) * 0.55 * dieA; ctx.fillStyle = '#9aa0a6'; ctx.beginPath(); ctx.arc(-w * 0.1 + Math.sin(i * 2.1) * w * 0.18, -SH * 0.75 - t * 90, 14 + t * 26, 0, 7); ctx.fill(); }
+      ctx.globalAlpha = dieA;
+    } else if (e.dead && tc) { ctx.globalAlpha = Math.min(1, e.dieT * 5) * dieA; ctx.drawImage(tc, -w / 2, -SH, w, SH); }
+    if (!e.dead && e.cyanT > 0 && tc) { ctx.globalAlpha = dieA * 0.65 * Math.min(1, e.cyanT * 3); ctx.drawImage(tc, -w / 2, -SH, w, SH); ctx.globalAlpha = dieA; }   // 淨化：整隻閃青光
     if (e.enraged) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.25 + 0.15 * Math.sin(G.t * 10); const rg = ctx.createRadialGradient(0, -SH * 0.5, 10, 0, -SH * 0.5, SH * 0.6); rg.addColorStop(0, 'rgba(255,45,60,0.8)'); rg.addColorStop(1, 'rgba(255,45,60,0)'); ctx.fillStyle = rg; ctx.fillRect(-SH, -SH * 1.1, SH * 2, SH * 1.2); }
     e._top = y - SH * s - 16;
   } else {
@@ -1037,9 +1249,9 @@ function drawEnemy(e) {
   ctx.save(); ctx.fillStyle = e.stun ? '#4a2a7a' : danger ? '#b3121e' : '#2a2f36'; ctx.strokeStyle = danger ? '#ff6670' : '#8a929c'; ctx.lineWidth = 2;
   if (danger) { ctx.shadowColor = RED; ctx.shadowBlur = 10 + 6 * Math.sin(G.t * 10); }
   ctx.beginPath(); ctx.arc(cx, cy, 12, 0, 7); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-  ctx.fillStyle = '#fff'; ctx.font = '900 14px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e.stun ? 'Z' : e.cd, cx, cy + 1);
+  ctx.fillStyle = '#fff'; ctx.font = '900 16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e.stun ? 'Z' : e.cd, cx, cy + 1);
   ctx.restore();
-  if (e.burn > 0) { ctx.fillStyle = '#ff8a4a'; ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔥', x - bw / 2 - 10, top + 6); }
+  if (e.burn > 0) { ctx.fillStyle = '#ff8a4a'; ctx.font = '700 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔥', x - bw / 2 - 10, top + 6); }
 }
 
 // ── 特效 ──
@@ -1086,7 +1298,7 @@ function drawFX() {
     const txt = typeof t.s === 'number' ? fmt(t.s) : t.s;
     ctx.save(); ctx.globalAlpha = a; ctx.translate(t.x + (tier === 2 && t.t < 0.25 ? (Math.random() - 0.5) * 6 : 0), t.y); ctx.scale(sc, sc);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    if (t.crit) { ctx.font = '900 15px "Microsoft JhengHei",sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = '#3a2600'; ctx.strokeText('暴擊！', 0, -26); ctx.fillStyle = '#ffe14d'; ctx.fillText('暴擊！', 0, -26); }
+    if (t.crit) { ctx.font = '900 17px "Microsoft JhengHei",sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = '#3a2600'; ctx.strokeText('暴擊！', 0, -26); ctx.fillStyle = '#ffe14d'; ctx.fillText('暴擊！', 0, -26); }
     ctx.font = `900 ${tier === 2 ? 34 : tier === 1 ? 30 : 22}px "Arial Black","Microsoft JhengHei",sans-serif`;
     ctx.lineWidth = tier ? 7 : 5; ctx.strokeStyle = tier === 2 ? '#3a0a00' : '#000'; ctx.strokeText(txt, 0, 0);
     if (tier) { ctx.shadowColor = t.color; ctx.shadowBlur = 16; }
@@ -1100,7 +1312,7 @@ function bar(x, y, w, h, v, col, label) {
   ctx.fillStyle = 'rgba(0,0,0,0.6)'; roundRect(x, y, w, h, h / 2); ctx.fill();
   ctx.save(); roundRect(x, y, w, h, h / 2); ctx.clip(); ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.fillRect(x, y, w * clamp(v, 0, 1), h); ctx.restore();
   ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1; roundRect(x, y, w, h, h / 2); ctx.stroke();
-  ctx.fillStyle = '#e6eef5'; ctx.font = '800 12px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(label, x + 8, y + h / 2 + 0.5);
+  ctx.fillStyle = '#ffffff'; ctx.font = '800 16px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.shadowColor = '#000'; ctx.shadowBlur = 3; ctx.fillText(label, x + 8, y + h / 2 + 0.5); ctx.shadowBlur = 0;
 }
 function drawUI() {
   // 中間欄底色
@@ -1112,18 +1324,18 @@ function drawUI() {
   ctx.fillStyle = '#05070a'; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.arc(12 + i * 47, FIELD_H + 8, 2.2, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(12 + i * 47, BY - 12, 2.2, 0, 7); ctx.fill(); }
   ctx.fillStyle = CYAN; ctx.globalAlpha = 0.5; ctx.fillRect(0, FIELD_H, W, 2); ctx.globalAlpha = 1;
   const x0 = 140;
-  bar(x0, FIELD_H + 16, 250, 18, G.armor / G.armorMax, '#3fd0a0', `${VEH_NAMES[TIER - 1]} 裝甲 ${fmt(Math.ceil(G.armor))}/${fmt(G.armorMax)}`);
-  bar(x0, FIELD_H + 42, 250, 18, G.energy / 100, G.energy >= 100 ? '#ffd23f' : '#a35cff', G.energy >= 100 ? 'AI 能量 滿（點 AI 小頭）' : `AI 能量 ${Math.floor(G.energy)}%`);
+  bar(x0, FIELD_H + 16, 250, 18, G.armor / G.armorMax, '#3fd0a0', `${BIKE ? '破腳踏車' : VEH_NAMES[TIER - 1]} 裝甲 ${fmt(Math.ceil(G.armor))}/${fmt(G.armorMax)}`);
+  bar(x0, FIELD_H + 42, 250, 18, G.energy / 100, G.energy >= 100 ? '#ffd23f' : '#a35cff', !EMP_ON ? '零的能量（還沒恢復）' : G.energy >= 100 ? 'AI 能量 滿（點 AI 小頭）' : `AI 能量 ${Math.floor(G.energy)}%`);
   ctx.fillStyle = '#e6eef5'; ctx.font = '900 18px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
-  ctx.fillText(BOSS_WAVE() ? '頭目戰' : `第 ${G.wave + 1}/${WAVES.length} 波`, W - 14, FIELD_H + 14);
-  ctx.font = '700 12px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#8fa0ae'; ctx.fillText(`回合 ${G.turns + 1}`, W - 14, FIELD_H + 40);
+  ctx.fillText(BOSS_WAVE() ? '頭目戰' : CHASE ? '追逐中' : OT ? `加班第 ${G.wave + 1} 波` : `第 ${G.wave + 1}/${WAVES.length} 波`, W - 14, FIELD_H + 14);
+  ctx.font = '700 16px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#a9b6c2'; ctx.fillText(`回合 ${G.turns + 1}`, W - 14, FIELD_H + 40);
   // 轉珠時間條
   const tl = G.timeLimit + G.mods.time;
   const tv = G.state === 'drag' && G.swapped ? G.timer / tl : 1;
   ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(x0, FIELD_H + 72, W - x0 - 14, 10);
   ctx.fillStyle = tv < 0.3 ? '#ff5a5a' : CYAN; ctx.fillRect(x0, FIELD_H + 72, (W - x0 - 14) * tv, 10);
-  ctx.fillStyle = '#8fa0ae'; ctx.font = '700 11px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText(G.state === 'drag' && G.swapped ? `轉珠 ${Math.max(0, G.timer).toFixed(1)} 秒` : G.state === 'player' ? '按住零件拖動，連成 3 個以上就合成' : '', x0, FIELD_H + 88);
+  ctx.fillStyle = '#a9b6c2'; ctx.font = '700 15px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText(G.state === 'drag' && G.swapped ? `轉珠 ${Math.max(0, G.timer).toFixed(1)} 秒` : G.state === 'player' && (tutDone || G.moves > 2) ? '按住零件拖動，連成 3 個以上就合成' : '', x0, FIELD_H + 88);
   // 零件盤底
   const pg = ctx.createLinearGradient(0, BY - 6, 0, H); pg.addColorStop(0, '#15191e'); pg.addColorStop(1, '#07090b');
   ctx.fillStyle = pg; ctx.fillRect(0, BY - 6, W, H - BY + 6);
@@ -1171,7 +1383,7 @@ function findDemoPath() {
 }
 const TUT = [
   { t: '按住發亮的零件，照著手指拖過去', s: '橫排或直排 3 個以上相同就會合成攻擊' },
-  { t: '敵人頭上的數字＝還有幾回合攻擊', s: '數字歸零前打倒它，房車就不會受傷' },
+  { t: '敵人頭上的數字＝還有幾回合攻擊', s: '數字歸零前打倒它，車子就不會受傷' },
   { t: '一次連越多組，連擊越高、傷害越大', s: '連擊越高，越容易打出「暴擊」' },
 ];
 let tutDone = false; try { tutDone = localStorage.getItem('zw-tut') === 'done'; } catch (e) {}
@@ -1206,11 +1418,11 @@ function drawTutorial() {
     }
   }
   // 說明框（在零件盤上方）
-  const bw = W - 40, bx = 20, by = BY - 70;
-  ctx.fillStyle = 'rgba(4,14,18,0.94)'; ctx.strokeStyle = CYAN; ctx.lineWidth = 2; roundRect(bx, by, bw, 60, 10); ctx.fill(); ctx.stroke();
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.font = '900 18px "Microsoft JhengHei",sans-serif'; ctx.fillText(step.t, W / 2, by + 21);
-  ctx.fillStyle = '#9fdfe8'; ctx.font = '700 13px "Microsoft JhengHei",sans-serif'; ctx.fillText(step.s, W / 2, by + 43);
-  ctx.fillStyle = '#6f8592'; ctx.font = '700 11px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(`教學 ${k + 1}/3`, bx + bw - 10, by + 10);
+  const bw = W - 132, bx = 120, by = BY - 50;   // 資訊列下半（蓋掉重複的提示字），在主角右邊
+  ctx.fillStyle = 'rgba(4,14,18,0.94)'; ctx.strokeStyle = CYAN; ctx.lineWidth = 2; roundRect(bx, by, bw, 46, 10); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.font = '900 18px "Microsoft JhengHei",sans-serif'; ctx.fillText(step.t, bx + bw / 2, by + 16);
+  ctx.fillStyle = '#9fdfe8'; ctx.font = '700 15px "Microsoft JhengHei",sans-serif'; ctx.fillText(step.s, bx + bw / 2, by + 35);
+  ctx.fillStyle = '#6f8592'; ctx.font = '700 14px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(`${k + 1}/3`, bx + bw - 8, by + 9);
   ctx.restore();
 }
 function drawCombo() {
@@ -1221,7 +1433,14 @@ function drawCombo() {
   ctx.font = `900 ${big ? 64 : mid ? 54 : 46}px "Arial Black","Microsoft JhengHei",sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.lineWidth = 8; ctx.strokeStyle = '#001418'; ctx.strokeText(`${G.combo} COMBO`, 0, 0);
   ctx.fillStyle = big ? '#ffffff' : CYAN; ctx.shadowColor = CYAN; ctx.shadowBlur = big ? 40 : 20; ctx.fillText(`${G.combo} COMBO`, 0, 0);
-  ctx.font = '800 18px "Microsoft JhengHei",sans-serif'; ctx.shadowBlur = 0; ctx.fillStyle = '#c8fbff'; ctx.fillText(`傷害 ×${mult().toFixed(2)}`, 0, 40);
+  {   // 2026-11-28 倍率：特效大小看連擊數（1～2 普通、3～4 青色、5～9 黃色發光、10 以上橘色），每多 1 連擊跳一下
+    const c = G.combo, tier = c >= 10 ? 3 : c >= 5 ? 2 : c >= 3 ? 1 : 0, pk = (G.multPop || 0) / 0.25, pop = 1 + [0.12, 0.22, 0.38, 0.45][tier] * pk;
+    const fs = [20, 28, 40, 48][tier], col = ['#e8f6f8', CYAN, '#ffd23f', '#ff9a3d'][tier], mv = mult();
+    ctx.save(); ctx.translate(0, 34 + fs * 0.6); ctx.scale(pop, pop);
+    ctx.font = `900 ${fs}px "Arial Black","Microsoft JhengHei",sans-serif`; ctx.lineWidth = tier >= 2 ? 7 : 5; ctx.strokeStyle = '#001418';
+    const h100 = Math.round(mv * 100), txt = '×' + (h100 / 100).toFixed(h100 % 10 ? 2 : 1); ctx.strokeText(txt, 0, 0);
+    ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = tier >= 2 ? 26 : tier ? 10 : 0; ctx.fillText(txt, 0, 0); ctx.restore();
+  }
   ctx.restore();
 }
 let cardRects = [], btnRect = null;
@@ -1231,7 +1450,7 @@ function drawCards() {
   ctx.fillStyle = 'rgba(2,6,8,0.82)'; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = CYAN; ctx.font = '900 30px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.shadowColor = CYAN; ctx.shadowBlur = 16; ctx.fillText('這波清除！選一張改裝卡', W / 2, 210); ctx.shadowBlur = 0;
-  ctx.fillStyle = '#8fa0ae'; ctx.font = '700 15px "Microsoft JhengHei",sans-serif'; ctx.fillText('用撿到的零件改裝房車', W / 2, 248);
+  ctx.fillStyle = '#8fa0ae'; ctx.font = '700 17px "Microsoft JhengHei",sans-serif'; ctx.fillText('用撿到的零件改裝房車', W / 2, 248);
   cardRects = [];
   G.cards.forEach((c, i) => {
     const w = 152, h = 300, x = 18 + i * (w + 9), t = clamp((G.cardT - i * 0.08) * 4, 0, 1), y = 300 + (1 - easeOutBack(t)) * 200;
@@ -1247,29 +1466,51 @@ function drawCards() {
     } else sigil(x + w / 2, y + 28, 2, CYAN, 0.9);
     const ty = art ? 172 : 74;
     ctx.fillStyle = '#e8ffff'; ctx.font = '900 21px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(c.t, x + w / 2, y + ty);
-    ctx.fillStyle = '#a9c4cc'; ctx.font = '700 15px "Microsoft JhengHei",sans-serif';
+    ctx.fillStyle = '#a9c4cc'; ctx.font = '700 17px "Microsoft JhengHei",sans-serif';
     c.d.split('\n').forEach((l, k) => ctx.fillText(l, x + w / 2, y + ty + 38 + k * 22));
-    ctx.fillStyle = CYAN; ctx.font = '800 14px "Microsoft JhengHei",sans-serif'; ctx.fillText('點這張', x + w / 2, y + h - 22);
+    ctx.fillStyle = CYAN; ctx.font = '800 16px "Microsoft JhengHei",sans-serif'; ctx.fillText('點這張', x + w / 2, y + h - 22);
     ctx.restore();
   });
 }
 function drawResult() {
   if (G.state !== 'result') { btnRect = null; return; }
   const t = clamp(G.phaseT * 2, 0, 1), win = G.result.win;
-  ctx.fillStyle = `rgba(2,6,8,${0.85 * t})`; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = `rgba(2,6,8,${0.95 * t})`; ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.globalAlpha = t; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = '900 54px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = win ? CYAN : '#ff5a5a'; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 24;
-  ctx.fillText(win ? '淨化完成' : '房車失守', W / 2, 150); ctx.shadowBlur = 0;
-  ctx.font = '700 16px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#8fa0ae'; ctx.fillText(STAGE ? `零號廢域 第 ${STAGE === 11 ? '頭目' : STAGE} 關` + (win ? ' 過關' : `｜撐到第 ${G.wave + 1} 波`) : (win ? '巨型機甲已被擊倒' : `撐到第 ${G.wave + 1} 波`), W / 2, 196);
-  ctx.font = '800 20px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#c8fbff'; ctx.fillText('最高連擊', W / 2, 270);
-  ctx.font = '900 150px "Arial Black",sans-serif'; ctx.fillStyle = '#fff'; ctx.shadowColor = CYAN; ctx.shadowBlur = 40; ctx.fillText(G.maxCombo, W / 2, 370); ctx.shadowBlur = 0;
-  ctx.font = '900 30px "Arial Black",sans-serif'; ctx.fillStyle = CYAN; ctx.fillText('COMBO', W / 2, 460);
+  ctx.fillText(OT ? '加班結束' : win ? (CHASE ? '逃脫成功' : STAGE === ZN ? (STAGE > 7 ? '第一章　完' : '第零章　完') : OS === 101 ? '擋下來了' : '淨化完成') : '車子失守', W / 2, 150); ctx.shadowBlur = 0;
+  ctx.font = '700 16px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#8fa0ae'; ctx.fillText(OT ? `${OT_DAY} 的盤面｜撐過 ${G.wave} 波` + (G.otNew ? '｜新紀錄！' : `｜今天最佳 ${Math.max(G.wave, (G.otPrev && G.otPrev.today) || 0)} 波`) : STAGE ? `${STAGE > 7 ? '第一章' : '第零章'}　${SCODE(STAGE)}` + (win ? ' 過關' : CHASE ? `｜撐了 ${G.turns} 回合` : `｜撐到第 ${G.wave + 1} 波`) : (win ? '巨型機甲已被擊倒' : `撐到第 ${G.wave + 1} 波`), W / 2, 196);
+  if (!(STAGE && G.reward)) {
+    ctx.font = '800 20px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#c8fbff'; ctx.fillText('最高連擊', W / 2, 270);
+    ctx.font = '900 150px "Arial Black",sans-serif'; ctx.fillStyle = '#fff'; ctx.shadowColor = CYAN; ctx.shadowBlur = 40; ctx.fillText(G.maxCombo, W / 2, 370); ctx.shadowBlur = 0;
+    ctx.font = '900 30px "Arial Black",sans-serif'; ctx.fillStyle = CYAN; ctx.fillText('COMBO', W / 2, 460);
+  }
   let rows = [['最高傷害', fmt(G.maxHit)], ['總傷害', fmt(G.totalDmg)], ['回合數', G.turns + (win ? 1 : 0)], ['收集零件', G.parts]];
   if (STAGE && G.reward) {
     const R = G.reward.r, st = G.reward.stars;
-    ctx.font = '900 34px sans-serif'; ctx.fillStyle = '#ffd23f'; ctx.fillText('★'.repeat(st) + '☆'.repeat(3 - st), W / 2, 232);
-    rows = [['最高傷害', fmt(G.maxHit)], ['金幣', '+' + fmt(R.coin)], ['廢鐵', '+' + fmt(R.scrap)], ['電路板', '+' + fmt(R.chip)]];
-    const extra = [R.fuel ? `燃料 +${R.fuel}` : '', R.core ? `青晶核心 +${R.core}` : '', R.blueprint ? '載具藍圖 +1！' : ''].filter(Boolean).join('　');
+    // 大星星（一顆一顆跳出來）
+    for (let i = 0; i < 3; i++) { const k = clamp((G.phaseT - 0.3 - i * 0.25) * 4, 0, 1), on = i < st, sc = on ? easeOutBack(k) : 1;
+      if (on && k > 0 && (G.starSfx || 0) <= i) { G.starSfx = i + 1; tone(700 + i * 180, 1400 + i * 200, 0.18, 'triangle', 0.16); }   // 星星一顆一顆「叮」
+      ctx.save(); ctx.translate(W / 2 + (i - 1) * 96, 288); ctx.scale(sc, sc); ctx.font = '900 76px sans-serif'; ctx.fillStyle = on ? '#ffd23f' : '#2c3640'; if (on) { ctx.shadowColor = '#ffd23f'; ctx.shadowBlur = 24; } ctx.fillText('★', 0, 0); ctx.restore(); }
+    const cond = [['過關', win], ['裝甲剩一半', win && G.armor >= G.armorMax * 0.5], [`${STAR_COMBO} 連擊`, win && G.maxCombo >= STAR_COMBO]];
+    ctx.font = '700 16px "Microsoft JhengHei",sans-serif'; cond.forEach(([t, ok], i) => { ctx.fillStyle = ok ? '#ffd23f' : '#5d6b75'; ctx.fillText(t, W / 2 + (i - 1) * 96, 346); });
+    // 零的一句評語
+    const QW = { 1: ['廢鐵到手。不是拿來吃的。', '第一戰。你沒有尖叫，進步了。'], 2: ['廢鐵越多，機器人越多。', '……運氣成分很高。'], 3: ['殭屍身上有電池。別浪費。', '三隻都倒了。勉強及格。'], 4: ['路清了。腳踏車就在前面。', '你的手速比走路快一點。'], 5: ['她倒下了。……又站起來了。', '店員清除。打烊了。'], 6: ['收費亭清空。這次不用付錢。', '你終於有一次沒付錢就通過了。'], 7: ['狗叫聲停了一下。只是一下。', '……你剛剛那樣算有努力。'], 8: ['小貨車到手。不要撞到我。', '使命必達。你也是。'], 9: ['煙在東邊。快到了。', '你今天沒有拖後腿。數據異常。'], 10: ['牠倒下了。牠在發抖。', '……你做到了。'] }[STAGE] || ['這波清除。'];
+    const PW = (STAGE && SV && window.ZW_GEAR) ? { p: ZW_GEAR.power(SV).total, r: ZW_GEAR.rec(STAGE) } : null;
+    const LOSE = (() => {   // 2026-11-28 打輸：零先吐槽一句，再依這場的狀況給一句提示
+      if (PW && PW.p < PW.r * 0.85) return [[`戰力 ${PW.p}，這關建議 ${PW.r}。`, '先回去升級，「隊伍」有推薦。'], [`差 ${PW.r - PW.p} 戰力。不是你手太慢。`, '回去改裝車子或升級主角。']];
+      if (EMP_ON && G.energy >= 100) return [['EMP 充滿了你都沒按，是在收藏嗎？', '能量滿了就點我。'], ['我等了三回合，你一次都沒叫我。', '能量條變黃，就點我的頭。']];
+      if (G.maxCombo <= 3) return [['一次只消三個？你是在排隊嗎。', '先排好再一起消，連擊傷害會多很多。'], ['連擊這麼少，殭屍都在打呵欠。', '多走幾格，把同色串在一起。']];
+      if (!(G.healed > 0)) return [['鋼鐵零件是修裝甲的，你全部當裝飾？', '灰色的鋼鐵消掉，就能補車。'], ['車子被打爛，你一次都沒修。', '消灰色的鋼鐵零件可以修補裝甲。']];
+      return [['你一直放著倒數最少的那隻不管？', '先打頭上數字最小的那隻。'], ['被打穿了。數字最小的會先動手。', '先處理倒數快歸零的敵人。']];
+    })()[G.turns % 2];
+    const q = !win ? LOSE[0] + LOSE[1] : (st === 3 ? '……數據異常。你今天居然沒有拖後腿。' : QW[(G.turns + st) % QW.length]);
+    ctx.font = '700 16px "Microsoft JhengHei",sans-serif'; const qw = ctx.measureText('零：' + q).width + 30;
+    ctx.fillStyle = 'rgba(4,14,18,0.92)'; ctx.strokeStyle = CYAN; ctx.lineWidth = 1.5; roundRect(W / 2 - qw / 2, 380, qw, 38, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#c8fbff'; ctx.fillText('零：' + q, W / 2, 400);
+    ctx.font = '800 17px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#8fa0ae'; ctx.fillText(`最高連擊 ${G.maxCombo}　｜　回合 ${G.turns + (win ? 1 : 0)}`, W / 2, 456);
+    rows = [['最高傷害', fmt(G.maxHit)], ['金幣', '+' + fmt(R.coin)], ['廢鐵', '+' + fmt(R.scrap)], ['電路板', '+' + fmt(R.chip)]].concat(R.core ? [['青晶核心', '+' + R.core]] : []).filter(([n]) => n !== '電路板' || R.chip).filter(([n]) => n !== '金幣' || R.coin);   // 用到才出現
+    const extra = [R.fuel ? `汽油 +${R.fuel}` : '', R.core ? `青晶核心 +${R.core}` : '', R.blueprint ? '載具藍圖 +1！' : '', G.reward.item ? `裝備：${ZW_GEAR.ITEMS[G.reward.item].n}！` : '', G.reward.frag ? `🧩${{ scrap: '廢鐵採集機器人', oil: '石油收集器', power: '電能機器人' }[G.reward.frag.k]}碎片 ×${G.reward.frag.n}` : ''].filter(Boolean).join('　');
     if (extra) { ctx.font = '800 16px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#9ff8ff'; ctx.fillText(extra, W / 2, 688); }
   }
   rows.forEach(([k, v], i) => {
@@ -1277,17 +1518,20 @@ function drawResult() {
     ctx.font = '700 18px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#a9c4cc'; ctx.fillText(k, 110, y);
     ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = '900 20px "Microsoft JhengHei",sans-serif'; ctx.fillText(v, W - 110, y);
   });
-  if (!STAGE && G.picked && G.picked.length) { ctx.textAlign = 'center'; ctx.font = '700 13px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#6f8592'; ctx.fillText('改裝：' + G.picked.join('、'), W / 2, 690); }
+  if (!STAGE && G.picked && G.picked.length) { ctx.textAlign = 'center'; ctx.font = '700 15px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#6f8592'; ctx.fillText('改裝：' + G.picked.join('、'), W / 2, 690); }
   btnRect = { x: W / 2 - 120, y: 730, w: 240, h: 64 }; btn2Rect = null;
-  const nextN = STAGE ? (win ? (STAGE < 11 ? STAGE + 1 : 0) : STAGE) : 0;   // 過關→下一關；打輸→再試一次；頭目打贏→只能回基地
-  if (STAGE && nextN) btn2Rect = { x: W / 2 - 90, y: 806, w: 180, h: 44 };
+  const toBase = STAGE === 1 && win;   // 1-1 打完：不給下一關，先回基地看資源介紹
+  const nextN = STAGE && !toBase ? (win ? (STAGE < ZN ? STAGE + 1 : 0) : STAGE) : 0;   // 過關→下一關；打輸→再試一次；頭目打贏→只能回基地
+  if (toBase) { ctx.font = '800 16px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#ffd23f'; ctx.textAlign = 'center'; ctx.fillText('撿了不少東西。先回車旁整理一下。', W / 2, 716); }
+  if ((STAGE && nextN) || OT) btn2Rect = { x: W / 2 - 90, y: 806, w: 180, h: 44 };
   ctx.fillStyle = CYAN; ctx.shadowColor = CYAN; ctx.shadowBlur = 20; roundRect(btnRect.x, btnRect.y, btnRect.w, btnRect.h, 32); ctx.fill(); ctx.shadowBlur = 0;
-  ctx.fillStyle = '#00262c'; ctx.font = '900 24px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(STAGE ? (nextN ? (win ? `下一關（第 ${nextN === 11 ? '頭目' : nextN} 關）` : '再試一次') : '回基地') : TRIAL_FLOW ? '繼續' : '再玩一次', W / 2, btnRect.y + 33);
+  ctx.fillStyle = '#00262c'; ctx.font = '900 24px "Microsoft JhengHei",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(STAGE ? (nextN ? (win ? (STAGE > CLEARED && HOME_AFTER.includes(STAGE) ? '回去看看' : `下一關（${SCODE(nextN)}）`) : '再試一次') : '回營地') : TRIAL_FLOW ? '繼續' : OT ? '再加班一次' : '再玩一次', W / 2, btnRect.y + 33);
   if (btn2Rect) { ctx.fillStyle = 'rgba(4,14,18,0.9)'; ctx.strokeStyle = CYAN; ctx.lineWidth = 1.5; roundRect(btn2Rect.x, btn2Rect.y, btn2Rect.w, btn2Rect.h, 22); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = CYAN; ctx.font = '800 18px "Microsoft JhengHei",sans-serif'; ctx.fillText('回基地', W / 2, btn2Rect.y + 23); }
-  if (STAGE && nextN) { ctx.font = '700 12px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#8fa0ae'; ctx.fillText(nextN === 11 ? '頭目關要花燃料 20' : '要花燃料 10', W / 2, 716); }
-  if (fuelMsg) { ctx.font = '800 15px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#ff9a9a'; ctx.fillText(fuelMsg, W / 2, 864); }
-  ctx.font = '700 13px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#6f8592'; if (!fuelMsg) ctx.fillText('廢域方舟｜動嘴做遊戲', W / 2, 880);
+    ctx.fillStyle = CYAN; ctx.font = '800 18px "Microsoft JhengHei",sans-serif'; ctx.fillText(STAGE && !win ? '回去升級' : '回營地', W / 2, btn2Rect.y + 23); }
+  const freeFuel = !SV || (SV.tier || 1) < 2;   // 2026-11-27 還沒裝石油收集器＝踩腳踏車，不花汽油
+  if (STAGE && nextN && !freeFuel) { ctx.font = '700 15px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#8fa0ae'; ctx.fillText(nextN === ZN ? '頭目關要花汽油 20' : '要花汽油 10', W / 2, 716); }
+  if (fuelMsg) { ctx.font = '800 17px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#ff9a9a'; ctx.fillText(fuelMsg, W / 2, 864); }
+  ctx.font = '700 15px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#6f8592'; if (!fuelMsg) ctx.fillText('廢域方舟｜動嘴做遊戲', W / 2, 880);
   ctx.restore();
 }
 function drawTitle() {
@@ -1308,13 +1552,98 @@ function drawTitle() {
   const ty0 = IMG.bg ? -150 : 0;
   ctx.fillStyle = RED; ctx.globalAlpha = 0.6; ctx.fillRect(W / 2 - 170, 352 + ty0, 340, 2); ctx.globalAlpha = 1;
   sigil(W / 2, 380 + ty0, 3, CYAN, 1);
-  ctx.font = '900 30px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = CYAN; ctx.shadowColor = CYAN; ctx.shadowBlur = 14; ctx.fillText(STAGE ? `零號廢域 第 ${STAGE === 11 ? '頭目' : STAGE} 關` : '247 天後', W / 2, 418 + ty0); ctx.shadowBlur = 0;
-  ctx.font = '700 15px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#8fa0ae'; ctx.fillText(STAGE ? `載具：${VEH_NAMES[TIER - 1]} Lv.${TIER}${SUB ? ' +' + SUB : ''}｜武器 ${SLOTS.length} 座` : '零號廢域｜載具：青晶房車 Lv.6｜試玩', W / 2, 452 + ty0);
+  ctx.font = '900 30px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = CYAN; ctx.shadowColor = CYAN; ctx.shadowBlur = 14; ctx.fillText(OT ? '加班模式' : STAGE ? `${STAGE > 7 ? '第一章' : '第零章'}　${SCODE(STAGE)}` : '247 天後', W / 2, 418 + ty0); ctx.shadowBlur = 0;
+  ctx.font = '700 17px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#8fa0ae'; ctx.fillText(OT ? `${OT_DAY} 的盤面｜全部玩家同一盤｜能力統一` : STAGE ? `載具：${BIKE ? '破腳踏車' : VEH_NAMES[TIER - 1]} Lv.${TIER}${SUB ? ' +' + SUB : ''}｜武器 ${SLOTS.length} 座` : '零號廢域｜載具：青晶房車 Lv.6｜試玩', W / 2, 452 + ty0);
   btnRect = { x: W / 2 - 120, y: IMG.bg ? 660 : 560, w: 240, h: 70 };
   ctx.fillStyle = CYAN; ctx.shadowColor = CYAN; ctx.shadowBlur = 24 * pulse; roundRect(btnRect.x, btnRect.y, btnRect.w, btnRect.h, 35); ctx.fill(); ctx.shadowBlur = 0;
   ctx.fillStyle = '#00262c'; ctx.font = '900 30px "Microsoft JhengHei",sans-serif'; ctx.fillText(STAGE ? '出發' : '開始', W / 2, btnRect.y + 36);
-  ctx.font = '700 14px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#6f8592';
-  ['按住零件拖動，經過的零件會交換位置', '橫排或直排 3 個以上相同 → 合成攻擊', '敵人頭上的數字歸零就會攻擊房車'].forEach((s, i) => ctx.fillText(s, W / 2, (IMG.bg ? 775 : 700) + i * 26));
+  ctx.font = '700 16px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#6f8592';
+  ['按住零件拖動，經過的零件會交換位置', '橫排或直排 3 個以上相同 → 合成攻擊', '敵人頭上的數字歸零就會攻擊車子'].forEach((s, i) => ctx.fillText(s, W / 2, (IMG.bg ? 775 : 700) + i * 26));
+  ctx.restore();
+}
+const TIPS = {
+  3: { t: '鐵鏽：護車', d: ['點牠的頭像 → 這一回合的小攻擊，牠會全部擋下。', '每關只能用一次。', '敵人頭上的數字變成 1 的時候，最適合點。'], x: 34, y: 178, r: 30 },
+  5: { t: '頭目：鏽塊', d: ['頭目會把零件鏽掉。鏽塊不能合成，', '而且每回合都會腐蝕車子。', '在旁邊合成灰色零件可以敲碎它。'], x: W / 2, y: BY + 2 * CELL, r: 70 },
+};
+function tipSeen(n) { try { return localStorage.getItem('zw-tip-' + n) === '1'; } catch (e) { return false; } }
+function drawTip() {
+  const T = TIPS[SL]; if (!T) return; const k = Math.min(1, (G.tipT || 0) * 4), pu = 0.5 + 0.5 * Math.sin(G.t * 6);
+  ctx.save(); ctx.globalAlpha = k;
+  ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(T.x, T.y, T.r, 0, Math.PI * 2, true); ctx.fill();   // 挖一個洞照亮要點的地方
+  ctx.strokeStyle = `rgba(255,214,120,${0.6 + 0.4 * pu})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(T.x, T.y, T.r + 4 * pu, 0, 7); ctx.stroke();
+  const bx = 40, by = 560, bw = W - 80, bh = 190;
+  ctx.fillStyle = 'rgba(8,14,20,0.96)'; ctx.strokeStyle = '#ffd28a'; ctx.lineWidth = 2; roundRect(bx, by, bw, bh, 16); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffd28a'; ctx.font = '900 24px "Microsoft JhengHei",sans-serif'; ctx.fillText(T.t, W / 2, by + 34);
+  ctx.fillStyle = '#e8f6f8'; ctx.font = '700 17px "Microsoft JhengHei",sans-serif'; T.d.forEach((l, i) => ctx.fillText(l, W / 2, by + 76 + i * 28));
+  ctx.fillStyle = `rgba(159,248,255,${0.5 + 0.5 * pu})`; ctx.font = '800 16px "Microsoft JhengHei",sans-serif'; ctx.fillText('點一下繼續', W / 2, by + bh - 16);
+  ctx.restore();
+}
+function drawC1() {
+  if (!STAGE) return;
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (HE_ON) {   // 小禾頭像＋充能圈
+    const b = HE_BTN, cx = b.x + b.w / 2, cy = b.y + b.h / 2, full = G.he >= 100, pu = 0.5 + 0.5 * Math.sin(G.t * 6);
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, 32, 0, 7); ctx.fillStyle = '#1a1410'; ctx.fill(); ctx.clip();
+    const im = ICON[full ? 'he2' : 'he']; if (im) ctx.drawImage(im, cx - 32, cy - 32, 64, 64);
+    if (!full) { ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.fillRect(cx - 32, cy - 32, 64, 64 * (1 - G.he / 100)); }
+    ctx.restore();
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.beginPath(); ctx.arc(cx, cy, 35, 0, 7); ctx.stroke();
+    ctx.strokeStyle = full ? '#ffb35c' : '#a9b3bd'; if (full) { ctx.shadowColor = '#ffb35c'; ctx.shadowBlur = 12 + 12 * pu; }
+    ctx.beginPath(); ctx.arc(cx, cy, 35, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * G.he / 100); ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.font = '800 15px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = full ? '#ffd29a' : '#9aa6b2'; ctx.fillText(full ? '點我改裝' : '小禾', cx, b.y + b.h + 8);
+  }
+  if (SL === 2 && G.state !== 'result' && ICON.dog) {   // 1-2：被追的狗縮在主角後面發抖（還是紅眼）
+    const sx = 16 + Math.sin(G.t * 30) * 1.5, sy = 448; ctx.save(); ctx.beginPath(); ctx.arc(sx + 18, sy, 18, 0, 7); ctx.fillStyle = '#2a2018'; ctx.fill(); ctx.clip(); ctx.drawImage(ICON.dog, sx, sy - 18, 36, 36);
+    ctx.fillStyle = `rgba(255,40,40,${0.25 + 0.2 * Math.sin(G.t * 6)})`; ctx.fillRect(sx, sy - 18, 36, 36); ctx.restore();
+    ctx.font = '700 14px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#ff9a9a'; ctx.fillText('發抖中', sx + 18, sy + 28);
+  }
+  if (DOG_ON) {   // 鐵鏽小頭像：擋過攻擊就變暗
+    const x = 34, y = 178, used = G.dogUsed, armed = G.dogArmed;   // 左上、小禾頭像上方
+    const danger = !used && !armed && G.state === 'player' && alive().some(e => e.k !== 'boss' && e.cd <= 1);
+    if (danger) { ctx.save(); ctx.strokeStyle = `rgba(255,90,90,${0.5 + 0.5 * Math.sin(G.t * 10)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 27, 0, 7); ctx.stroke(); ctx.restore(); }
+    if (armed) { ctx.save(); ctx.strokeStyle = '#ffd28a'; ctx.shadowColor = '#ffd28a'; ctx.shadowBlur = 16; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 26 + 3 * Math.sin(G.t * 8), 0, 7); ctx.stroke(); ctx.restore(); }
+    ctx.save(); ctx.globalAlpha = used ? 0.45 : 1; ctx.beginPath(); ctx.arc(x + (G.dogT > 0 ? Math.sin(G.t * 40) * 4 : 0), y, 20, 0, 7); ctx.fillStyle = '#2a2018'; ctx.fill(); ctx.clip();
+    if (ICON.dog) ctx.drawImage(ICON.dog, x - 20, y - 20, 40, 40); ctx.restore();
+    ctx.strokeStyle = used ? '#56616b' : '#ffd28a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 21, 0, 7); ctx.stroke();
+    ctx.font = '700 14px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = used ? '#6b7680' : '#ffd28a'; ctx.fillText(used ? '已擋過' : armed ? '待命中' : danger ? '現在點！' : '護車', x + 6, y + 32);
+  }
+  if (CHASE && G.state !== 'result') {   // 追逐倒數
+    const left = Math.max(0, CHASE - G.turns); ctx.fillStyle = 'rgba(0,0,0,0.6)'; roundRect(W / 2 - 92, 60, 184, 34, 17); ctx.fill();
+    ctx.font = '900 18px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = left <= 2 ? '#7dffb0' : '#ffe08a'; ctx.fillText(`地下入口　剩 ${left} 回合`, W / 2, 78);
+  }
+  if (G.heLineT > 0 && G.heLine) {   // 小禾說話
+    ctx.globalAlpha = Math.min(1, G.heLineT * 3); ctx.font = '800 16px "Microsoft JhengHei",sans-serif'; const w = ctx.measureText(G.heLine).width + 24;
+    ctx.fillStyle = 'rgba(40,24,8,0.92)'; ctx.strokeStyle = '#ffb35c'; ctx.lineWidth = 1.5; roundRect(92, HE_BTN.y + 14, w, 34, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffe2c0'; ctx.textAlign = 'left'; ctx.fillText(G.heLine, 104, HE_BTN.y + 31); ctx.textAlign = 'center'; ctx.globalAlpha = 1;
+  }
+  if (G.state === 'heRow') {   // 選一排
+    for (let r = 0; r < ROWS; r++) { const n = G.board[r].filter(p => p && (p.t === 3 || p.t === RUST)).length; if (!n) { ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(BX, BY + r * CELL, COLS * CELL, CELL); }
+      else { ctx.strokeStyle = `rgba(255,179,92,${0.55 + 0.4 * Math.sin(G.t * 6)})`; ctx.lineWidth = 3; ctx.strokeRect(BX + 3, BY + r * CELL + 3, COLS * CELL - 6, CELL - 6); ctx.font = '900 16px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#ffd29a'; ctx.textAlign = 'right'; ctx.fillText('×' + n, BX + COLS * CELL - 8, BY + r * CELL + 14); ctx.textAlign = 'center'; } }
+    ctx.fillStyle = 'rgba(40,24,8,0.92)'; roundRect(W / 2 - 170, BY - 48, 340, 40, 12); ctx.fill();
+    ctx.font = '900 18px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#ffd29a'; ctx.fillText('小禾：要改哪一排？點它。', W / 2, BY - 28);
+  }
+  if (G.state === 'hePick') {   // 選顏色
+    ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(0, BY - 70, W, ROWS * CELL + 90);
+    ctx.font = '900 20px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#ffd29a'; ctx.fillText('小禾：要改成什麼顏色？', W / 2, BY - 36);
+    const cs = heColors(), bw = 100, gap = 12, x0 = W / 2 - (cs.length * bw + (cs.length - 1) * gap) / 2; pickRects = [];
+    cs.forEach((t, i) => { const r = { x: x0 + i * (bw + gap), y: BY + 70, w: bw, h: 120, t }; pickRects.push(r);
+      ctx.fillStyle = TYPES[t].dark; ctx.strokeStyle = TYPES[t].color; ctx.lineWidth = 3; roundRect(r.x, r.y, r.w, r.h, 14); ctx.fill(); ctx.stroke();
+      drawPiece({ t, plus: false }, r.x + r.w / 2, r.y + 46, 0.9);
+      ctx.font = '800 17px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(TYPES[t].fx, r.x + r.w / 2, r.y + 100); if (t <= 2 && !SLOTS.includes(t)) { ctx.font = '700 14px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#9aa6b2'; ctx.fillText('（車上沒裝）', r.x + r.w / 2, r.y + 114); } });
+    if (G.heRowSel != null) { ctx.strokeStyle = '#ffb35c'; ctx.lineWidth = 3; ctx.strokeRect(BX + 2, BY + G.heRowSel * CELL + 2, COLS * CELL - 4, CELL - 4); }
+    ctx.font = '700 16px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#9aa6b2'; ctx.fillText('這一排的灰色零件和鏽塊都會改成這個顏色（點空白處取消）', W / 2, BY + 230);
+  }
+  if (G.orb) {   // 黑色報告珠
+    const o = G.orb, q = cellPos(o.c, o.r), pu = 0.5 + 0.5 * Math.sin(G.t * 5);
+    if (!o.broke) {
+      ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(BX, BY, COLS * CELL, ROWS * CELL);
+      ctx.shadowColor = '#ff3b4a'; ctx.shadowBlur = 20 + 16 * pu; const gr = ctx.createRadialGradient(q.x - 10, q.y - 12, 3, q.x, q.y, 40); gr.addColorStop(0, '#4a4f58'); gr.addColorStop(1, '#050608');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(q.x, q.y, 38, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.font = '900 17px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#ff6a74'; ctx.fillText('報告', q.x, q.y);
+      ctx.strokeStyle = `rgba(255,255,255,${0.4 + 0.5 * pu})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(q.x, q.y, 48 + 8 * pu, 0, 7); ctx.stroke();
+      ctx.font = '900 20px "Microsoft JhengHei",sans-serif'; ctx.fillStyle = '#fff'; if (!o.rec) ctx.fillText('點一下，把它按掉', q.x, q.y + 80);
+    }
+  }
   ctx.restore();
 }
 function render() {
@@ -1323,6 +1652,7 @@ function render() {
   if (OY > 0) { const tg = ctx.createLinearGradient(0, 0, 0, OY); tg.addColorStop(0, '#05070b'); tg.addColorStop(1, '#1a1f28'); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, OY + 2); ctx.fillStyle = '#07090b'; ctx.fillRect(0, OY + H - 2, W, HV - H - OY + 2); }
   ctx.translate(0, OY);
   if (G.state === 'title') { drawTitle(); drawMusicBtn(); return; }
+  if (G.state === 'story' && !G.result) { ctx.fillStyle = '#05070b'; ctx.fillRect(0, 0, W, H); return; }
   const sx = G.shake > 0 ? (Math.random() - 0.5) * G.shake : 0, sy = G.shake > 0 ? (Math.random() - 0.5) * G.shake : 0;
   ctx.save(); ctx.translate(sx, sy);
   ctx.save(); ctx.beginPath(); ctx.rect(-20, -20, W + 40, FIELD_H + 20); ctx.clip();
@@ -1336,7 +1666,7 @@ function render() {
       ctx.fillStyle = '#ffd0d4'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, W / 2, 38); ctx.restore(); }
   }
   ctx.restore();
-  drawUI(); drawHero(); drawFX(); drawTutorial(); drawCombo();
+  drawUI(); drawHover(); drawHero(); drawC1(); drawFX(); drawTutorial(); drawCombo(); if (G.state === 'tip') drawTip();
   if (G.bannerT > 0) {
     const t = G.bannerT, a = Math.min(1, t * 3, (1.6 - t) * 5);
     ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 150, W, 70);
@@ -1358,9 +1688,15 @@ cv.addEventListener('pointerdown', ev => {
   ev.preventDefault(); audioInit(); const p = toXY(ev);
   if (inRect(p, MUSIC_BTN)) { toggleMusic(); return; }
   if (G.state === 'title') { if (inRect(p, btnRect)) startGame(); return; }
-  if (G.state === 'result') { if (STAGE && inRect(p, btn2Rect)) { location.href = '../'; return; }
-    if (inRect(p, btnRect)) { if (STAGE) { const n = G.result.win ? (STAGE < 11 ? STAGE + 1 : 0) : STAGE; if (n) goStage(n); else location.href = '../'; } else if (TRIAL_FLOW) location.href = '../?from=trial'; else startGame(); } return; }
+  if (G.state === 'result') { if ((STAGE || OT) && inRect(p, btn2Rect)) { location.href = '../'; return; }
+    if (inRect(p, btnRect)) { if (STAGE) { const n = G.result.win ? (STAGE < ZN ? STAGE + 1 : 0) : STAGE; if (G.result.win && STAGE > CLEARED && HOME_AFTER.includes(STAGE)) location.href = '../?from=s' + STAGE; else if (n) goStage(n); else location.href = '../'; } else if (TRIAL_FLOW) location.href = '../?from=trial'; else startGame(); } return; }
   if (G.state === 'cards') { cardRects.forEach((r, i) => { if (inRect(p, r)) chooseCard(i); }); return; }
+  if (G.state === 'tip') { if ((G.tipT || 0) > 0.4) { G.state = 'player'; try { localStorage.setItem('zw-tip-' + SL, '1'); } catch (e) {} } return; }
+  if (G.state === 'orb') { if (G.orb && Math.hypot(p.x - cellPos(G.orb.c, G.orb.r).x, p.y - cellPos(G.orb.c, G.orb.r).y) < 70) tapOrb(); return; }
+  if (G.state === 'heRow') { const cell = boardCellAt(p.x, p.y); if (cell.inside) { if (!G.board[cell.r].some(q => q && (q.t === 3 || q.t === RUST))) { G.heLine = '這排沒有灰零件。選亮的那幾排。'; G.heLineT = 1.8; return; } G.heRowSel = cell.r; G.state = 'hePick'; SFX.card(); } else G.state = 'player'; return; }
+  if (G.state === 'hePick') { const r = pickRects.find(r => inRect(p, r)); if (r) heConvert(r.t); else { G.state = 'player'; G.heRowSel = null; } return; }
+  if (G.state === 'player' && DOG_ON && !G.dogUsed && Math.hypot(p.x - 34, p.y - 178) < 26) { G.dogArmed = !G.dogArmed; SFX.card(); say(G.dogArmed ? '鐵鏽待命。這回合的小攻擊牠會擋。' : '鐵鏽退下了。'); return; }
+  if (G.state === 'player' && HE_ON && Math.hypot(p.x - (HE_BTN.x + HE_BTN.w / 2), p.y - (HE_BTN.y + HE_BTN.h / 2)) < 42) { if (G.he >= 100) { G.state = 'heRow'; SFX.card(); } else { G.heLine = `灰色零件再多一點（${Math.floor(G.he)}%）`; G.heLineT = 1.8; } return; }
   if (G.state === 'player') {
     if (G.ai.drawX && Math.hypot(p.x - G.ai.drawX, p.y - G.ai.drawY) < 48 && G.energy >= 100) { useEMP(); return; }
     if (beginDrag(p.x, p.y)) { pid = ev.pointerId; try { cv.setPointerCapture(pid); } catch (e) {} }
@@ -1379,6 +1715,73 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 newGame(); requestAnimationFrame(loop);
+if (TRIAL_FLOW && window.Story && C1().scenes.t0a) { G.state = 'story'; Story.play('t0a', { name: '我', base: '../', onDone: () => { audioInit(); startGame(); } }); }   // 2026-11-28 試玩：接開場影片
+const CLEARED = (SV && SV.cleared && SV.cleared.zero) || 0;
+if (STAGE && window.Story && CLEARED >= STAGE && POST[STAGE] && !storySeen(POST[STAGE])) {   // 上次過關後的劇情沒看完 → 補播
+  G.state = 'story';
+  Story.play(POST[STAGE], { name: heroName(), base: '../', onDone: () => { storyMark(POST[STAGE]); G.state = 'title'; } });
+} else if (STAGE && PRE[STAGE] && window.Story && (STORY_EVERY || !storySeen(PRE[STAGE]))) {
+  const firstTime = !storySeen(PRE[STAGE]);
+  G.state = 'story';
+  Story.play(PRE[STAGE], { name: heroName(), base: '../', onDone: () => { storyMark(PRE[STAGE]); audioInit(); startGame(); },
+    onTap: win => { if (!win || !firstTime) return; try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); s.res = s.res || {}; s.res.scrap = (s.res.scrap || 0) + 10; localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch (e) {} } });   // 甩掉店員殭屍：多撿 10 個廢鐵
+}
+
+// ── 寬螢幕（電腦／橫拿平板，2026-11-26）：兩邊空白換成模糊背景＋左右資訊欄；直式手機不受影響（文字用 tr()，見 i18n.js）──
+if (window.ZW_WIDE) {
+  const tr = window.tr || (s => s);
+  ZW_WIDE.init({ bg: (FIELD_ALT && FIELD_ALT[0]) || '../img/home_bg.webp', stageW: () => W * SCALE });
+  const fmtN = n => Math.round(n || 0).toLocaleString('en-US');
+  const bar = (v, c) => `<div class="bar"><i style="width:${Math.max(0, Math.min(100, v * 100)).toFixed(1)}%;background:${c}"></i></div>`;
+  const LABEL = OT ? tr('加班模式') : STAGE ? tr('第零章　第 {n} 關', { n: STAGE }) : tr('包圍');
+  const VEH = tr(TIER === 6 ? '青晶房車' : BIKE ? '破腳踏車' : VEH_NAMES[TIER - 1]);
+  const wideTick = () => {
+    if (!ZW_WIDE.on || !G) return;
+    const inBattle = !['title', 'story'].includes(G.state);
+    let l = `<h4>${tr('我方')}</h4><div class="big">${VEH}${SUB ? ' +' + SUB : ''}</div><div class="dim">${tr('駕駛：{name}　AI：零', { name: heroName() })}</div>`;
+    if (inBattle) {
+      const a = G.armor / G.armorMax;
+      l += `<hr><div class="row"><span>${tr('裝甲')}</span><span>${fmtN(G.armor)} / ${fmtN(G.armorMax)}</span></div>${bar(a, a > 0.3 ? '#3ff0ff' : '#ff4a4a')}`;
+      l += `<div class="row"><span>${tr('零的 EMP')}</span><span>${G.energy >= 100 ? tr('⚡ 點零發動') : Math.floor(G.energy) + '%'}</span></div>${bar(G.energy / 100, '#b46bff')}`;
+      l += `<div class="row"><span>${tr('連擊')}</span><span>${tr('目前 {a}　最高 {b}', { a: G.combo || 0, b: G.maxCombo || 0 })}</span></div>`;
+      if (STAGE && !OT) l += `<div class="dim">${tr('第三顆星：{n} 連擊以上', { n: STAR_COMBO })}</div>`;
+      if (DOG_ON || HE_ON) l += `<hr><h4>${tr('隊友')}</h4>`;
+      if (DOG_ON) l += `<div class="row"><span>🐕 ${tr('鐵鏽')}</span><span class="dim">${tr(G.dogUsed ? '已經出手' : G.dogArmed ? '待命中' : '可以擋一次小攻擊')}</span></div>`;
+      if (HE_ON) l += `<div class="row"><span>🔧 ${tr('小禾 改裝')}</span><span>${Math.floor(G.he)}%</span></div>${bar(G.he / 100, '#ffd23f')}`;
+    }
+    let r = `<h4>${tr('戰況')}</h4><div class="big">${LABEL}</div>`;
+    if (inBattle) {
+      r += `<div class="dim">${CHASE ? tr('撐過 {n} 回合就到入口（已撐 {k} 回合）', { n: CHASE, k: Math.min(G.turns || 0, CHASE) }) : OT ? tr('第 {n} 波', { n: G.wave + 1 }) : tr('第 {n} / {m} 波', { n: Math.min(G.wave + 1, WAVES.length), m: WAVES.length })}</div><hr><h4>${tr('敵人')}</h4>`;
+      const es = G.enemies.filter(e => e.hp > 0);
+      r += es.length ? es.map(e => `<div class="en row"><span>${tr(e.K.name)}</span><span class="dim">${tr('{n} 回合後攻擊', { n: e.cd })}</span></div>${bar(e.hp / e.maxHp, '#ff4a4a')}`).join('') : `<div class="dim">${tr('這一波清空了')}</div>`;
+      r += `<hr><div class="row"><span>${tr('總傷害')}</span><span>${fmtN(G.totalDmg)}</span></div><div class="row"><span>${tr('最高一擊')}</span><span>${fmtN(G.maxHit)}</span></div><div class="row"><span>${tr('回合')}</span><span>${G.turns || 0}</span></div>`;
+    }
+    r += `<div class="tip">🖱 ${tr('滑鼠按住零件拖曳，放開就合成。')}<br>${tr('畫面會跟著視窗大小自動調整。')}</div>`;
+    ZW_WIDE.set('L', l); ZW_WIDE.set('R', r);
+  };
+  setInterval(wideTick, 250); wideTick();
+}
+// ── 滑鼠：移到零件／按鈕上會變亮、游標變手 ──
+cv.addEventListener('pointermove', ev => {
+  if (ev.pointerType !== 'mouse') return;
+  if (G.state === 'drag') { cv.style.cursor = 'grabbing'; return; }
+  const p = toXY(ev); let cur = 'default'; G.hover = null;
+  const btns = [MUSIC_BTN].concat(['title', 'result'].includes(G.state) ? [btnRect, btn2Rect] : [], G.state === 'cards' ? cardRects : [], G.state === 'hePick' ? pickRects : []);
+  if (btns.some(r => inRect(p, r))) cur = 'pointer';
+  else if (G.state === 'player') {
+    const c = boardCellAt(p.x, p.y);
+    if (c.inside) { G.hover = c; cur = 'grab'; }
+    else if ((G.ai.drawX && G.energy >= 100 && Math.hypot(p.x - G.ai.drawX, p.y - G.ai.drawY) < 48) || (HE_ON && Math.hypot(p.x - (HE_BTN.x + HE_BTN.w / 2), p.y - (HE_BTN.y + HE_BTN.h / 2)) < 42) || (DOG_ON && !G.dogUsed && Math.hypot(p.x - 34, p.y - 178) < 26)) cur = 'pointer';
+  } else if (['heRow', 'orb', 'tip'].includes(G.state)) cur = 'pointer';
+  cv.style.cursor = cur;
+});
+cv.addEventListener('pointerleave', () => { G.hover = null; });
+function drawHover() {
+  const h = G.hover; if (!h || G.state !== 'player') return;
+  const p = cellPos(h.c, h.r);
+  ctx.save(); ctx.strokeStyle = 'rgba(63,240,255,0.9)'; ctx.lineWidth = 3; ctx.shadowColor = CYAN; ctx.shadowBlur = 14; ctx.fillStyle = 'rgba(200,255,255,0.10)';
+  roundRect(p.x - CELL / 2 + 4, p.y - CELL / 2 + 4, CELL - 8, CELL - 8, 14); ctx.fill(); ctx.stroke(); ctx.restore();
+}
 
 // ═══════════════ 模擬試玩用介面（不影響遊戲） ═══════════════
 window.__dev = {
@@ -1412,8 +1815,24 @@ window.__dev = {
   },
   chooseCard(i) { chooseCard(i || 0); },
   emp() { useEMP(); },
+  dog() { if (DOG_ON && !G.dogUsed) G.dogArmed = true; },
+  he(i) { if (G.he >= 100 && G.state === 'player') { G.state = 'hePick'; heConvert(heColors()[i || 0]); } },
 };
+// 測試用：直接過關（只在測試網址和本機出現，正式版沒有）
+if (/zero-test/.test(location.pathname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  const sk = document.createElement('button');
+  sk.textContent = '⏭ 跳過（測試）';
+  sk.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:50;padding:8px 14px;border-radius:18px;border:1px solid #ffd28a;background:rgba(8,14,20,0.85);color:#ffd28a;font:800 14px "Microsoft JhengHei",sans-serif';
+  sk.addEventListener('click', ev => {
+    ev.stopPropagation();
+    if (['result', 'story', 'orb', 'cards'].includes(G.state) || G.result) return;
+    if (G.drag) endDrag();
+    G.maxCombo = Math.max(G.maxCombo, STAR_COMBO); G.armor = Math.max(G.armor, G.armorMax * 0.5);   // 跳過直接給三顆星
+    finish(true);
+  });
+  document.body.appendChild(sk);
+  setInterval(() => { sk.style.display = (G.state === 'result' || G.state === 'story' || G.state === 'orb' || G.result) ? 'none' : 'block'; }, 300);
+}
 </script>
-<div class="tmg-privacy" style="font-size:11px;line-height:1.6;opacity:.7;text-align:center;margin:10px auto 0;max-width:520px">本站使用 Google Analytics 統計匿名瀏覽數據，不收集個人身分資料。排行榜只存你自己輸入的名字和成績。</div>
 </body>
 </html>

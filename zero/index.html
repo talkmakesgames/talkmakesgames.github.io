@@ -11,7 +11,7 @@
   :root { --cyan:#3ff0ff; --red:#ff2d3c; --ink:#e8f6f8; --dim:#8fa0ae; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
   html,body { margin:0; height:100%; background:#05070b; overflow:hidden; font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; color:var(--ink); }
-  #stage { position:absolute; left:50%; top:50%; width:540px; height:960px; transform-origin:50% 50%; overflow:hidden; background:#0a0c10; }
+  #stage { position:absolute; left:50%; top:50%; width:540px; height:960px; transform-origin:50% 50%; overflow:hidden; background:#0a0c10; z-index:1; }
   .scr { position:absolute; inset:0; display:none; }
   .scr.on { display:block; }
   .bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
@@ -21,77 +21,146 @@
   .panel { position:absolute; left:18px; right:18px; background:rgba(4,12,16,.94); border:1.5px solid var(--cyan); border-radius:14px; box-shadow:0 0 30px rgba(63,240,255,.25); }
   .close { position:absolute; top:14px; right:14px; width:46px; height:46px; border-radius:50%; background:rgba(4,14,18,.85); border:1.5px solid var(--cyan); color:var(--cyan); font:900 24px sans-serif; z-index:5; }
   .title { position:absolute; top:22px; left:0; right:0; text-align:center; font:900 30px "Microsoft JhengHei",sans-serif; color:var(--ink); text-shadow:0 0 14px var(--cyan); }
-  #acctBtn { position:absolute; top:104px; right:12px; padding:6px 12px; border-radius:999px; background:rgba(4,12,16,.85); border:1.5px solid rgba(63,240,255,.7); color:#c8fbff; font:800 13px sans-serif; z-index:4; }
-  #questBtn { position:absolute; left:12px; top:112px; width:84px; height:84px; border-radius:16px; background:rgba(4,12,16,.88); border:1.5px solid #ffd23f; color:#ffd23f; font:900 15px sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; z-index:4; box-shadow:0 0 14px rgba(255,210,63,.35); }
+  #acctBtn { position:absolute; top:104px; right:12px; padding:6px 12px; border-radius:999px; background:rgba(4,12,16,.85); border:1.5px solid rgba(63,240,255,.7); color:#c8fbff; font:800 16px sans-serif; z-index:4; }
+  #questBtn { position:absolute; left:12px; top:112px; width:84px; height:84px; border-radius:16px; background:rgba(4,12,16,.88); border:1.5px solid #ffd23f; color:#ffd23f; font:900 17px sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; z-index:4; box-shadow:0 0 14px rgba(255,210,63,.35); }
   #questBtn b { font-size:30px; line-height:1; }
   #questBtn .dot { position:absolute; top:-6px; right:-6px; min-width:24px; height:24px; border-radius:12px; background:#ff3b3b; color:#fff; font:900 14px/24px sans-serif; text-align:center; padding:0 6px; display:none; }
   .card.q { display:flex; align-items:center; gap:10px; text-align:left; padding:10px 12px; }
-  .q .qt { flex:1; } .q .qt div:first-child { font:900 15px sans-serif; color:#e8f6f8; } .q .qt .sub { font-size:12px; }
+  .q .qt { flex:1; } .q .qt div:first-child { font:900 17px sans-serif; color:#e8f6f8; } .q .qt .sub { font-size:15px; }
   .q .bar { height:6px; background:rgba(255,255,255,.12); border-radius:3px; margin-top:5px; overflow:hidden; } .q .bar i { display:block; height:100%; background:var(--cyan); }
-  .q button { width:76px; height:40px; border-radius:10px; border:none; font:900 15px sans-serif; background:#ffd23f; color:#3a2600; }
+  .q button { width:76px; height:40px; border-radius:10px; border:none; font:900 17px sans-serif; background:#ffd23f; color:#3a2600; }
   .q button:disabled { background:rgba(255,255,255,.12); color:#8fa0ae; }
   .q.done { opacity:.45; }
   #modal { position:absolute; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; z-index:60; }
   #modal .box { width:460px; background:rgba(4,12,16,.97); border:1.5px solid var(--cyan); border-radius:14px; padding:20px; text-align:center; }
   #modal h3 { margin:0 0 10px; font:900 22px sans-serif; color:var(--cyan); }
-  #modal p { margin:6px 0 14px; font:700 15px sans-serif; color:#d8f6fa; line-height:1.6; }
-  #modal button { display:block; width:100%; margin-top:10px; height:50px; border-radius:12px; border:1.5px solid var(--cyan); background:rgba(63,240,255,.12); color:#e8ffff; font:800 16px sans-serif; }
+  #modal p { margin:6px 0 14px; font:700 17px sans-serif; color:#d8f6fa; line-height:1.6; }
+  #modal button { display:block; width:100%; margin-top:10px; height:50px; border-radius:12px; border:1.5px solid var(--cyan); background:rgba(63,240,255,.12); color:#e8ffff; font:800 18px sans-serif; }
   #modal button.main { background:var(--cyan); color:#00262c; }
-  #toast { position:absolute; left:50%; bottom:150px; transform:translateX(-50%); background:rgba(4,14,18,.94); border:1.5px solid var(--cyan); color:#c8fbff; padding:12px 18px; border-radius:10px; font:700 16px sans-serif; z-index:50; opacity:0; transition:opacity .25s; pointer-events:none; white-space:nowrap; }
+  #toast { position:absolute; left:50%; bottom:150px; transform:translateX(-50%); background:rgba(4,14,18,.94); border:1.5px solid var(--cyan); color:#c8fbff; padding:12px 18px; border-radius:10px; font:700 18px sans-serif; z-index:70; opacity:0; transition:opacity .25s; pointer-events:none; white-space:nowrap; }
   #toast.show { opacity:1; }
   /* 影片 */
   #scr-video { background:#000; }
   #vid { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   #tapStart { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px; background:rgba(0,0,0,.65); font:900 26px sans-serif; color:var(--cyan); }
-  #skip { position:absolute; top:18px; right:18px; padding:9px 16px; font:800 16px sans-serif; border-radius:999px; background:rgba(0,0,0,.55); color:#fff; border:1px solid rgba(255,255,255,.5); z-index:3; }
+  #skip { position:absolute; top:18px; right:18px; padding:9px 16px; font:800 18px sans-serif; border-radius:999px; background:rgba(0,0,0,.55); color:#fff; border:1px solid rgba(255,255,255,.5); z-index:3; }
+  #vfast { position:absolute; top:18px; right:150px; padding:9px 16px; font:800 18px sans-serif; border-radius:999px; background:rgba(0,0,0,.55); color:#fff; border:1px solid rgba(255,255,255,.5); z-index:3; }
+  #vfast.on { background:#3ff0ff; color:#031016; }
   #vidSub { position:absolute; left:0; right:0; bottom:200px; text-align:center; font:900 34px sans-serif; color:#9ff8ff; text-shadow:0 0 6px #002a30,0 0 2px #000,2px 2px 0 #000; opacity:0; transition:opacity .3s; }
   /* 取名 */
   #nameBox { position:absolute; left:52px; right:52px; top:330px; height:150px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
   #nameAsk { font:900 20px sans-serif; color:#c8fbff; text-shadow:0 0 8px var(--cyan); text-align:center; line-height:1.5; }
-  #nameIn { width:300px; height:52px; font:900 26px sans-serif; text-align:center; color:#fff; background:rgba(0,30,36,.75); border:2px solid var(--cyan); border-radius:10px; outline:none; user-select:text; -webkit-user-select:text; }
+  #nameIn { width:240px; height:52px; font:900 26px sans-serif; text-align:center; color:#fff; background:rgba(0,30,36,.75); border:2px solid var(--cyan); border-radius:10px; outline:none; user-select:text; -webkit-user-select:text; }
   #zeroLine { position:absolute; left:40px; right:40px; top:200px; font:700 17px sans-serif; color:#c8fbff; background:rgba(4,14,18,.9); border:1.5px solid var(--cyan); border-radius:10px; padding:10px 14px; line-height:1.55; display:none; }
   /* 首頁 */
   #topbar { position:absolute; top:10px; left:10px; right:10px; display:flex; gap:6px; }
   .res { flex:1; display:flex; align-items:center; gap:4px; background:rgba(4,12,16,.82); border:1px solid rgba(63,240,255,.45); border-radius:999px; padding:3px 8px 3px 3px; font:900 14px "Arial Black","Microsoft JhengHei",sans-serif; color:#fff; white-space:nowrap; }
   .res img { width:28px; height:28px; object-fit:contain; }
   #who { position:absolute; top:58px; left:14px; font:900 17px sans-serif; text-shadow:0 0 6px #000,0 0 2px #000; }
-  #who small { display:block; font:700 13px sans-serif; color:#ffd8a8; }
+  #who small { display:block; font:700 16px sans-serif; color:#ffd8a8; }
   #homeLogo { position:absolute; top:56px; right:8px; width:170px; mix-blend-mode:screen; opacity:.95; }
   #vehicle { position:absolute; left:50%; top:560px; transform:translate(-50%,-100%); width:390px; filter:drop-shadow(0 12px 10px rgba(0,0,0,.6)); cursor:pointer; }
+  #storeGrid { display:block !important; }
+  .sthead { display:flex; justify-content:space-between; align-items:center; background:rgba(4,12,16,.9); border:1.5px solid rgba(63,240,255,.5); border-radius:12px; padding:10px 12px; font:800 17px sans-serif; color:var(--ink); }
+  .sthead b { color:#ffd23f; } .sthead small { color:var(--dim); font-size:15px; }
+  .sthead button { background:#ffd23f; color:#2a1c00; border:0; border-radius:10px; padding:8px 16px; font:900 17px sans-serif; } .sthead button.dim { opacity:.45; }
+  .stgrid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:10px; }
+  .stc { aspect-ratio:1; background:rgba(4,12,16,.88); border:1.5px solid rgba(63,240,255,.35); border-radius:10px; position:relative; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .stc img { width:72%; height:72%; object-fit:contain; } .stc .gi { font-size:44px; }
+  .stc i { position:absolute; right:5px; bottom:3px; font:900 17px sans-serif; font-style:normal; color:#fff; text-shadow:0 0 4px #000,0 0 2px #000; }
+  .stc em { position:absolute; left:5px; top:3px; font:900 15px sans-serif; font-style:normal; background:#3ff0ff; color:#00262c; border-radius:4px; padding:0 4px; }
+  .stc.sel { border-color:#ffd23f; box-shadow:0 0 12px rgba(255,210,63,.6); } .stc.empty { background:rgba(4,12,16,.5); border-style:dashed; border-color:rgba(63,240,255,.15); cursor:default; }
+  .stinfo { margin-top:12px; background:rgba(4,12,16,.94); border:1.5px solid #ffd23f; border-radius:12px; padding:12px; min-height:110px; }
+  .sti { display:flex; gap:12px; align-items:flex-start; color:var(--ink); font:700 17px sans-serif; } .sti img { width:70px; height:70px; object-fit:contain; flex:none; } .sti .gi.big { font-size:56px; width:70px; text-align:center; flex:none; }
+  .sti b { font:900 18px sans-serif; } .sti small { color:#9ff8ff; font:800 17px sans-serif; } .sti p { margin:6px 0 0; line-height:1.5; } .sti .dimt { color:var(--dim); font-size:15px; }
+  .stbar { height:6px; border-radius:3px; background:rgba(255,255,255,.1); margin-top:6px; overflow:hidden; } .stbar i { display:block; height:100%; background:#3ff0ff; }
+  #guide { position:fixed; inset:0; z-index:60; }
+  #guide .ghole { position:fixed; border-radius:18px; box-shadow:0 0 0 9999px rgba(0,0,0,.62), 0 0 22px 6px rgba(255,210,63,.8) inset; border:3px solid #ffd23f; pointer-events:none; transition:all .2s; }
+  #guide .garr { position:fixed; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; pointer-events:none; animation:vabob .8s ease-in-out infinite alternate; }
+  #guide .garr.nudge span { animation:gnud .4s; }
+  @keyframes gnud { 25% { transform:translateX(-8px) } 75% { transform:translateX(8px) } }
+  #guide .garr span, #vehArrow span { background:#ffd23f; color:#2a1c00; font:900 20px sans-serif; padding:8px 16px; border-radius:999px; box-shadow:0 0 18px rgba(255,210,63,.7); white-space:nowrap; }
+  #guide .garr b, #vehArrow b { color:#ffd23f; font-size:44px; line-height:1; text-shadow:0 0 12px rgba(255,210,63,.8); }
+  @keyframes vabob { from { margin-top:0 } to { margin-top:18px } }
   #vehName { position:absolute; left:0; right:0; top:576px; text-align:center; font:900 17px sans-serif; text-shadow:0 0 6px #000,0 0 3px #000; }
   #vehName small { color:var(--cyan); }
   #zeroHome { position:absolute; left:388px; top:330px; width:92px; animation:bob 2.6s ease-in-out infinite; filter:drop-shadow(0 0 10px rgba(63,240,255,.6)); cursor:pointer; }
   @keyframes bob { 50% { transform:translateY(-10px); } }
-  #bubble { position:absolute; right:22px; top:236px; width:250px; background:rgba(4,14,18,.92); border:1.5px solid var(--cyan); border-radius:10px; padding:9px 12px; font:700 15px sans-serif; color:#c8fbff; line-height:1.5; opacity:0; transition:opacity .3s; }
+  #bubble { position:absolute; right:22px; top:236px; width:250px; background:rgba(4,14,18,.92); border:1.5px solid var(--cyan); border-radius:10px; padding:9px 12px; font:700 17px sans-serif; color:#c8fbff; line-height:1.5; opacity:0; transition:opacity .3s; }
   #goBtn { left:110px; right:110px; top:700px; height:76px; font-size:34px; letter-spacing:6px; }
-  #goBtn small { display:block; font:800 13px sans-serif; letter-spacing:0; margin-top:-2px; }
+  #goBtn small { display:block; font:800 16px sans-serif; letter-spacing:0; margin-top:-2px; }
   #menu { position:absolute; left:14px; right:14px; top:800px; display:flex; gap:10px; }
-  .mbtn { flex:1; height:118px; background:rgba(4,12,16,.86); border:1.5px solid rgba(63,240,255,.6); border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font:900 16px sans-serif; color:var(--ink); cursor:pointer; }
+  .mbtn { flex:1; height:118px; background:rgba(4,12,16,.86); border:1.5px solid rgba(63,240,255,.6); border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font:900 18px sans-serif; color:var(--ink); cursor:pointer; }
   .mbtn img { height:62px; object-fit:contain; }
   .mbtn:active { transform:scale(.96); }
+  .res .pwi { font-size:20px; line-height:1; margin-right:2px; }
   /* 回收報告 */
   #report { top:250px; padding:20px; text-align:center; z-index:20; display:none; }
   #report img { width:150px; }
   #report h3 { margin:4px 0 6px; font:900 24px sans-serif; color:var(--cyan); }
-  #report p { margin:6px 0; font:700 16px sans-serif; color:#c8fbff; line-height:1.6; }
+  #report p { margin:6px 0; font:700 18px sans-serif; color:#c8fbff; line-height:1.6; }
   .gain { display:flex; justify-content:center; gap:14px; margin:12px 0; font:900 20px "Arial Black",sans-serif; }
   .gain span { display:flex; align-items:center; gap:4px; } .gain img { width:34px; }
   /* 地圖 */
   #mapZones div { position:absolute; border-radius:16px; cursor:pointer; }
-  #stageList { top:420px; padding:16px; display:none; }
+  #stageList { top:auto; bottom:0; left:0; right:0; max-height:64%; padding:14px 14px 0; display:none; overflow-y:auto; border-radius:18px 18px 0 0; z-index:8; }   /* 2026-11-28 地圖改版：關卡詳細改成從下方滑出 */
+  #stageList #slTitle, #stageList #slSub, #stageList #nodes:empty { display:none; }
+  #slClose { position:sticky; top:0; float:right; width:38px; height:38px; border-radius:50%; border:1.5px solid var(--cyan); background:rgba(4,14,18,.95); color:var(--cyan); font:900 18px sans-serif; z-index:4; }
+  /* 世界地圖：各廢域的標記 */
+  .wz { position:absolute; display:flex; align-items:center; gap:6px; transform:translate(-14px,-50%); cursor:pointer; z-index:3; }
+  .wz i { width:28px; height:28px; border-radius:50%; border:3px solid #ff4d5a; background:rgba(40,0,6,.7); flex:0 0 auto; box-shadow:0 0 12px #ff2d3c; }
+  .wz.clear i { border-color:#3ff0ff; box-shadow:0 0 12px #3ff0ff; background:rgba(0,30,36,.8); }
+  .wz.here i { border-color:#ffd23f; box-shadow:0 0 18px #ffd23f; animation:wzp 1s ease-in-out infinite alternate; }
+  .wz.lock { opacity:.55; } .wz.lock i { border-color:#667; box-shadow:none; }
+  .wz b { font:900 17px sans-serif; color:#fff; background:rgba(4,12,16,.85); border:1.5px solid rgba(255,255,255,.25); border-radius:10px; padding:4px 10px; white-space:nowrap; }
+  .wz.clear b { border-color:#3ff0ff; } .wz.here b { border-color:#ffd23f; color:#ffd23f; }
+  .wz small { display:block; font:800 13px sans-serif; color:#cfe; }
+  .wz .car { position:absolute; left:-30px; top:-46px; width:76px; animation:vabob .8s ease-in-out infinite alternate; pointer-events:none; }
+  @keyframes wzp { from { transform:scale(1) } to { transform:scale(1.25) } }
+  /* 廢域路線圖 */
+  #zoneView { position:absolute; inset:0; display:none; z-index:6; background:#05080b; }
+  #scr-map .close { z-index:9; }
+  #zoneView .zbg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #zoneView .ztitle { position:absolute; top:20px; left:0; right:0; text-align:center; font:900 28px sans-serif; color:#fff; text-shadow:0 0 14px var(--cyan),0 0 4px #000; }
+  #zoneView .zsub { position:absolute; top:58px; left:0; right:0; text-align:center; font:800 15px sans-serif; color:#cfe; text-shadow:0 0 4px #000,0 0 6px #000; }
+  #zBackW { position:absolute; top:14px; left:14px; height:44px; padding:0 14px; border-radius:22px; border:1.5px solid var(--cyan); background:rgba(4,14,18,.88); color:var(--cyan); font:900 16px sans-serif; z-index:7; }
+  #zoneView svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .rnode { position:absolute; width:86px; transform:translate(-50%,-50%); text-align:center; font:900 15px sans-serif; color:#fff; text-shadow:0 0 4px #000,0 0 8px #000,0 0 2px #000; cursor:pointer; z-index:2; }
+  .rnode img.ic { width:52px; height:52px; display:block; margin:0 auto; }
+  .rnode.sel img.ic { filter:drop-shadow(0 0 12px #ffd23f); } .rnode.sel { color:#ffd23f; }
+  .rnode.lock { opacity:.75; }
+  .rnode .st { color:#ffd23f; font-size:13px; height:14px; }
+  .rnode .car { position:absolute; left:50%; top:-40px; width:70px; transform:translateX(-50%); animation:vabob .8s ease-in-out infinite alternate; pointer-events:none; }
+  .rnode.exit b { display:inline-block; background:rgba(4,12,16,.88); border:1.5px solid var(--cyan); border-radius:10px; padding:4px 8px; color:var(--cyan); }
+  .node.sel img { filter:drop-shadow(0 0 10px #ffd23f); } .node.sel { color:#ffd23f; }
+  #stDetail { margin-top:10px; border-top:1px solid rgba(63,240,255,.3); padding-top:10px; text-align:left; color:var(--ink); font:700 17px sans-serif; }
+  #stDetail h4 { margin:0; font:900 20px sans-serif; color:#fff; } #stDetail h4 small { color:#ffd23f; font-size:18px; margin-left:8px; }
+  #stDetail .hint { color:#9ff8ff; margin:4px 0 8px; line-height:1.5; }
+  #stDetail .lab { color:var(--dim); font:800 15px sans-serif; margin:8px 0 4px; letter-spacing:1px; }
+  #stDetail .ens { display:flex; gap:8px; } #stDetail .ens div { width:58px; text-align:center; font:700 14px sans-serif; color:#c8fbff; }
+  #stDetail .ens img { width:52px; height:52px; object-fit:contain; display:block; margin:0 auto; background:rgba(4,12,16,.6); border-radius:10px; }
+  #stDetail .drops span { display:inline-flex; align-items:center; gap:5px; background:rgba(4,30,36,.9); border:1px solid rgba(63,240,255,.4); border-radius:8px; padding:3px 9px 3px 4px; margin:0 4px 4px 0; font:800 16px sans-serif; vertical-align:middle; }
+  #stDetail .drops span img { width:28px; height:28px; object-fit:contain; border-radius:6px; }
+  #stDetail .drops span .fr { position:relative; display:inline-block; width:28px; height:28px; }
+  #stDetail .drops span .fr i { position:absolute; right:-5px; bottom:-5px; font-style:normal; font-size:16px; }
+  #stDetail .drops span.first { border-color:#ffd23f; color:#ffd23f; } #stDetail .drops span.got { opacity:.45; text-decoration:line-through; }
+  #stDetail .cost { display:flex; justify-content:space-between; align-items:center; margin-top:10px; }
+  #stDetail .cost b { font:900 17px sans-serif; } #stDetail .warn { color:#ff9a9a; }
+  #stGo { position:sticky; bottom:0; z-index:3; width:100%; margin-top:10px; margin-bottom:12px; height:54px; border:0; border-radius:14px; background:var(--cyan); color:#00262c; font:900 22px sans-serif; box-shadow:0 -14px 18px 8px rgba(6,14,20,.96),0 0 18px rgba(63,240,255,.5); }
+  #stGo.dim { opacity:.4; }
   #stageList h3 { margin:0 0 4px; font:900 22px sans-serif; color:var(--cyan); }
-  #stageList p { margin:0 0 10px; font:700 13px sans-serif; color:var(--dim); }
+  #stageList p { margin:0 0 10px; font:700 16px sans-serif; color:var(--dim); }
   #nodes { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
-  .node { text-align:center; font:900 13px sans-serif; color:#fff; cursor:pointer; }
-  .node img { width:62px; height:62px; object-fit:contain; display:block; margin:0 auto; }
+  .node { text-align:center; font:900 16px sans-serif; color:#fff; cursor:pointer; }
+  .node img { width:50px; height:50px; object-fit:contain; display:block; margin:0 auto; }
   /* 車庫、設施、圖鑑共用格子 */
   .grid { position:absolute; left:16px; right:16px; top:84px; bottom:16px; overflow-y:auto; display:grid; gap:10px; align-content:start; }
-  .card { background:rgba(4,12,16,.9); border:1.5px solid rgba(63,240,255,.5); border-radius:12px; padding:8px; text-align:center; font:800 14px sans-serif; color:var(--ink); position:relative; }
+  .card { background:rgba(4,12,16,.9); border:1.5px solid rgba(63,240,255,.5); border-radius:12px; padding:8px; text-align:center; font:800 17px sans-serif; color:var(--ink); position:relative; }
   .card img { width:100%; height:92px; object-fit:contain; }
-  .card .sub { font:700 12px sans-serif; color:var(--dim); margin-top:2px; line-height:1.4; }
+  .card .sub { font:700 15px sans-serif; color:var(--dim); margin-top:2px; line-height:1.4; }
   .card.cur { border-color:#ffd23f; box-shadow:0 0 16px rgba(255,210,63,.4); }
   .locked img { filter:brightness(0) drop-shadow(0 0 1px rgba(63,240,255,.7)); opacity:.75; }
-  .tag { position:absolute; top:6px; left:6px; font:900 11px sans-serif; background:var(--cyan); color:#00262c; border-radius:6px; padding:1px 6px; }
+  .tag { position:absolute; top:6px; left:6px; font:900 14px sans-serif; background:var(--cyan); color:#00262c; border-radius:6px; padding:1px 6px; }
   /* 日記 */
   #diaryCover { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
   #diaryCover img { width:440px; cursor:pointer; filter:drop-shadow(0 10px 20px #000); }
@@ -107,21 +176,46 @@
   .cx { position:relative; height:200px; padding:0; overflow:hidden; background:#02080a; border:none; }
   .cx .frame { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; mix-blend-mode:screen; pointer-events:none; }
   .cx .pic { position:absolute; left:10%; right:10%; top:12px; height:104px; width:80%; object-fit:contain; }
-  .cx .nm { position:absolute; left:8px; right:8px; top:128px; font:900 14px sans-serif; color:#c8fbff; }
-  .cx .fam { position:absolute; left:8px; right:8px; top:150px; font:700 11px sans-serif; color:var(--dim); }
+  .cx .nm { position:absolute; left:8px; right:8px; top:128px; font:900 17px sans-serif; color:#c8fbff; }
+  .cx .fam { position:absolute; left:8px; right:8px; top:150px; font:700 14px sans-serif; color:var(--dim); }
   #cxDetail { top:150px; padding:16px; display:none; z-index:10; }
   #cxDetail img { width:220px; height:180px; object-fit:contain; display:block; margin:0 auto; }
   #cxDetail h3 { margin:6px 0; font:900 24px sans-serif; color:var(--cyan); text-align:center; }
-  #cxDetail p { margin:6px 0; font:700 15px sans-serif; line-height:1.6; color:#d8f6fa; }
+  #cxDetail p { margin:6px 0; font:700 17px sans-serif; line-height:1.6; color:#d8f6fa; }
+  /* 滑鼠移上去變亮（只在有滑鼠的裝置；手機沒有這個狀態）2026-11-26 */
+  @media (hover:hover) { #stage button:hover, #stage .card:hover { filter:brightness(1.18); cursor:pointer; } }
+  /* 2026-11-28 第零章：新資源跳出來、方舟剪影 */
+  #topbar .res.newres { animation: resPop .9s cubic-bezier(.3,1.7,.5,1); box-shadow: 0 0 14px #ffd23f; }
+  @keyframes resPop { 0% { transform: scale(0); } 60% { transform: scale(1.35); } 100% { transform: scale(1); } }
+  #vidOv { position:absolute; inset:0; pointer-events:none; z-index:2; }
+  #vidOv .vo-sub { position:absolute; left:4%; right:4%; bottom:19%; text-align:center; font:900 30px sans-serif; color:#fff; text-shadow:0 0 4px #000,2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000; animation:voIn .15s; }
+  #vidOv .vo-sub.zero { color:#9ff8ff; text-shadow:0 0 6px #002a30,2px 2px 0 #002a30,-2px -2px 0 #002a30; }
+  #vidOv .vo-cap { position:absolute; left:6%; top:5%; padding:6px 12px; border-radius:6px; background:rgba(0,0,0,.55); font:800 22px sans-serif; color:#fff; letter-spacing:2px; }
+  #vidOv .vo-file { position:absolute; left:6%; top:11%; padding:4px 10px; border-radius:4px; background:rgba(11,26,34,.85); font:700 15px monospace; color:#9ff8ff; }
+  #vidOv .vo-phone { position:absolute; left:8%; right:8%; top:13%; padding:14px 16px; border-radius:16px; background:rgba(255,255,255,.96); color:#111; font:800 19px sans-serif; box-shadow:0 6px 20px rgba(0,0,0,.6); animation:voIn .25s; }
+  #vidOv .vo-pop { position:absolute; left:10%; right:10%; top:28%; padding:22px 16px 18px; border-radius:10px; border:2px solid #55f0ff; background:rgba(0,40,46,.93); color:#cffcff; font:800 21px sans-serif; text-align:center; line-height:1.6; box-shadow:0 0 30px rgba(85,240,255,.5); animation:voIn .25s; }
+  #vidOv .vo-pop b { display:inline-block; margin-top:12px; padding:6px 22px; border-radius:8px; background:#55f0ff; color:#00262c; }
+  #vidOv .vo-pop b.pr { background:#fff; transform:scale(.92); }
+  @keyframes voIn { from { opacity:0; transform:translateY(8px); } }
+  #arkMini { position:absolute; right:58px; top:112px; width:96px; height:58px; z-index:6; cursor:pointer; }
+  #arkMini .ad, #arkMini .al { position:absolute; inset:0 0 14px 0; background:url(img/v9.webp) center/contain no-repeat; }
+  #arkMini .ad { filter: brightness(0) drop-shadow(0 0 1px #3ff0ff); opacity:.55; }
+  #arkMini .al { filter: brightness(0) invert(1) sepia(1) hue-rotate(140deg) saturate(6) drop-shadow(0 0 6px #3ff0ff); }
+  #arkMini small { position:absolute; left:0; right:0; bottom:0; text-align:center; font:800 15px sans-serif; color:#9ff8ff; text-shadow:0 1px 3px #000; }
+  #arkMini.pop { animation: resPop .9s cubic-bezier(.3,1.7,.5,1); }
+  #arkFlash { position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center; background:rgba(0,8,12,.75); pointer-events:none; transition: all .7s ease-in; }
+  #arkFlash img { width:min(86vw,520px); filter: brightness(0) invert(1) sepia(1) hue-rotate(140deg) saturate(6) drop-shadow(0 0 18px #3ff0ff) drop-shadow(0 0 40px #3ff0ff); animation: arkIn .5s ease-out; }
+  #arkFlash.go { transform: translate(38vw,-38vh) scale(.15); opacity:0; }
+  @keyframes arkIn { from { transform: scale(.6); opacity:0; } to { transform: scale(1); opacity:1; } }
 </style>
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="動嘴做遊戲">
+<meta name="apple-mobile-web-app-title" content="廢域方舟">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#1a1d2e">
+<meta name="theme-color" content="#05070b">
 </head>
 <body>
 <div id="stage">
@@ -129,17 +223,19 @@
   <div class="scr" id="scr-video">
     <video id="vid" playsinline preload="auto"></video>
     <div id="vidSub"></div>
+    <div id="vidOv"></div>
+    <button id="vfast">x2</button>
     <button id="skip">跳過 ▶▶</button>
-    <div id="tapStart"><div>▶</div><div>點一下開始</div><div style="font:700 14px sans-serif;color:#8fa0ae">建議開啟聲音</div></div>
+    <div id="tapStart"><div>▶</div><div>點一下開始</div><div style="font:700 17px sans-serif;color:#8fa0ae">建議開啟聲音</div></div>
   </div>
 
   <!-- 取名 -->
   <div class="scr" id="scr-naming">
     <img class="bg" src="img/naming_bg.webp" alt="">
     <div id="zeroLine"></div>
-    <div id="nameBox"><div id="nameAsk">輸入你的名字</div><input id="nameIn" maxlength="8" autocomplete="off"></div>
+    <div id="nameBox"><div id="nameAsk">輸入你的名字</div><div style="display:flex;gap:8px;align-items:center"><input id="nameIn" maxlength="8" autocomplete="off"><button id="nameDice" type="button" title="隨機取名" style="width:52px;height:52px;border-radius:10px;border:2px solid var(--cyan);background:rgba(0,30,36,.75);font-size:28px;cursor:pointer">🎲</button></div></div>
     <button class="btn" id="nameOk" style="left:150px;right:150px;top:520px;height:64px">確定</button>
-    <button class="btn ghost" id="loginOld" style="left:150px;right:150px;top:600px;height:46px;font-size:16px">登入舊帳號</button>
+    <button class="btn ghost" id="loginOld" style="display:none;left:150px;right:150px;top:600px;height:46px;font-size:18px">登入舊帳號</button>
   </div>
 
   <!-- 首頁 -->
@@ -149,15 +245,17 @@
     <div id="who"></div>
     <img id="homeLogo" src="img/logo.webp" alt="">
     <button id="acctBtn">☁ 登入備份</button>
+    <button id="vibBtn" style="position:absolute;right:10px;top:184px;z-index:6;padding:4px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);color:#dfe8ee;font:700 15px sans-serif">📳 震動：開</button>
     <button id="questBtn"><b>📋</b>任務<span class="dot" id="questDot"></span></button>
     <img id="zeroHome" src="img/zero.webp" alt="零">
     <div id="bubble"></div>
     <img id="vehicle" src="img/v1.webp" alt="">
     <div id="vehName"></div>
-    <button class="btn" id="goBtn">出發<small id="goCost">燃料 -10</small></button>
+    <button class="btn" id="goBtn">出發<small id="goCost">汽油 -10</small></button>
     <div id="menu">
-      <div class="mbtn" data-go="garage"><img src="img/v1.webp" alt="">車庫</div>
-      <div class="mbtn" data-go="facility"><img src="img/f_recycle.webp" alt="">設施</div>
+      <div class="mbtn" data-go="team" style="position:relative"><img src="img/face0.webp" alt="" style="border-radius:50%">隊伍<span id="teamDot" style="display:none;position:absolute;top:8px;right:10px;width:12px;height:12px;border-radius:50%;background:#ff4a5a"></span></div>
+      <div class="mbtn" data-go="store"><img src="img/f_store.webp" alt="">倉庫</div>
+      <div class="mbtn" data-go="facility"><img src="img/f_recycle.webp" alt="">設備</div>
       <div class="mbtn" data-go="diary"><img src="img/diary_cover.webp" alt="">日記</div>
       <div class="mbtn" data-go="codex"><img src="img/zero.webp" alt="">資料庫</div>
     </div>
@@ -176,17 +274,20 @@
     <div class="title">選擇廢域</div>
     <button class="close" data-back>✕</button>
     <div id="mapZones"></div>
-    <div class="panel" id="stageList"><h3 id="slTitle"></h3><p id="slSub"></p><div id="nodes"></div></div>
+    <div id="zoneView"><img class="zbg" id="zBg" alt=""><svg id="zLine" viewBox="0 0 540 960"></svg><div class="ztitle" id="zTitle"></div><div class="zsub" id="zSub"></div><button id="zBackW">← 世界地圖</button><div id="zNodes"></div></div>
+    <div class="panel" id="stageList"><button id="slClose">✕</button><h3 id="slTitle"></h3><p id="slSub"></p><div id="nodes"></div><div id="stDetail"></div></div>
   </div>
 
   <!-- 新手任務 -->
   <div class="scr" id="scr-quest"><img class="bg" src="img/home_bg.webp" alt="" style="filter:brightness(.3)"><div class="title">新手任務</div><button class="close" data-back>✕</button>
-    <div style="position:absolute;top:74px;left:20px;right:20px;font:700 14px sans-serif;color:#9ff8ff;text-align:center">零：「照著做，至少可以活到下禮拜。」</div>
+    <div style="position:absolute;top:74px;left:20px;right:20px;font:700 17px sans-serif;color:#9ff8ff;text-align:center">零：「照著做，至少可以活到下禮拜。」</div>
     <div class="grid" id="questGrid" style="grid-template-columns:1fr;top:104px"></div></div>
   <!-- 車庫 -->
-  <div class="scr" id="scr-garage"><img class="bg" src="img/home_bg.webp" alt="" style="filter:brightness(.35)"><div class="title">車庫</div><button class="close" data-back>✕</button><div class="grid" id="garageGrid" style="grid-template-columns:1fr 1fr"></div></div>
+  <div class="scr" id="scr-team"><img class="bg" src="img/home_bg.webp" alt="" style="filter:brightness(.35)"><div class="title">隊伍</div><button class="close" data-back>✕</button><div class="grid" id="teamGrid" style="grid-template-columns:1fr"></div></div>
+  <div class="scr" id="scr-store"><img class="bg" src="img/home_bg.webp" alt="" style="filter:brightness(.35)"><div class="title">倉庫</div><button class="close" data-back>✕</button><div class="grid" id="storeGrid" style="grid-template-columns:1fr"></div></div>
+  <div class="scr" id="scr-garage"><img class="bg" src="img/home_bg.webp" alt="" style="filter:brightness(.35)"><div class="title">載具</div><button class="close" data-back>✕</button><div class="grid" id="garageGrid" style="grid-template-columns:1fr 1fr"></div></div>
   <!-- 設施 -->
-  <div class="scr" id="scr-facility"><img class="bg" src="img/home_bg.webp" alt="" style="filter:brightness(.35)"><div class="title">基地設施</div><button class="close" data-back>✕</button><div class="grid" id="facGrid" style="grid-template-columns:1fr 1fr"></div></div>
+  <div class="scr" id="scr-facility"><img class="bg" src="img/home_bg.webp" alt="" style="filter:brightness(.35)"><div class="title">設備</div><button class="close" data-back>✕</button><div class="grid" id="facGrid" style="grid-template-columns:1fr 1fr"></div></div>
   <!-- 日記 -->
   <div class="scr" id="scr-diary">
     <img class="bg" src="img/home_bg.webp" alt="" style="filter:brightness(.25) blur(2px)">
@@ -201,7 +302,7 @@
   <!-- 圖鑑 -->
   <div class="scr" id="scr-codex">
     <div class="bg" style="background:radial-gradient(circle at 50% 30%,#06252b,#020507 70%)"></div>
-    <div class="title">零的資料庫 <span id="cxCount" style="font-size:16px;color:#8fa0ae"></span></div>
+    <div class="title">零的資料庫 <span id="cxCount" style="font-size:18px;color:#8fa0ae"></span></div>
     <button class="close" data-back>✕</button>
     <div class="grid" id="cxGrid" style="grid-template-columns:1fr 1fr 1fr"></div>
     <div class="panel" id="cxDetail"></div>
@@ -210,27 +311,44 @@
   <div id="toast"></div>
 </div>
 
+<script src="i18n.js?v=11292037"></script>
+<script src="story/ch1.js?v=11292037"></script>
+<script src="story/intro.js?v=11292037"></script>
+<script src="story/story.js?v=11292037"></script>
+<script src="gear.js?v=11292037"></script>
+<script src="wide.js?v=11292037"></script>
 <script>
 // ═══ 畫面縮放：540×960 等比放大，置中 ═══
 const stage = document.getElementById('stage');
 function fit() { const s = Math.min(innerWidth / 540, innerHeight / 960); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
 addEventListener('resize', fit); fit();
 const $ = id => document.getElementById(id);
-function toast(t, ms) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), ms || 1800); }
+// 2026-11-28 跳出訊息排隊：同時來好幾則時一則一則顯示，不會互相蓋掉；同一句不重複
+function toast(t, ms) { const e = $('toast'); toast.q = toast.q || [];
+  if (e.classList.contains('show') && toast.cur && toast.cur !== t) { if (!toast.q.some(x => x[0] === t) && toast.q.length < 4) toast.q.push([t, ms]); return; }
+  toast.cur = t; e.textContent = t; e.classList.add('show'); clearTimeout(toast.t);
+  toast.t = setTimeout(() => { e.classList.remove('show'); toast.cur = null; const n = toast.q.shift(); if (n) setTimeout(() => toast(n[0], n[1]), 250); }, ms || 1800); }
 function show(id) { document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 'scr-' + id)); }
 
 // ═══ 存檔（先存在手機裡；之後做帳號登入時搬到帳號） ═══
-const KEY = 'zw-save-v1';
+const KEY = /zero-test/.test(location.pathname) ? 'zw-save-test' : 'zw-save-v1';
+// 2026-11-26 快節奏版（給使用者比較）：網址加 ?quick=1 → 開場用 59 秒精簡版（原版 70 秒）；解說A 精簡版評審覺得看不懂，不用；?quick=0 換回原版
+const QMODE = (() => { try { const m = location.search.match(/[?&]quick=([012])/); if (m) localStorage.setItem('zw-quick', m[1]); return localStorage.getItem('zw-quick') || '0'; } catch (e) { return '0'; } })();
+const QUICK = QMODE === '1' || QMODE === '2', QUICK2 = QMODE === '2';   // ?quick=2：開場精簡版＋解說A 改成可以點的劇情對話   // 測試網址用另一份存檔，不影響正式版
 const NOW = () => Date.now();
 function newSave() {
   return { v: 1, intro: 'opening', hero: '', ai: '零', firstDay: NOW(), lastSeen: NOW(), fuelTs: NOW(),
-    res: { coin: 300, scrap: 120, chip: 20, fuel: 100, core: 0, blueprint: 0 }, tier: 1, sub: 0,
-    fac: { tank: 1, store: 1, recycle: 1, battery: 1, workshop: 1, dock: 1 },
+    res: { coin: 0, scrap: 0, chip: 0, fuel: 0, core: 0, blueprint: 0, power: 0 }, tier: 1, sub: 0, dev: { food: 0, scrap: 0, oil: 0, power: 0 }, devTs: NOW(), pedalSeen: 0,
+    fac: { tank: 1, store: 1, recycle: 1, battery: 1, workshop: 1, dock: 1 }, c0v: 7,
     codex: { seen: {}, kills: {} }, diary: [], stats: { maxCombo: 0, maxHit: 0, clears: 0 }, cleared: {} };
 }
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+// 2026-11-29 正式版換成新故事：11/25 舊正式版的存檔（沒有 c0v）先備份起來，從新故事開始
+if (S && S.v === 1 && !S.c0v && KEY === 'zw-save-v1') { try { localStorage.setItem('zw-save-v1-1125', JSON.stringify(S)); } catch (e) {} S = null; setTimeout(() => { try { toast('遊戲改版成新故事了！舊進度已經備份，從頭開始。', 4000); } catch (e) {} }, 2500); }
 if (!S || S.v !== 1) S = newSave();
+ZW_GEAR.ensure(S);   // 隊伍等級＋裝備（舊存檔自動補上）
+S.dev = Object.assign({ food: 0, scrap: 0, oil: 0, power: 0 }, S.dev || {}); if (S.res.power == null) S.res.power = 60; if (!S.devTs) S.devTs = NOW(); if (S.pedalSeen == null) S.pedalSeen = (S.stats && S.stats.clears) || 0;   // 2026-11-26 設備＝機器人（舊存檔補上）
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (window.Cloud && Cloud.user && S.intro === 'done') { clearTimeout(save.t); save.t = setTimeout(() => Cloud.push(S).catch(() => {}), 3000); } }
 // ═══ 選擇視窗 ═══
 function ask(title, text, buttons) {   // buttons: [[文字, 函式, 主按鈕?]]
@@ -238,8 +356,8 @@ function ask(title, text, buttons) {   // buttons: [[文字, 函式, 主按鈕?]
   $('modal').style.display = 'flex';
   $('modalBox').querySelectorAll('button').forEach(b => b.onclick = () => { $('modal').style.display = 'none'; const f = buttons[+b.dataset.i][1]; if (f) f(); });
 }
-const VEHN = ['廢鐵三輪貨車', '改裝邊車機車', '鐵網皮卡', '越野房車', '裝甲房車', '青晶房車', '履帶堡壘', '末日堡壘', '方舟'];
-const saveInfo = x => `${x.hero || '？'}｜第 ${Math.floor((NOW() - x.firstDay) / 86400000) + 1} 天｜${VEHN[(x.tier || 1) - 1]}｜零號廢域 ${(x.cleared && x.cleared.zero) || 0}/11`;
+const VEHN = ['廢鐵三輪車', '使命必達小貨車', '露營房車', '越野房車', '裝甲房車', '青晶房車', '履帶堡壘', '末日堡壘', '方舟'];
+const saveInfo = x => `${x.hero || '？'}｜第 ${Math.floor((NOW() - x.firstDay) / 86400000) + 1} 天｜${VEHN[(x.tier || 1) - 1]}｜打到 ${(c => c ? (c <= 7 ? '0-' + c : '1-' + (c - 7)) : '0-0')((x.cleared && x.cleared.zero) || 0)}`;
 // ═══ 帳號（Google 登入，只用來備份存檔；不存、不顯示 Email） ═══
 async function cloudLogin(fromNaming, already) {
   if (!window.Cloud || !Cloud.ready) { toast('帳號系統還沒設定好', 2200); return; }
@@ -268,12 +386,34 @@ const day = () => Math.floor((NOW() - S.firstDay) / 86400000) + 1;
 const fmt = n => n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + '萬' : Math.floor(n).toLocaleString();
 function addDiary(text) { S.diary.push({ day: day(), text }); save(); }
 
-// ═══ 第一次開遊戲的流程：開場影片 → 試玩 → 解說 A → 取名 → 解說 B → 首頁（只跑一次） ═══
+// ═══ 第一次開遊戲的流程：開場影片 → 試玩 → 解說 A → 取名 → 腳踏車劇情 → 首頁（只跑一次） ═══
 const params = new URLSearchParams(location.search);
+// 2026-11-28 測試版捷徑：網址加 ?ch1=1 → 直接變成「第零章打完」的存檔（保留名字），從第一章開始玩
+if (KEY === 'zw-save-test' && params.get('ch1') === '1') {
+  S.intro = 'done'; S.hero = S.hero || '阿哲'; S.c0v = 7; S.cleared = S.cleared || {}; S.cleared.zero = 7; S.tier = 2; S.sub = Math.max(S.sub || 0, 2); S.pedalSeen = 7;
+  S.flags = Object.assign(S.flags || {}, { trike: 1, turret1: 1, m_team: 1, m_facility: 1, firstUp: 1 }); delete S.flags.kai;
+  S.dev = Object.assign(S.dev || {}, { food: 1, scrap: Math.max((S.dev && S.dev.scrap) || 0, 1) });
+  S.res = Object.assign(S.res || {}, { scrap: Math.max(S.res.scrap || 0, 800), coin: Math.max(S.res.coin || 0, 600), fuel: Math.max(S.res.fuel || 0, 120), power: Math.max(S.res.power || 0, 60) });
+  S.seenRes = Object.assign(S.seenRes || {}, { scrap: 1, power: 1, coin: 1, fuel: 1, core: 1 });
+  S.story = S.story || {}; ['c0over', 'c0name', 'c0s1', 'c0s1b', 'c0food', 'c0m2', 'c0s2b', 'c0s3b', 'c0s4', 'c0s4b', 'c0s4c', 'c0s5', 'c0s5b', 'c0m4h', 'c0s6', 'c0s6b', 'c0s8', 'c0s8b', 'c0m6', 'c0m6b', 'c0s10', 'c0s10b'].forEach(k => S.story[k] = 1);
+  save(); history.replaceState(null, '', location.pathname);
+}
 if (params.get('from') === 'trial' && S.intro === 'trial') { S.intro = 'explainA'; save(); history.replaceState(null, '', location.pathname); }
 let vidNext = null, vidReplay = false;
+let vidOv = null;   // 2026-11-28 影片疊字（字幕、手機訊息、彈窗不燒進影片）
+function vidOvTick() {
+  const v = $('vid'), box = $('vidOv'); if (!box) return;
+  if (!vidOv || !$('scr-video').classList.contains('on')) { box.innerHTML = ''; return; }
+  const t = v.currentTime, on = vidOv.overlays.filter(o => t >= o.t0 && t <= o.t1);
+  const key = on.map(o => o.t0 + (o.press && t >= o.press ? 'p' : '')).join('|');
+  if (box.dataset.k !== key) { box.dataset.k = key;
+    box.innerHTML = on.map(o => o.type === 'sub' ? `<div class="vo-sub ${o.who}">${o.text}</div>` : o.type === 'caption' ? `<div class="vo-cap">${o.text}</div>` : o.type === 'file' ? `<div class="vo-file">${o.text}</div>`
+      : o.type === 'phone' ? `<div class="vo-phone">${o.text}</div>` : o.type === 'popup' ? `<div class="vo-pop"><div>${o.text.replace(/\n/g, '<br>')}</div><b class="${o.press && t >= o.press ? 'pr' : ''}">【${o.btn}】</b></div>` : '').join(''); }
+  requestAnimationFrame(vidOvTick);
+}
 function playVideo(src, next, opts) {
-  vidNext = next; vidReplay = !!(opts && opts.replay);
+  vidNext = next; vidReplay = !!(opts && opts.replay); vidOv = null;
+  if (opts && opts.ov) fetch(opts.ov).then(r => r.json()).then(j => { vidOv = j; requestAnimationFrame(vidOvTick); }).catch(() => {});
   const v = $('vid'); v.src = src; v.currentTime = 0; $('tapStart').style.display = 'flex'; $('vidSub').style.opacity = 0;
   show('video');
   if (opts && opts.sub) { v.ontimeupdate = () => { $('vidSub').textContent = opts.sub; $('vidSub').style.opacity = v.currentTime < 2.4 ? 1 : 0; }; } else v.ontimeupdate = null;
@@ -281,128 +421,396 @@ function playVideo(src, next, opts) {
 $('tapStart').onclick = () => { $('tapStart').style.display = 'none'; const p = $('vid').play(); if (p && p.catch) p.catch(() => {}); };
 function endVideo() { const v = $('vid'); v.pause(); v.removeAttribute('src'); v.load(); const n = vidNext; vidNext = null; if (n) n(); }
 $('vid').onended = endVideo; $('skip').onclick = endVideo;
+// x2 加速播放（跟劇情的 x2 是同一個設定）
+const vFast = () => { let f = false; try { f = localStorage.getItem('zw-story-fast') === '1'; } catch (e) {} return f; };
+const vFastShow = () => { const f = vFast(); $('vfast').className = f ? 'on' : ''; $('vid').playbackRate = f ? 2 : 1; };
+$('vfast').onclick = e => { e.stopPropagation(); const f = !vFast(); try { localStorage.setItem('zw-story-fast', f ? '1' : '0'); } catch (er) {} if (window.Story) Story.fast = f; vFastShow(); };
+$('vid').addEventListener('loadedmetadata', vFastShow); $('vid').addEventListener('play', vFastShow);
 
 function runIntro() {
-  if (S.intro === 'opening') playVideo('video/opening.mp4', () => { S.intro = 'trial'; save(); location.href = 'battle/?trial=1'; });
-  else if (S.intro === 'trial') location.href = 'battle/?trial=1';
-  else if (S.intro === 'explainA') playVideo('video/explainA.mp4', () => { S.intro = 'naming'; save(); startNaming(); });
+  if (S.intro === 'opening') playVideo('video/opening_v6.mp4', () => { S.intro = 'trial'; save(); location.href = 'battle/?trial=1'; }, { ov: 'video/opening_v6.json' });   // 2026-11-28 開場 v6「符合傳送資格」
+  else if (S.intro === 'trial') location.replace('battle/?trial=1');
+  else if (S.intro === 'explainA') overload(() => { S.intro = 'naming'; save(); startNaming(); });   // 2026-11-28 第零章：試玩後＝緊急模式過載（取代解說A影片）
   else if (S.intro === 'naming') startNaming();
-  else if (S.intro === 'explainB') playVideo('video/explainB.mp4', finishIntro, { sub: `零：「${S.hero}。」` });
+  else if (S.intro === 'explainB') finishIntro();   // 舊存檔停在解說B：直接接腳踏車劇情
   else goHome();
+}
+function overload(next) {   // 數字從 19,000 掉到 0、光帶亂碼 → 零說世界（c0over）
+  show('home'); renderTop();
+  const o = document.createElement('div'); o.id = 'ovl';
+  o.style.cssText = 'position:fixed;inset:0;z-index:60;background:#05070b;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffd23f;font:900 64px sans-serif;letter-spacing:2px;text-shadow:0 0 18px #ff8a3d';
+  o.innerHTML = '<div id="ovN">19,284</div><div style="font:800 18px sans-serif;color:#ff6a6a;margin-top:14px;letter-spacing:6px">SYSTEM OVERLOAD</div>';
+  document.body.appendChild(o);
+  let n = 19284; const t0 = performance.now();
+  const tick = () => { const k = Math.min(1, (performance.now() - t0) / 1600); n = Math.round(19284 * (1 - k) * (1 - k));
+    const el = document.getElementById('ovN'); if (el) { el.textContent = n.toLocaleString(); el.style.transform = `translate(${(Math.random() - 0.5) * 10 * k}px,${(Math.random() - 0.5) * 6 * k}px)`; el.style.color = k > 0.7 ? '#ff4a5a' : '#ffd23f'; }
+    if (k < 1) requestAnimationFrame(tick); else setTimeout(() => { o.remove(); if (window.Story && window.STORY_C1 && STORY_C1.scenes.c0over) Story.play('c0over', { name: '我', base: '', onDone: next }); else next(); }, 500); };
+  requestAnimationFrame(tick);
 }
 function finishIntro() {
   S.intro = 'done'; S.lastSeen = NOW();
   // 試玩是零的「未來模擬」，模擬裡的敵人資料先記成「看過」（名字＋剪影），真的打倒才解鎖完整資料
   ['zombie', 'dasher', 'heavy', 'mech'].forEach(k => S.codex.seen[k] = 1);
-  addDiary('加班加到穿越。主管還在問報告。'); addDiary(`零說我的三輪車是古董。它叫我「${S.hero}」的時候，語氣很像在念錯誤代碼。`);
-  save(); goHome(true);
+  addDiary('加班加到睡著。手機跳出「符合傳送資格」，我按了確認。醒來的地方，到處都是紅眼的殭屍。');
+  save();
+  if (window.Story && window.STORY_C1 && STORY_C1.scenes.c0name) { show('home'); renderTop(); Story.play('c0name', { name: S.hero, base: '', onDone: () => goHome(true) }); } else goHome(true);
 }
 
+function bikeIntro() {   // 2026-11-26 第一章 v2：撿來的破腳踏車 → 第一次合成（拼圖）→ 三輪車
+  const done = () => { S.flags = S.flags || {}; S.flags.trike = 1; S.story = S.story || {}; S.story.c1bike = 1; S.story.c1bike2 = 1;
+    addDiary(`撿到一台壞掉的腳踏車，用手把它合成成三輪車。零說時速跟我的工作效率差不多。它叫我「${S.hero}」的時候，語氣很像在念錯誤代碼。`); save(); goHome(true); };
+  if (!window.Story || !window.STORY_C1 || !window.Puzzle) { done(); return; }
+  show('home'); renderTop();
+  Story.play('c1bike', { name: S.hero, base: '', onDone: () => Puzzle.open({ img: 'img/v1.webp', size: 3, title: '合成：三輪車', noCancel: true,
+    onDone: () => Story.play('c1bike2', { name: S.hero, base: '', onDone: done }) }) });
+}
 // ═══ 取名 ═══
 let nameStep = 0;
 function startNaming() {
   show('naming'); nameStep = 0; $('zeroLine').style.display = 'none';
   $('nameAsk').innerHTML = '你叫什麼名字？'; $('nameIn').value = ''; $('nameIn').placeholder = '社畜';
-  $('loginOld').style.display = '';
+  $('loginOld').style.display = 'none';   // 2026-11-27 拿掉帳號
 }
+// 2026-11-28 使用者：取名加骰子，隨機一個名字（不用到故事裡的角色名）
+const RAND_NAMES = ['阿哲', '阿明', '小林', '阿傑', '志豪', '家豪', '冠宇', '俊傑', '建宏', '宗翰', '承恩', '小張', '阿德', '柏翰', '小吳', '阿豪', '育誠', '彥廷', '小黃', '阿翔'];
+$('nameDice').onclick = () => { const i = $('nameIn'); let n; do { n = RAND_NAMES[Math.floor(Math.random() * RAND_NAMES.length)]; } while (n === i.value && RAND_NAMES.length > 1); i.value = n; const d = $('nameDice'); d.style.transform = 'rotate(360deg)'; d.style.transition = 'transform .35s'; setTimeout(() => { d.style.transition = ''; d.style.transform = ''; }, 380); };
 $('nameOk').onclick = () => {
   const v = $('nameIn').value.trim();
   if (nameStep === 0) {
-    S.hero = v || '社畜'; nameStep = 1; save();
+    S.hero = v || '社畜'; S.ai = '零'; save(); finishIntro(); return;   // 2026-11-28 第零章：零自己報了名字，只取主角的名字
+    nameStep = 1;
     $('zeroLine').style.display = 'block';
     $('zeroLine').textContent = `零：「${S.hero}……記下了。我是型號 ZR-0。要叫我什麼隨便你，反正你取的名字一定很難聽。」`;
-    $('nameAsk').innerHTML = '幫 AI 取名字<br><span style="font-size:14px;color:#8fa0ae">不改就叫「零」</span>'; $('nameIn').value = ''; $('nameIn').placeholder = '零';
+    $('nameAsk').innerHTML = '幫 AI 取名字<br><span style="font-size:17px;color:#8fa0ae">不改就叫「零」</span>'; $('nameIn').value = ''; $('nameIn').placeholder = '零';
     $('loginOld').style.display = 'none';
   } else {
-    S.ai = v || '零'; S.intro = 'explainB'; save(); runIntro();
+    S.ai = v || '零'; save(); finishIntro();   // 2026-11-27 拿掉解說B，取名完直接進腳踏車劇情
   }
 };
 $('loginOld').onclick = () => cloudLogin(true);
+const vibOn = () => { try { return localStorage.getItem('zw-vib') !== '0'; } catch (e) { return true; } };   // 2026-11-28 震動開關
+function vibShow() { const b = $('vibBtn'); if (b) b.textContent = '📳 震動：' + (vibOn() ? '開' : '關'); }
+if ($('vibBtn')) { vibShow(); $('vibBtn').onclick = () => { try { localStorage.setItem('zw-vib', vibOn() ? '0' : '1'); } catch (e) {} vibShow(); if (vibOn() && navigator.vibrate) navigator.vibrate(60); toast('震動' + (vibOn() ? '開啟' : '關閉')); }; }
 
 // ═══ 首頁 ═══
-const VEH = ['廢鐵三輪貨車', '改裝邊車機車', '鐵網皮卡', '越野房車', '裝甲房車', '青晶房車', '履帶堡壘', '末日堡壘', '方舟'];
+const VEH = ['廢鐵三輪車', '使命必達小貨車', '露營房車', '越野房車', '裝甲房車', '青晶房車', '履帶堡壘', '末日堡壘', '方舟'];
 const VEH_SLOTS = [1, 2, 3, 3, 4, 4, 5, 6, 6];
-const FUEL_MAX = () => 100 + (S.fac.tank - 1) * 20;
-const IDLE_HOURS = () => 8 + (S.fac.battery - 1) * 1;
+const FUEL_MAX = () => Infinity;   // 2026-11-28 使用者：資源沒有上限（只有電力有，看電池容量）
 const ZERO_LINES = () => [
   `${S.hero}，油箱還有 ${S.res.fuel}。夠你出去被打一頓了。`,
   '這台三輪車的時速，大概跟你的工作效率差不多。',
-  '主管又傳訊息了。我幫你已讀了，不用謝。',
+  '你的手機還是沒有訊號。我查過了，不是我的問題。',
   '我分析過了：你活下去的機率比昨天高 0.3%。恭喜。',
   '倉庫的廢鐵堆得像你的待辦清單。',
   `第 ${day()} 天。你的手速總算比樹懶快一點。`,
 ];
+// 2026-11-28 點上方資源 → 跳出說明（數量、怎麼來、做什麼）
+function resInfo(k) {
+  const n = { scrap: '廢鐵', power: '電力', coin: '金幣', fuel: '汽油', chip: '電路板', core: '青晶核心' }[k]; if (!n) return;
+  const v = S.res[k] || 0, use = devUse(), gen = devGen(), rows = [];
+  if (k === 'scrap') rows.push(['怎麼來', '打關卡掉落' + (S.dev.scrap ? `；廢鐵採集機器人每小時 +${DEV_OUT.scrap(S.dev.scrap)}` : '；合成「廢鐵採集機器人」就會自己撿')], ['做什麼', '合成、升級機器人；改裝車子；升級主角']);
+  if (k === 'power') rows.push(['電池容量', `${POWER_MAX()}（在「設備」升級電池可以變大）`], ['每小時', `發電 ${gen}｜耗電 ${use}` + (use > gen ? `｜大約 ${Math.max(0, Math.floor(v / (use - gen)))} 小時後沒電` : '')], ['怎麼來', '每打完一關，踩踏板發電 +15'], ['做什麼', '機器人一直耗電，沒電就停工']);
+  if (k === 'coin') rows.push(['怎麼來', '打關卡掉落、新手任務'], ['做什麼', '升級機器人、設備；之後到倖存者基地可以兌換東西']);
+  if (k === 'fuel') rows.push(['怎麼來', '有小貨車以後，打關卡會撿到；新手任務'], ['做什麼', '出發 -10，頭目關 -20']);
+  if (k === 'chip') rows.push(['做什麼', '升級機器人']);
+  if (k === 'core') rows.push(['怎麼來', '只有大頭目會掉：重打「機械獵犬」每次 2～3 個'], ['做什麼', '零只能用它升級']);
+  const old = $('resPop'); if (old) old.remove();
+  const d = document.createElement('div'); d.id = 'resPop';
+  d.style.cssText = 'position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding-top:70px';
+  d.innerHTML = `<div style="width:min(440px,92%);background:rgba(4,14,18,.97);border:1.5px solid var(--cyan);border-radius:14px;padding:14px 16px;color:var(--ink);font:700 17px/1.5 sans-serif;box-shadow:0 0 24px rgba(63,240,255,.35)">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img src="img/r_${k}.webp" style="width:44px;height:44px;object-fit:contain" alt=""><b style="font:900 22px sans-serif">${n}</b><span style="margin-left:auto;font:900 22px sans-serif;color:#ffd23f">${k === 'power' ? Math.floor(v) + ' / ' + POWER_MAX() : fmt(v)}</span></div>
+    ${rows.map(([a, b]) => `<div style="display:flex;gap:10px;padding:6px 0;border-top:1px solid rgba(63,240,255,.18)"><span style="flex:0 0 76px;color:var(--dim)">${a}</span><span>${b}</span></div>`).join('')}
+    <div style="text-align:center;color:var(--dim);font-size:15px;margin-top:8px">點一下關閉</div></div>`;
+  d.onclick = () => d.remove(); document.body.appendChild(d);
+}
 function renderTop() {
-  const r = S.res, items = [['coin', fmt(r.coin)], ['scrap', fmt(r.scrap)], ['chip', fmt(r.chip)], ['fuel', `${r.fuel}/${FUEL_MAX()}`], ['core', fmt(r.core)]];
-  $('topbar').innerHTML = items.map(([k, v]) => `<div class="res"><img src="img/r_${k}.webp" alt="">${v}</div>`).join('');
+  if (!S.seenRes) migrateSeen();
+  const r = S.res, items = [['scrap', fmt(r.scrap)], ['power', `${Math.floor(r.power || 0)}/${POWER_MAX()}`], ['coin', fmt(r.coin)], ['fuel', fmt(r.fuel)], ['chip', fmt(r.chip)], ['core', fmt(r.core)]].filter(([k]) => resSeen(k));
+  $('topbar').onclick = e => { const r = e.target.closest('.res'); if (r) resInfo(r.dataset.r); };
+  $('topbar').innerHTML = items.map(([k, v]) => `<div class="res${S.seenRes[k] === 'new' ? ' newres' : ''}" data-r="${k}"><img src="img/r_${k}.webp" alt="">${v}</div>`).join('');
+  let nw = false; for (const k in S.seenRes) if (S.seenRes[k] === 'new') { S.seenRes[k] = 1; nw = true; } if (nw) save();
   $('who').innerHTML = `${S.hero}　＆　${S.ai}<small>第 ${day()} 天｜零號廢域</small>`;
-  $('vehicle').src = `img/v${S.tier}.webp`; document.querySelector('[data-go=garage] img').src = `img/v${S.tier}.webp`;
-  $('vehName').innerHTML = `${VEH[S.tier - 1]} <small>Lv.${S.tier}${S.sub ? ' +' + S.sub : ''}</small>`;
-  $('goCost').textContent = (NOW() - S.firstDay) < 3 * 86400000 ? '新手期間不花燃料' : '燃料 -10（頭目 -20）';
+  $('vehicle').src = `img/v${S.flags && S.flags.trike ? S.tier : 0}.webp`; 
+  $('vehName').innerHTML = `${S.flags && S.flags.trike ? VEH[S.tier - 1] : '破腳踏車'} <small>Lv.${S.tier}${S.sub ? ' +' + S.sub : ''}</small>`;
+  $('goCost').textContent = S.tier >= 2 ? '汽油 -10（頭目 -20）' : '🚲 用腳踩，不花汽油（還會發電 ⚡+15）';
 }
-function tickResources() {   // 燃料自動回復：每 6 分鐘 1 點（離線也算）
-  const per = 6 * 60000, n = Math.floor((NOW() - S.fuelTs) / per);
-  if (n > 0) { S.res.fuel = Math.min(FUEL_MAX(), S.res.fuel + n); S.fuelTs += n * per; }
-  if (S.res.fuel >= FUEL_MAX()) S.fuelTs = NOW();
+// ═══ 設備＝機器人：一開始什麼都不會自動來；合成機器人以後才自動採集。所有設備都耗電，沒電就停工 ═══
+const DEV = [   // [代號, 名字, 說明, 圖（之後換成機器人的圖）, 最高等級, 開放條件（劇情）, 開放說明]
+  ['food', '食物機器人', '從空氣裡的水分和一些不明材料做出食物。味道不保證。', 'img/dev_food.webp', 1, () => S.story && (S.story.c0s1b || S.story.c1base1), '打完 0-1 開放'],
+  ['scrap', '廢鐵採集機器人', '自動去附近撿廢鐵。碎片：打關卡掉落（0-1 第一次過關給 9 塊）', 'img/dev_scrap.webp', 5, () => S.dev.food && ((S.cleared && S.cleared.zero) || 0) >= 2, '合成食物機器人、打完 0-2 開放'],
+  ['oil', '石油收集器', '裝在車上，自動收集汽油。', 'img/dev_oil.webp', 5, () => ((S.cleared && S.cleared.zero) || 0) >= 10, '打完 1-3 開放'],
+  ['power', '電能機器人', '發電。有了它就不用一直靠腳踩。', 'img/dev_power.webp', 5, () => ((S.cleared && S.cleared.zero) || 0) >= 11, '打完 1-4 開放'],
+];
+const PZ_SIZE = [0, 3, 4, 4, 5, 6];   // 合成＝3×3，升級越高拼圖越大
+const devUse = () => (S.dev.scrap ? 2 + S.dev.scrap : 0) + (S.dev.oil ? 2 + S.dev.oil : 0);   // 每小時耗電
+const devGen = () => S.dev.power ? 4 + 4 * S.dev.power : 0;   // 每小時發電
+const POWER_MAX = () => 100 + 50 * (((S.fac && S.fac.battery) || 1) - 1) + 50 * (S.dev.power || 0);   // 2026-11-28 電池容量：設備頁的「電池」升級
+const DEV_OUT = { scrap: l => 40 * l, oil: l => 4 + 2 * l };   // 每小時產出
+const devCost = lv => ({ coin: lv > 1 ? Math.round(150 * Math.pow(lv, 1.7)) : 0, scrap: 60 * lv, chip: 8 * (lv - 1) });   // 2026-11-28 第一台不用金幣（金幣第 6 關才出現）
+const fragNeed = (lv, k) => k === 'food' ? 0 : PZ_SIZE[lv] * PZ_SIZE[lv];   // 特殊材料＝拼圖碎片：碎片數＝拼圖格數（食物機器人零免費送）
+const fragHave = k => (S.frag && S.frag[k]) || 0;
+const devTier = lv => Math.max(1, lv - 1);   // 升級要載具等級夠高
+const devSum = () => Object.values(S.dev).reduce((a, b) => a + b, 0);
+function runDevices() {   // 從上次算到現在：耗電、發電、產出
+  const t = NOW(), h = Math.max(0, (t - (S.devTs || t)) / 3600000); S.devTs = t;
+  if (!h) return null;
+  const use = devUse(), gen = devGen(); let run = h;
+  if (use > gen) { run = Math.min(h, S.res.power / (use - gen)); S.res.power = Math.max(0, S.res.power - (use - gen) * run); }
+  else if (S.res.power < POWER_MAX()) S.res.power = Math.min(POWER_MAX(), S.res.power + (gen - use) * h);
+  const eff = run + (use > gen && use ? (h - run) * gen / use : 0);   // 沒電以後，只剩發電的那一點點能用
+  S.devAcc = S.devAcc || { scrap: 0, fuel: 0 }; const g = { scrap: 0, fuel: 0 };
+  if (S.dev.scrap) S.devAcc.scrap += DEV_OUT.scrap(S.dev.scrap) * eff;
+  if (S.dev.oil) S.devAcc.fuel += DEV_OUT.oil(S.dev.oil) * eff;
+  g.scrap = Math.floor(S.devAcc.scrap); S.devAcc.scrap -= g.scrap; g.fuel = Math.floor(S.devAcc.fuel); S.devAcc.fuel -= g.fuel;
+  const s0 = S.res.scrap, f0 = S.res.fuel;
+  S.res.scrap = Math.max(s0, Math.min(resCap('scrap'), s0 + g.scrap)); S.res.fuel = Math.max(f0, Math.min(FUEL_MAX(), f0 + g.fuel));
+  g.scrap = S.res.scrap - s0; g.fuel = S.res.fuel - f0;
+  return { h, g, stopped: use > gen && run < h };
 }
-function idleReport() {   // 掛機收益：零的回收無人機（產出＝載具階級 × 回收站等級；最多累積 8 小時）
-  const mins = Math.min((NOW() - S.lastSeen) / 60000, IDLE_HOURS() * 60);
-  if (mins < 10) return;
-  const rate = S.tier * (1 + 0.25 * (S.fac.recycle - 1));
-  const scrap = Math.round(mins * 0.8 * rate), coin = Math.round(mins * 0.5 * rate);
-  const h = Math.floor(mins / 60), m = Math.round(mins % 60);
-  $('repText').innerHTML = `你不在的 ${h ? h + ' 小時 ' : ''}${m} 分鐘，<br>我派無人機撿了這些。不用謝。`;
-  $('repGain').innerHTML = `<span><img src="img/r_scrap.webp" alt="">+${fmt(scrap)}</span><span><img src="img/r_coin.webp" alt="">+${fmt(coin)}</span>`;
+function tickResources() { runDevices(); }
+function idleReport(r) {   // 回來時：機器人做了什麼（沒有機器人就什麼都沒有）
+  if (!r || r.h * 60 < 10 || !(r.g.scrap || r.g.fuel || r.stopped)) return;
+  const mins = r.h * 60, hh = Math.floor(mins / 60), m = Math.round(mins % 60);
+  $('repText').innerHTML = `你不在的 ${hh ? hh + ' 小時 ' : ''}${m} 分鐘，<br>機器人做了這些。` + (r.stopped ? '<br><span style="color:#ff9a9a">⚡ 中途沒電，機器人停工了。<br>出去踩踩踏板就會發電。</span>' : '');
+  $('repGain').innerHTML = (r.g.scrap ? `<span><img src="img/r_scrap.webp" alt="">+${fmt(r.g.scrap)}</span>` : '') + (r.g.fuel ? `<span><img src="img/r_fuel.webp" alt="">+${fmt(r.g.fuel)}</span>` : '');
   $('report').style.display = 'block';
-  $('repOk').onclick = () => { S.res.scrap += scrap; S.res.coin += coin; save(); renderTop(); $('report').style.display = 'none'; };
+  $('repOk').onclick = () => { $('report').style.display = 'none'; };
+}
+function pedalPower() {   // 腳踏車發電：每打完一關 +15
+  const cl = (S.stats && S.stats.clears) || 0;
+  if (cl > S.pedalSeen) { const add = Math.min(15 * (cl - S.pedalSeen), Math.max(0, POWER_MAX() - S.res.power)); S.pedalSeen = cl; if (add >= 1) { S.res.power += add; setTimeout(() => toast(`🚲 一路踩踏板發電：⚡+${Math.round(add)}`, 2400), 1300); } }
 }
 let bubbleT;
+// 1-1 打完回基地：主角把撿到的東西倒在地上，零一個一個介紹資源（劇情對話＋資源格發光）→ 打開車庫 → 帶去第一次改裝
+let hlRing = null;
+function hlRes(k) {
+  if (!hlRing) { hlRing = document.createElement('div'); hlRing.style.cssText = 'position:fixed;z-index:55;border:3px solid #ffd23f;border-radius:14px;box-shadow:0 0 18px #ffd23f,inset 0 0 12px rgba(255,210,63,.5);pointer-events:none;transition:all .25s;display:none'; document.body.appendChild(hlRing); }
+  const e = k && document.querySelector(`#topbar .res[data-r="${k}"]`);
+  if (!e) { hlRing.style.display = 'none'; return; }
+  const r = e.getBoundingClientRect(); Object.assign(hlRing.style, { display: 'block', left: r.left - 4 + 'px', top: r.top - 4 + 'px', width: r.width + 8 + 'px', height: r.height + 8 + 'px' });
+}
+function homeStory() {   // 2026-11-28 第零章：第 1、2、3、4、5、6、8 關第一次打完，回首頁解鎖東西
+  if (S.intro !== 'done' || !window.Story || !window.STORY_C1 || !STORY_C1.scenes.c0s1b || document.getElementById('sty')) return false;
+  const cl = [0, 1, 3, 4, 6, 8, 9, 10][(S.cleared && S.cleared.zero) || 0] || 0; S.story = S.story || {}; S.flags = S.flags || {};   // 2026-11-28 7 關 → 換算成原本的關數，解鎖順序不變
+  const play = (k, o, after) => { try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    setTimeout(() => Story.play(k, Object.assign({ name: S.hero, base: '', onLine: L => hlRes(L.hl), onDone: () => { hlRes(null); S.story[k] = 1; save(); renderTop(); renderMenu(); if (after) after(); else if (!homeStory()) { setTimeout(foodGuide, 300); setTimeout(goGuide, 600); } } }, o || {})), 450); return true; };
+  if (cl >= 1 && !S.story.c0s1b) { seeRes('scrap'); return play('c0s1b', null, () => setTimeout(foodGuide, 400)); }
+  if (cl >= 3 && !S.story.c0s3b) { seeRes('power'); S.res.power = Math.max(S.res.power || 0, 40); return play('c0s3b'); }   // 新第 2 關：先電池，再廢鐵機器人（合成要帶去設備）
+  if (cl >= 2 && !S.story.c0s2b) return play('c0s2b', null, () => { openScreen('facility'); setTimeout(scrapGuide, 350); });
+  if (cl >= 4 && !S.flags.trike) { trikeIntro(); return true; }
+  if (cl >= 5 && !S.flags.turret1) { S.flags.turret1 = 1; S.sub = Math.max(S.sub || 0, 1); save(); renderTop(); toast('🔧 鐵捲門馬達改成砲塔，裝上三輪車了（改裝 +1）', 2800); }
+  if (cl >= 6 && !S.story.c0s6b) { seeRes('coin'); S.res.coin = Math.max(S.res.coin || 0, 300); return play('c0m4h', null, () => { S.story.c0s6 = S.story.c0s6b = 1; save(); if (!homeStory()) setTimeout(goGuide, 600); }); }
+  if (cl >= 10 && !resSeen('core')) { seeRes('core'); save(); renderTop(); setTimeout(() => toast('🔷 青晶核心：零只能用它升級。重打大頭目會掉。', 3200), 800); }
+  if (cl >= 8 && !S.story.c0s8b) { try { history.replaceState(null, '', location.pathname); } catch (e) {}   // 2026-11-28 小貨車也用拼圖合成（使用者：先 3×3）
+    const pz = () => { if (!window.Puzzle) return setTimeout(pz, 150); Puzzle.open({ img: 'img/v2.webp', size: 3, title: '合成：小貨車', noCancel: true, onDone: () => { if (S.tier < 2) { S.tier = 2; S.sub = 0; } seeRes('fuel'); S.res.fuel = Math.max(S.res.fuel || 0, 50); save(); renderTop(); play('c0s8b'); } }); }; setTimeout(pz, 450); return true; }   // puzzle.js 在頁面最後才載入，等它好
+  // ═══ 2026-11-28 第一章：打完回首頁的解鎖（一關一樣）═══
+  const cn = (S.cleared && S.cleared.zero) || 0;
+  if (cn >= 8 && S.res.chip && !resSeen('chip')) { seeRes('chip'); save(); renderTop(); }
+  if (cn >= 9 && !S.flags.heJoin) { S.flags.heJoin = 1; save(); renderMenu(); toast('🔧 小禾加入隊伍：灰色零件集滿，點小禾就能改裝一整排', 3200); }
+  if (cn >= 10 && !S.flags.oilOpen) { S.flags.oilOpen = 1; save(); toast('🛢️ 設備：石油收集器開放了（自動收集汽油）', 3000); }
+  if (cn >= 11 && !S.flags.powOpen) { S.flags.powOpen = 1; save(); toast('⚡ 設備：電能機器人開放了（會發電，電池也變大）', 3000); }
+  if (cn >= 12 && !S.flags.camp) { S.flags.camp = 1; save(); renderCampBtn(); toast('🏕️ 難民營開放了：左邊「難民營」可以用金幣兌換東西', 3200); }
+  if (cn >= 16 && !S.story.k1s9b) { try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    const pz = () => { if (!window.Puzzle) return setTimeout(pz, 150); Puzzle.open({ img: 'img/v3.webp', size: 3, title: '合成：房車', noCancel: true, onDone: () => { if (S.tier < 3) { S.tier = 3; S.sub = 0; } save(); renderTop();
+      play('k1s9b'); } }); };   // 2026-11-29 使用者：房車固定叫露營房車，不取名
+    setTimeout(pz, 450); return true; }
+  if (cn >= 17 && !S.story.k1end) { const k = S.flags.kai === 'saved' ? 'k1endx' : 'k1end'; return play(k, null, () => { S.story.k1end = 1; addDiary('房車往港口出發。老周說，這叫「會回來」，不叫再見。'); save(); if (!homeStory()) setTimeout(goGuide, 600); }); }
+  return false;
+}
+// 2026-11-28 房車取名（零建議「社畜一號」）
+function rvName(after) {
+  const d = document.createElement('div'); d.id = 'rvPop';
+  d.style.cssText = 'position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center';
+  d.innerHTML = `<div style="width:min(420px,90%);background:rgba(4,14,18,.97);border:1.5px solid var(--cyan);border-radius:14px;padding:16px;text-align:center;color:var(--ink);font:700 17px sans-serif">
+    <img src="img/v3.webp" style="width:220px" alt=""><div style="font:900 20px sans-serif;margin:6px 0 10px">幫房車取個名字</div>
+    <input id="rvIn" maxlength="8" value="社畜一號" style="width:80%;height:48px;font:900 22px sans-serif;text-align:center;color:#fff;background:rgba(0,30,36,.75);border:2px solid var(--cyan);border-radius:10px;outline:none">
+    <button id="rvOk" style="display:block;margin:12px auto 0;width:80%;height:52px;border:0;border-radius:14px;background:var(--cyan);color:#00262c;font:900 20px sans-serif">確定</button></div>`;
+  document.body.appendChild(d);
+  $('rvOk').onclick = () => { const n = ($('rvIn').value || '').trim() || '社畜一號'; S.vehName = n; VEH[2] = n; d.remove(); save(); renderTop(); toast('🚐 ' + n + '，出發準備完成', 2400); if (after) after(); };
+}
+// 2026-11-28 難民營（第一章第 5 關以後）：用金幣兌換
+function renderCampBtn() {
+  let b = $('campBtn'); if (!(S.flags && S.flags.camp)) { if (b) b.style.display = 'none'; return; }
+  if (!b) { b = document.createElement('button'); b.id = 'campBtn'; b.innerHTML = '<b>🏕️</b>難民營'; b.style.cssText = 'position:absolute;left:12px;top:366px;width:84px;height:84px;border-radius:16px;background:rgba(4,12,16,.88);border:1.5px solid #b8c98a;color:#d8e7b0;font:900 17px sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:4'; b.querySelector('b').style.cssText = 'font-size:30px;line-height:1'; $('scr-home').appendChild(b); b.onclick = openCamp; }
+  b.style.display = 'flex';
+}
+function openCamp() {
+  const old = $('campPop'); if (old) old.remove();
+  const d = document.createElement('div'); d.id = 'campPop';
+  d.style.cssText = 'position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding-top:60px';
+  const L = tradeList();
+  d.innerHTML = `<div style="width:min(460px,92%);background:rgba(4,14,18,.97);border:1.5px solid #b8c98a;border-radius:14px;padding:14px 16px;color:var(--ink);font:700 17px/1.5 sans-serif">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><img src="img/story/p_zhen.webp" style="width:52px;height:52px;border-radius:10px" alt=""><div><b style="font:900 20px sans-serif">難民營　交易所</b><div style="color:var(--dim);font-size:15px">阿珍：「AI 做的東西不收。」</div></div></div>
+    ${L.map(([t, give], i) => `<button data-tr="${i}" style="display:block;width:100%;margin-top:8px;text-align:left;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(184,201,138,.6);background:rgba(20,30,16,.8);color:#e8f2d0;font:800 17px sans-serif;${afford(give) ? '' : 'opacity:.45'}">${t}</button>`).join('')}
+    <button id="campX" style="display:block;width:100%;margin-top:12px;height:46px;border-radius:12px;border:1.5px solid var(--cyan);background:rgba(4,30,36,.9);color:var(--cyan);font:900 18px sans-serif">關閉</button></div>`;
+  document.body.appendChild(d);
+  $('campX').onclick = () => d.remove();
+  d.querySelectorAll('[data-tr]').forEach(b => b.onclick = () => { const [t, give, get] = L[+b.dataset.tr];
+    if (!afford(give)) { toast('不夠換：' + costText(give), 2000); return; }
+    pay(give); if (get.frag) { S.frag = S.frag || {}; S.frag[get.frag] = (S.frag[get.frag] || 0) + 1; } else for (const k in get) { S.res[k] = (S.res[k] || 0) + get[k]; seeRes(k); }
+    save(); renderTop(); toast('換好了：' + t, 1800); openCamp(); });
+}
+function trikeIntro() {   // 第 4 關打完：腳踏車 → 拼圖合成三輪車 → 方舟剪影
+  const done = () => { S.flags.trike = 1; S.story.c0s4b = 1; S.story.c0s4c = 1; addDiary('把壞掉的腳踏車拼成三輪車。零說總有一天它會變成方舟。'); save(); renderTop(); renderArk(); if (!homeStory()) setTimeout(goGuide, 600); };
+  Story.play('c0s4b', { name: S.hero, base: '', onDone: () => Puzzle.open({ img: 'img/v1.webp', size: 3, title: '合成：三輪車', noCancel: true,
+    onDone: () => Story.play('c0s4c', { name: S.hero, base: '', onArk: () => setTimeout(arkFlash, 600), onDone: done }) }) });
+}
+// ── 資源用到才出現：第一次拿到某種資源，那一格才跳出來（小動畫）
+const RES_ORDER = ['scrap', 'food', 'power', 'coin', 'fuel', 'chip', 'core'];
+function resSeen(k) { S.seenRes = S.seenRes || {}; return !!S.seenRes[k]; }
+function seeRes(k) { S.seenRes = S.seenRes || {}; if (S.seenRes[k]) return; S.seenRes[k] = 'new'; save(); }
+function migrate7() {   // 2026-11-28 第零章 10 關併成 7 關：舊存檔的進度、星星、劇情紀錄換算一次
+  if (S.c0v >= 7) return; S.c0v = 7;
+  const o = (S.cleared && S.cleared.zero) || 0; if (S.cleared) S.cleared.zero = [0, 1, 1, 2, 3, 4, 4, 4, 5, 6, 7][Math.min(o, 10)];
+  if (S.stars) { const os = S.stars, ns = {}; [1, 3, 4, 5, 8, 9, 10].forEach((k, i) => { if (os['zero-' + k]) ns['zero-' + (i + 1)] = os['zero-' + k]; }); for (const k in os) if (!/^zero-/.test(k)) ns[k] = os[k]; S.stars = ns; }
+  const st = S.story = S.story || {};
+  if (st.c0s2 || st.c0s3) st.c0m2 = 1; if (st.c0s6b) st.c0m4h = 1; if (st.c0s7 || st.c0s9) st.c0m6 = 1; if (st.c0s7b || st.c0s9b) st.c0m6b = 1;
+  if (S.pedalSeen) S.pedalSeen = Math.min(S.pedalSeen, S.cleared.zero);
+  save();
+}
+function migrateSeen() {   // 舊存檔：已經有的資源都算看過
+  if (S.seenRes) return; S.seenRes = {};
+  if ((S.cleared && S.cleared.zero) || S.res.scrap) for (const k of ['scrap', 'coin', 'chip', 'fuel', 'power', 'core']) if (S.res[k] || k === 'scrap') S.seenRes[k] = 1;
+  if (S.dev.food) S.seenRes.food = 1;
+}
+// ── 方舟剪影：三輪車合成時閃現，之後收在首頁右上角，隨改裝進度點亮
+function arkPct() { return Math.min(100, Math.max(2, ((S.tier || 1) - 1) * 12 + (S.sub || 0) * 2 + (S.flags && S.flags.trike ? 2 : 0))); }
+function renderArk() {
+  let a = document.getElementById('arkMini');
+  if (!(S.flags && S.flags.trike)) { if (a) a.remove(); return; }
+  if (!a) { a = document.createElement('div'); a.id = 'arkMini'; a.innerHTML = '<div class="ad"></div><div class="al"></div><small></small>'; $('scr-home').appendChild(a);
+    a.onclick = () => toast(`方舟進度 ${arkPct()}%｜下一個目標：${(S.tier || 1) < 2 ? '找到一台有車斗的小貨車' : (S.tier || 1) < 3 ? '在難民營把小貨車改成房車' : '繼續改裝房車'}`, 2800); }
+  a.querySelector('.al').style.clipPath = `inset(0 ${100 - arkPct()}% 0 0)`; a.querySelector('small').textContent = arkPct() + '%';
+}
+function arkFlash() {   // 霓虹方舟剪影閃現 1.5 秒 → 縮進右上角
+  const f = document.createElement('div'); f.id = 'arkFlash'; f.innerHTML = '<img src="img/v9.webp" alt="">'; document.body.appendChild(f);
+  setTimeout(() => f.classList.add('go'), 1500); setTimeout(() => { f.remove(); renderArk(); const a = document.getElementById('arkMini'); if (a) { a.classList.remove('pop'); void a.offsetWidth; a.classList.add('pop'); } }, 2300);
+}
+function baseStory() {
+  if (homeStory()) return true;
+  if (S.intro !== 'done' || !window.Story || !window.STORY_C1) return false;
+  if (STORY_C1.scenes.c0s1b) return false;   // 2026-11-28 第零章取代舊的 1-1 回基地劇情
+  // 2026-11-26：只播一次（打過 1-1、還沒看過）
+  if (((S.cleared && S.cleared.zero) || 0) >= 1 && !(S.story && S.story.c1base1)) {
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    setTimeout(() => Story.play('c1base1', { name: S.hero, base: '', onLine: L => hlRes(L.hl), onDone: () => {
+      hlRes(null); S.story = S.story || {}; S.story.c1base1 = 1; save(); renderMenu();
+      toast('🔓 倉庫、日記、資料庫開放了。零：「食物機器人的零件，我送你。」', 3000); setTimeout(foodGuide, 600);
+    } }), 500);
+    return true;
+  }
+  return false;
+}
 function zeroSay(t) { const b = $('bubble'); b.textContent = t; b.style.opacity = 1; clearTimeout(bubbleT); bubbleT = setTimeout(() => b.style.opacity = 0, 3600); }
 function goHome(first) {
-  tickResources(); show('home'); renderTop(); renderAcct(); renderQuestDot();
-  if (!first) idleReport();
+  migrate7(); migrateSeen(); const devR = runDevices(); if (S.flags && S.flags.trike) pedalPower(); show('home'); renderTop(); renderArk(); renderAcct(); renderQuestDot(); renderMenu(); renderCampBtn(); setTimeout(renderVehArrow, 50);
+  S.flags = S.flags || {}; ['team', 'facility'].forEach(k => { if (menuOpen(k)) S.flags['m_' + k] = 1; });
+  if (baseStory()) return;
+  setTimeout(foodGuide, 400); setTimeout(goGuide, 700);
+  if (((S.cleared && S.cleared.zero) || 0) >= 6 && (S.sub || 0) <= 1 && afford(subCost()) && !(S.flags && S.flags.firstUp)) { S.flags = S.flags || {}; S.flags.firstUp = 1; }   // 打頭目前：帶去改裝載具
+  S.flags = S.flags || {}; ['team', 'facility'].forEach(k => { if (menuOpen(k)) S.flags['m_' + k] = 1; });   // 2026-11-28 不再跳「開放了」：第 1 關劇情已經帶去設備
+  if (!first) idleReport(devR);
   S.lastSeen = NOW(); save();
-  setTimeout(() => zeroSay(first ? '走吧。先去撿廢鐵。不知道做什麼就看左上角的「任務」。' : questReady() ? '左上角有任務可以領獎勵。我替你數過了，別浪費。' : ZERO_LINES()[Math.floor(Math.random() * 6)]), 600);
+  const NEXT = ['肚子在叫。點「出發」往東走。', '要更多廢鐵，就再出去一趟。前面三隻殭屍，排好再消。', '破腳踏車快散了。', '便利商店就在前面。……你確定要進去？', '路邊那台小貨車，引擎好像還是好的。', '往東。狗叫聲越來越近了。', '牠在前面等你。準備好再出發。', '往難民營走。路上好像有一支車隊。', '小禾蹲在鐵鏽旁邊，看著牠的腳。', '小禾好像有話想問你。', '小禾的遮陽板上，夾著一張照片。', '難民營就在前面。門口好像不太對。', '營裡有人在幫傷患縫傷口。', '守營門的年輕人在跟你揮手。', '……夜裡，營地好像有聲音。', '老周說，營裡有一台展示用的房車。', '螢幕全部亮了。屍潮要來了。', '房車往港口出發了。'][(S.cleared && S.cleared.zero) || 0];
+  setTimeout(() => zeroSay(first ? NEXT || '走吧。不知道做什麼就看左上角的「任務」。' : NEXT && Math.random() < 0.7 ? NEXT : questReady() ? '左上角有任務可以領獎勵。我替你數過了，別浪費。' : ZERO_LINES()[Math.floor(Math.random() * 6)]), 600);
 }
 $('zeroHome').onclick = () => { const L = ZERO_LINES(); zeroSay(L[Math.floor(Math.random() * L.length)]); };
-$('vehicle').onclick = () => openScreen('garage');
+$('vehicle').onclick = () => { if (!menuOpen('garage')) { toast('🔒 ' + MENU_NEED.garage[1]); return; } openScreen('garage'); };   // 點基地中間的車 → 載具升級
+// 新手引導：畫面變暗、只留一個洞，只能點那裡（箭頭＋字指著它）
+let guideEl = null;
+function guideOff() { if (guideEl) { guideEl.remove(); guideEl = null; } removeEventListener('resize', guidePos); }
+function guidePos() { if (!guideEl || !guideEl._t) return; const r = guideEl._t.getBoundingClientRect(), p = 8, h = guideEl.querySelector('.ghole'), a = guideEl.querySelector('.garr');
+  Object.assign(h.style, { left: r.left - p + 'px', top: r.top - p + 'px', width: r.width + p * 2 + 'px', height: r.height + p * 2 + 'px' });
+  a.style.left = r.left + r.width / 2 + 'px'; a.style.top = Math.max(8, r.top - p - a.offsetHeight - 6) + 'px'; }
+function guideOn(target, text, onTap) {
+  guideOff(); if (!target) return;
+  guideEl = document.createElement('div'); guideEl.id = 'guide'; guideEl._t = target;
+  guideEl.innerHTML = `<div class="ghole"></div><div class="garr"><span>${text}</span><b>▼</b></div>`;
+  document.body.appendChild(guideEl); guidePos(); setTimeout(guidePos, 300); addEventListener('resize', guidePos);
+  guideEl.onclick = e => { const r = target.getBoundingClientRect(), p = 8;
+    if (e.clientX >= r.left - p && e.clientX <= r.right + p && e.clientY >= r.top - p && e.clientY <= r.bottom + p) { guideOff(); onTap(); }
+    else { const a = guideEl.querySelector('.garr'); a.classList.remove('nudge'); void a.offsetWidth; a.classList.add('nudge'); } };
+}
+function foodGuide() {   // 第一次合成機器人：只能點「設備」→ 食物機器人
+  if (S.dev.food || !(S.story && (S.story.c0s1b || S.story.c1base1)) || !$('scr-home').classList.contains('on') || document.getElementById('sty')) return;
+  guideOn(document.querySelector('.mbtn[data-go=facility]'), '點「設備」合成晚餐', () => { openScreen('facility'); setTimeout(() => { const bt = document.querySelector('[data-dev=food]'); if (bt) guideOn(bt, '合成食物機器人', () => bt.onclick()); }, 150); });
+}
+function goGuide() {   // 第一次出門（還沒打過 1-1）：帶玩家點「出發」
+  if (((S.cleared && S.cleared.zero) || 0) > 0 || S.intro !== 'done' || !$('scr-home').classList.contains('on') || document.getElementById('sty') || document.getElementById('pz') || guideEl) return;
+  guideOn($('goBtn'), '肚子餓了。點「出發」往東走', () => { openScreen('map'); setTimeout(() => { if ($('stGo')) guideOn($('stGo'), '按「出發」開始第一戰', () => $('stGo').onclick()); }, 250); });
+}
+function scrapGuide() {   // 食物機器人做好之後：帶去合成廢鐵採集機器人
+  const bt = document.querySelector('[data-dev=scrap]');
+  if (!bt || S.dev.scrap || fragHave('scrap') < fragNeed(1, 'scrap') || !afford(devCost(1))) return;
+  guideOn(bt, '再合成一台：廢鐵採集機器人', () => bt.onclick());
+}
+function firstUpGuide() { return S.flags && S.flags.firstUp === 1 && menuOpen('garage') && afford(subCost()); }   // 錢不夠就不鎖畫面，免得卡住
+function renderVehArrow() {   // 第一次改裝（打頭目前）：箭頭指著中間的車，其他地方都不能點
+  if (!firstUpGuide() || !$('scr-home').classList.contains('on') || document.getElementById('sty')) { if (guideEl && guideEl._t === $('vehicle')) guideOff(); return; }
+  guideOn($('vehicle'), '頭目很硬。先點車子改裝', () => { $('vehicle').onclick(); setTimeout(garageGuide, 120); });
+}
+function garageGuide() { if (firstUpGuide() && $('upSub')) guideOn($('upSub'), '點這裡改裝', () => $('upSub').onclick()); }
 $('goBtn').onclick = () => openScreen('map');
-document.querySelectorAll('.mbtn').forEach(b => b.onclick = () => openScreen(b.dataset.go));
+const MENU_NEED = { garage: [1, '打過 0-1 開放'], store: [1, '打過 0-1 開放'], diary: [1, '打過 0-1 開放'], codex: [1, '打過 0-1 開放'], team: [1, '打過 0-1 開放'], facility: [1, '打過 0-1 開放'] };   // 2026-11-28 第零章
+const menuOpen = k => !MENU_NEED[k] || ((S.cleared && S.cleared.zero) || 0) >= MENU_NEED[k][0];
+function devNew() {   // 有沒有「已開放、還沒合成、材料和碎片都夠」的機器人
+  try { return DEV.some(([k, , , , , need]) => need() && !S.dev[k] && fragHave(k) >= fragNeed(1, k) && afford(k === 'food' ? {} : devCost(1))); } catch (e) { return false; }
+}
+function menuDots() {
+  const set = (go, on) => { const b = document.querySelector(`.mbtn[data-go=${go}]`); if (!b) return; b.style.position = 'relative'; let d = b.querySelector('.mdot');
+    if (!d) { d = document.createElement('span'); d.className = 'mdot'; d.style.cssText = 'position:absolute;top:8px;right:10px;width:13px;height:13px;border-radius:50%;background:#ff4a5a;box-shadow:0 0 6px #ff4a5a;display:none'; b.appendChild(d); }
+    d.style.display = on ? 'block' : 'none'; };
+  set('facility', devNew()); set('store', !!(S.story && S.story.c1s6) && !(S.flags && S.flags.tradeSeen));
+}
+function renderMenu() { setTimeout(menuDots, 0); document.querySelectorAll('.mbtn').forEach(b => { const ok = menuOpen(b.dataset.go); b.style.opacity = ok ? '' : '.35'; b.style.filter = ok ? '' : 'grayscale(1)'; }); }
+document.querySelectorAll('.mbtn').forEach(b => b.onclick = () => { if (!menuOpen(b.dataset.go)) { toast('🔒 ' + MENU_NEED[b.dataset.go][1]); return; } openScreen(b.dataset.go); });
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => goHome());
 setInterval(() => { if ($('scr-home').classList.contains('on')) { tickResources(); renderTop(); } }, 30000);
 
+window.ZW_A2HS_OK = () => !!(S && S.intro === 'done' && $('scr-home').classList.contains('on'));   // 「加到主畫面」橫幅只在基地首頁出現
 function openScreen(k) {
-  if (k === 'quest') renderQuests(); if (k === 'map') renderMap(); if (k === 'garage') renderGarage(); if (k === 'facility') renderFac(); if (k === 'diary') openDiaryScreen(); if (k === 'codex') renderCodex();
+  if (k === 'store' && S.story && S.story.c1s6 && !(S.flags && S.flags.tradeSeen)) { S.flags = S.flags || {}; S.flags.tradeSeen = 1; save(); }
+  if (k === 'quest') renderQuests(); if (k === 'map') renderMap(); if (k === 'garage') renderGarage(); if (k === 'store') renderStore(); if (k === 'team') renderTeam(); if (k === 'facility') renderFac(); if (k === 'diary') openDiaryScreen(); if (k === 'codex') renderCodex();
   show(k);
 }
 
 // ═══ 新手任務：一步一步帶玩家走完第一輪（打關 → 改裝 → 升級設施 → 升階 → 打頭目） ═══
 const facSum = () => Object.values(S.fac).reduce((a, b) => a + b, 0);
 const starSum = () => Object.values(S.stars || {}).reduce((a, b) => a + b, 0);
-const QUESTS = [   // [id, 任務, 說明, 進度函式（回傳 [目前, 目標]）, 獎勵]
-  ['q1', '第一次出門', '打過零號廢域第 1 關', () => [Math.min(S.cleared.zero || 0, 1), 1], { coin: 200, scrap: 100 }],
-  ['q2', '看看日記', '打開日記本看一眼（零說你需要反省）', () => [S.flags && S.flags.diary ? 1 : 0, 1], { coin: 100 }],
-  ['q3', '改裝三輪車', '到車庫把載具改裝到 +1', () => [Math.min(S.sub + (S.tier - 1) * 5, 1), 1], { scrap: 150, chip: 10 }],
-  ['q4', '連擊入門', '一次轉珠打出 5 連擊', () => [Math.min(S.stats.maxCombo || 0, 5), 5], { core: 1 }],
-  ['q5', '打到第 3 關', '打過零號廢域第 3 關', () => [Math.min(S.cleared.zero || 0, 3), 3], { coin: 300, fuel: 20 }],
-  ['q6', '蓋點東西', '升級任一個基地設施', () => [Math.min(facSum() - 6, 1), 1], { coin: 300 }],
-  ['q7', '收集情報', '在零的資料庫解鎖 3 種敵人（打倒才算）', () => [Math.min(Object.keys(S.codex.kills).length, 3), 3], { chip: 30 }],
-  ['q8', '備份存檔', '首頁右上角「☁ 登入備份」用 Google 登入', () => [window.Cloud && Cloud.user ? 1 : 0, 1], { fuel: 30, core: 1 }],
-  ['q9', '拿星星', '在零號廢域累積 10 顆星', () => [Math.min(starSum(), 10), 10], { coin: 500, scrap: 300 }],
-  ['q10', '換台車', '把載具升到第 2 階「改裝邊車機車」', () => [Math.min(S.tier - 1, 1), 1], { core: 2, chip: 40 }],
-  ['q11', '打到第 10 關', '打過零號廢域第 10 關', () => [Math.min(S.cleared.zero || 0, 10), 10], { coin: 800, fuel: 30 }],
-  ['q12', '破解零號廢域', '打倒頭目「巨型機甲」', () => [Math.min(S.cleared.zero || 0, 11) >= 11 ? 1 : 0, 1], { core: 5, coin: 1500 }],
+const QUESTS = [   // [id, 任務, 說明, 進度函式（回傳 [目前, 目標]）, 獎勵]　2026-11-28 第零章：獎勵只給已經出現的資源
+  ['q1', '第一次出門', '打過 0-1', () => [Math.min(S.cleared.zero || 0, 1), 1], { scrap: 60 }],
+  ['q6', '第一次合成', '到「設備」用拼圖合成任一台機器人', () => [Math.min(devSum(), 1), 1], { scrap: 60 }],
+  ['q2', '看看日記', '打開日記本看一眼（零說你需要反省）', () => [S.flags && S.flags.diary ? 1 : 0, 1], { scrap: 40 }],
+  ['q4', '連擊入門', '一次轉珠打出 5 連擊', () => [Math.min(S.stats.maxCombo || 0, 5), 5], { scrap: 100 }],
+  ['q13', '三輪車', '把腳踏車拼成三輪車（0-3）', () => [S.flags && S.flags.trike ? 1 : 0, 1], { scrap: 120 }],
+  ['q14', '還在上班的人', '打過 0-4「殭屍店員」', () => [Math.min(S.cleared.zero || 0, 4), 4], { scrap: 150 }],
+  ['q15', '狗叫聲', '打過 0-6', () => [Math.min(S.cleared.zero || 0, 6), 6], { coin: 200 }],
+  ['q3', '改裝三輪車', '到「載具」把車改裝到 +2', () => [Math.min(S.sub + (S.tier - 1) * 5, 2), 2], { coin: 200, scrap: 100 }],
+  ['q7', '收集情報', '在零的資料庫解鎖 3 種敵人（打倒才算）', () => [Math.min(Object.keys(S.codex.kills).length, 3), 3], { coin: 200 }],
+  ['q16', '使命必達', '打過 0-5，拿到小貨車', () => [Math.min(S.cleared.zero || 0, 5), 5], { coin: 300, fuel: 30 }],
+  ['q9', '拿星星', '在第零章累積 12 顆星', () => [Math.min(starSum(), 12), 12], { coin: 500, scrap: 300 }],
+  ['q12', '第一個', '打倒「機械獵犬」，把牠救回來', () => [(S.cleared.zero || 0) >= 7 ? 1 : 0, 1], { coin: 1000, scrap: 500 }],
+  ['q20', '不熟', '打過 1-1：遇見小禾', () => [(S.cleared.zero || 0) >= 8 ? 1 : 0, 1], { scrap: 300 }],
+  ['q21', '兩百個人', '打過 1-5「營門屍群」', () => [(S.cleared.zero || 0) >= 12 ? 1 : 0, 1], { coin: 600, chip: 20 }],
+  ['q22', '社畜一號', '把小貨車拼成房車', () => [S.tier >= 3 ? 1 : 0, 1], { coin: 800, scrap: 600 }],
+  ['q23', '今晚', '守住屍潮（1-10）', () => [(S.cleared.zero || 0) >= 17 ? 1 : 0, 1], { coin: 1500, chip: 40 }],
 ];
-const RW = { coin: '金幣', scrap: '廢鐵', chip: '電路板', fuel: '燃料', core: '青晶核心' };
+// 2026-11-28 使用者：已領取、還不能做的任務都不顯示。這裡寫每個任務「什麼時候開始能做」
+const qcl = () => (S.cleared && S.cleared.zero) || 0;
+const QOPEN = { q1: () => true, q6: () => !!(S.story && (S.story.c0s1b || S.story.c1base1)), q2: () => qcl() >= 1, q4: () => true, q13: () => qcl() >= 2, q14: () => qcl() >= 3,
+  q15: () => qcl() >= 5, q3: () => !!(S.flags && S.flags.trike), q7: () => qcl() >= 1, q16: () => qcl() >= 4, q9: () => qcl() >= 1, q12: () => qcl() >= 6,
+  q20: () => qcl() >= 7, q21: () => qcl() >= 11, q22: () => qcl() >= 15, q23: () => qcl() >= 16 };
+const questOpen = q => !QOPEN[q[0]] || QOPEN[q[0]]();
+const RW = { coin: '金幣', scrap: '廢鐵', chip: '電路板', fuel: '汽油', core: '青晶核心' };
 const rwText = r => Object.entries(r).map(([k, v]) => `${RW[k]} +${v}`).join('、');
 function questState(q) { const [cur, max] = q[3](); const claimed = (S.quests || {})[q[0]]; return { cur, max, done: cur >= max, claimed }; }
-function questReady() { return QUESTS.filter(q => { const st = questState(q); return st.done && !st.claimed; }).length; }
+function questReady() { return QUESTS.filter(q => { const st = questState(q); return st.done && !st.claimed && questOpen(q); }).length; }
 function renderQuestDot() { const n = questReady(), d = $('questDot'); d.textContent = n; d.style.display = n ? 'block' : 'none'; }
 function renderQuests() {
   S.quests = S.quests || {};
-  const order = QUESTS.map((q, i) => ({ q, i, st: questState(q) })).sort((a, b) => (a.st.claimed - b.st.claimed) || ((b.st.done && !b.st.claimed) - (a.st.done && !a.st.claimed)) || a.i - b.i);
+  const order = QUESTS.map((q, i) => ({ q, i, st: questState(q) })).filter(x => !x.st.claimed && questOpen(x.q)).sort((a, b) => (a.st.claimed - b.st.claimed) || ((b.st.done && !b.st.claimed) - (a.st.done && !a.st.claimed)) || a.i - b.i);
   $('questGrid').innerHTML = order.map(({ q, st }) => `<div class="card q ${st.claimed ? 'done' : ''}"><div class="qt"><div>${st.claimed ? '✅ ' : ''}${q[1]}</div><div class="sub">${q[2]}</div><div class="sub" style="color:#ffd23f">獎勵：${rwText(q[4])}</div><div class="bar"><i style="width:${Math.round(st.cur / st.max * 100)}%"></i></div></div>
-    <button data-q="${q[0]}" ${st.done && !st.claimed ? '' : 'disabled'}>${st.claimed ? '已領' : st.done ? '領取' : `${st.cur}/${st.max}`}</button></div>`).join('');
+    <button data-q="${q[0]}" ${st.done && !st.claimed ? '' : 'disabled'}>${st.claimed ? '已領' : st.done ? '領取' : `${st.cur}/${st.max}`}</button></div>`).join('') || '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--dim);padding:18px">目前的任務都完成了。繼續往前走，會有新的任務。</div>';
   $('questGrid').querySelectorAll('button[data-q]').forEach(b => b.onclick = () => {
     const q = QUESTS.find(x => x[0] === b.dataset.q); if (!q) return;
     for (const [k, v] of Object.entries(q[4])) S.res[k] = k === 'fuel' ? Math.min(FUEL_MAX(), S.res.fuel + v) : (S.res[k] || 0) + v;
@@ -420,36 +828,155 @@ const ZONES = [   // 地圖上可以點的區域（位置對應 world_map 圖）
   { k: 'fort', n: '四號廢域', sub: '紅眼要塞｜紅眼軍團', x: 200, y: 180, w: 320, h: 150 },
   { k: 'core', n: '母核', sub: '最終決戰', x: 160, y: 20, w: 240, h: 150 },
 ];
+// ═══ 2026-11-28 地圖改版（使用者選 B）：先看世界地圖 → 點廢域進入路線圖 → 點關卡從下方滑出詳細 → 出發 ═══
+const WZ = [[75, 758], [105, 622], [188, 518], [221, 401], [334, 330], [300, 92]];   // 世界地圖上各廢域的路標（舞台座標 540×960）
+const ZIMG = ['img/zone_zero.webp', 'img/zone_sand.webp'];
+// 路線圖上每一關的位置（依 zone_*.webp 的道路校正）；最後一個是「下一個廢域」出口
+const ROUTE = [
+  [[262, 850], [245, 705], [285, 595], [330, 490], [290, 365], [330, 262], [360, 160], [468, 92]],
+  [[255, 862], [252, 762], [236, 662], [248, 572], [318, 468], [196, 318], [248, 258], [352, 214], [300, 160], [402, 116], [478, 86]],
+];
+const zoneOf = cl => cl >= 7 ? 1 : 0;
+function vehImg() { return `img/v${S.flags && S.flags.trike ? S.tier : 0}.webp`; }
 function renderMap() {
-  $('stageList').style.display = 'none';
-  $('mapZones').innerHTML = ZONES.map((z, i) => `<div data-z="${i}" style="left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px"></div>`).join('');
-  $('mapZones').querySelectorAll('div').forEach(d => d.onclick = () => openZone(+d.dataset.z));
+  $('stageList').style.display = 'none'; $('zoneView').style.display = 'none';
+  const cl = (S.cleared && S.cleared.zero) || 0, cur = zoneOf(cl), done = i => (i === 0 && cl >= 7) || (i === 1 && cl >= 17);
+  $('mapZones').innerHTML = ZONES.map((z, i) => {
+    const st = done(i) ? 'clear' : i === cur ? 'here' : i < 2 && i <= cur ? 'here' : 'lock';
+    const tag = st === 'clear' ? '✔ 已破解' : st === 'here' ? '你在這裡' : i === 2 && cl >= 17 ? '製作中' : '🔒';
+    return `<div data-z="${i}" style="left:${z.x}px;top:${z.y}px;width:${z.w}px;height:${z.h}px"></div>` +
+      `<div class="wz ${st}" data-wz="${i}" style="left:${WZ[i][0]}px;top:${WZ[i][1]}px"><i></i><b>${z.n}<small>${tag}</small></b>${i === cur ? `<img class="car" src="${vehImg()}" alt="">` : ''}</div>`;
+  }).join('');
+  $('mapZones').querySelectorAll('[data-z],[data-wz]').forEach(d => d.onclick = () => enterZone(+(d.dataset.z || d.dataset.wz)));
+  if (cl === 0) enterZone(0, true);   // 新手第一次：直接進零號廢域、打開第 1 關
 }
+function enterZone(i, autoOpen) {
+  const cl = (S.cleared && S.cleared.zero) || 0;
+  if (i >= 2) { if (cl >= 17 && i === 2) { openZone(2); return; } toast('🔒 要先破解前一個廢域', 1800); return; }
+  if (i === 1 && cl < 7) { toast('🔒 要先破解零號廢域', 1800); return; }
+  const z = ZONES[i], [a, b] = ZR[i], R = ROUTE[i];
+  $('zoneView').style.display = 'block'; $('stageList').style.display = 'none';
+  $('zBg').src = ZIMG[i]; $('zTitle').textContent = z.n; $('zSub').textContent = z.sub;
+  const P = j => R[j - a];
+  let line = ''; for (let j = a; j < b; j++) { const p0 = P(j), p1 = R[j - a + 1]; if (!p1) continue; const ok = j < cl;
+    line += `<line x1="${p0[0]}" y1="${p0[1]}" x2="${p1[0]}" y2="${p1[1]}" stroke="${ok ? '#3ff0ff' : 'rgba(255,255,255,.45)'}" stroke-width="${ok ? 5 : 3}" stroke-dasharray="${ok ? '0' : '8 8'}" stroke-linecap="round" ${ok ? 'style="filter:drop-shadow(0 0 6px #3ff0ff)"' : ''}/>`; }
+  $('zLine').innerHTML = line;
+  const curJ = Math.min(cl, b - 1);
+  let h = '';
+  for (let j = a; j < b; j++) { const [x, y] = P(j), boss = isBoss(j) || isMid(j), open = j <= cl, dn = j < cl, st = (S.stars || {})['zero-' + (j + 1)] || 0;
+    const ic = dn ? 'n_clear' : !open ? 'n_lock' : boss ? 'n_boss' : 'n_normal';
+    h += `<div class="rnode${open ? '' : ' lock'}${j === stSel ? ' sel' : ''}" data-s="${j}" style="left:${x}px;top:${y}px">${j === curJ && open ? `<img class="car" src="${vehImg()}" alt="">` : ''}<img class="ic" src="img/${ic}.webp" alt="">${stageCode(j)}${isBoss(j) ? ' 頭目' : isMid(j) ? ' 中頭目' : ''}<div class="st">${dn ? '★'.repeat(st) + '☆'.repeat(3 - st) : ''}</div></div>`; }
+  const ex = R[b - a];
+  if (i === 0 && cl >= 7) h += `<div class="rnode exit" id="zExit" style="left:${ex[0]}px;top:${ex[1]}px"><b>一號廢域 →</b></div>`;
+  if (i === 1 && cl >= 17) h += `<div class="rnode exit" id="zExit" style="left:${ex[0]}px;top:${ex[1]}px"><b>二號廢域　製作中</b></div>`;
+  $('zNodes').innerHTML = h;
+  $('zNodes').querySelectorAll('.rnode[data-s]').forEach(n => n.onclick = () => { const j = +n.dataset.s; if (j > cl) { toast('先過前一關'); return; } stSel = j; enterZone(i); openSheet(i); });
+  if ($('zExit')) $('zExit').onclick = () => i === 0 ? enterZone(1) : openZone(2);
+  $('zBackW').onclick = () => renderMap();
+  if (autoOpen) { stSel = curJ; openSheet(i); $('zNodes').querySelectorAll('.rnode').forEach(n => n.classList.toggle('sel', +n.dataset.s === stSel)); }
+}
+function openSheet(i) {   // 關卡詳細（從下方滑出）
+  const z = ZONES[i]; $('stageList').style.display = 'block'; $('slTitle').textContent = z.n; $('slSub').textContent = z.sub; $('nodes').innerHTML = '';
+  $('slClose').onclick = () => { $('stageList').style.display = 'none'; };
+  renderStageDetail(); $('stageList').scrollTop = 0;
+}
+// 2026-11-28 各廢域的關卡範圍（j＝全域關卡編號−1）：零號廢域第 1～7 關、一號廢域第 8～17 關
+const ZR = [[0, 7], [7, 17]];
+const isBoss = j => j === 6 || j === 16, isMid = j => j === 3 || j === 11;
+const localN = j => j < 7 ? j + 1 : j - 6;
+const stageCode = j => (j < 7 ? '0-' : '1-') + localN(j);   // 2026-11-28 使用者：關卡編號寫成 0-1～0-7、1-1～1-10
 function openZone(i) {
   const z = ZONES[i]; $('stageList').style.display = 'block'; $('slTitle').textContent = z.n; $('slSub').textContent = z.sub;
-  if (i > 0) { $('nodes').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:#8fa0ae;font:700 15px sans-serif"><img src="img/n_lock.webp" style="width:60px;display:block;margin:0 auto 6px" alt="">要先破解前一個廢域，還要更強的載具</div>`; return; }
   const cl = S.cleared.zero || 0;
-  $('nodes').innerHTML = Array.from({ length: 11 }, (_, j) => {
-    const boss = j === 10, open = j <= cl, done = j < cl;
+  if (i === 2 && cl >= 17) { $('stDetail').innerHTML = ''; $('nodes').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:14px 10px;font:700 17px/1.6 sans-serif;color:#d8e4ea">   <!-- 章末：二號廢域製作中 -->
+    <img src="img/n_lock.webp" style="width:60px;display:block;margin:0 auto 6px" alt="">
+    <div style="font:900 22px sans-serif;color:var(--cyan);margin-bottom:6px">第二章　製作中</div>
+    <div style="color:#8fa0ae;margin-bottom:12px">房車往港口出發。下一段路，正在做。</div>
+    <div style="text-align:left;border:1.5px solid #2a5560;border-radius:12px;padding:10px 14px;background:rgba(4,14,18,.6)">
+      <div style="color:#ffd23f;font-weight:900;margin-bottom:4px">等待的時候可以：</div>
+      🌙 無盡模式：看你能撐過幾波屍潮<br>
+      🔷 重打「機械獵犬」「屍潮」拿青晶核心，升級零<br>
+      ⭐ 把每一關打到三顆星
+    </div><button id="zBack" style="margin-top:12px;width:100%;height:48px;border-radius:12px;border:1.5px solid var(--cyan);background:rgba(4,30,36,.9);color:var(--cyan);font:900 18px sans-serif">← 回一號廢域</button></div>`;
+    $('zBack').onclick = () => { $('stageList').style.display = 'none'; enterZone(1); }; $('slClose').onclick = () => { $('stageList').style.display = 'none'; }; return; }
+  if (i < 2 && !(i === 1 && cl < 7)) { enterZone(i); return; }   // 2026-11-28 一般情況走路線圖
+  if (i >= 2 || (i === 1 && cl < 7)) { $('stDetail').innerHTML = ''; $('nodes').innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:18px;color:#8fa0ae;font:700 17px sans-serif"><img src="img/n_lock.webp" style="width:60px;display:block;margin:0 auto 6px" alt="">要先破解前一個廢域，還要更強的載具</div>`; return; }
+  const [a, b] = ZR[i];
+  if (stSel == null || stSel > cl || stSel < a || stSel >= b) stSel = Math.max(a, Math.min(cl, b - 1));
+  const node = (j) => { const boss = isBoss(j) || isMid(j), open = j <= cl, done = j < cl;
     const ic = done ? 'n_clear' : !open ? 'n_lock' : boss ? 'n_boss' : 'n_normal';
     const st = (S.stars || {})['zero-' + (j + 1)] || 0;
-    return `<div class="node" data-s="${j}"><img src="img/${ic}.webp" alt="">${boss ? '頭目' : j + 1}<div style="color:#ffd23f;font-size:11px;height:13px">${st ? '★'.repeat(st) : ''}</div></div>`;
-  }).join('');
-  $('nodes').querySelectorAll('.node').forEach(n => n.onclick = () => {
-    const j = +n.dataset.s; if (j > cl) { toast('先過前一關'); return; }
-    const cost = j === 10 ? 20 : 10, free = (NOW() - S.firstDay) < 3 * 86400000;   // 新手前 3 天出發不花燃料
+    return `<div class="node${j === stSel ? ' sel' : ''}" data-s="${j}"><img src="img/${ic}.webp" alt="">${stageCode(j)}${isBoss(j) ? ' 頭目' : isMid(j) ? ' 中頭目' : ''}<div style="color:#ffd23f;font-size:14px;height:13px">${done ? '★'.repeat(st) + '☆'.repeat(3 - st) : ''}</div></div>`; };
+  const nav = (id, n, sub) => `<div class="node" id="${id}"><img src="img/n_lock.webp" alt="">${n}<div style="color:var(--cyan);font-size:14px;height:13px">${sub}</div></div>`;
+  let h = ''; for (let j = a; j < b; j++) h += node(j);
+  if (i === 0 && cl >= 7) h += nav('zNext', '一號廢域', '前往 →');
+  if (i === 1) h += nav('zPrev', '零號廢域', '← 回去') + (cl >= 17 ? nav('zNext', '二號廢域', '製作中') : '');
+  $('nodes').innerHTML = h;
+  if ($('zNext')) $('zNext').onclick = () => openZone(i + 1);
+  if ($('zPrev')) $('zPrev').onclick = () => openZone(0);
+  $('nodes').querySelectorAll('.node[data-s]').forEach(n => n.onclick = () => { const j = +n.dataset.s; if (j > cl) { toast('先過前一關'); return; } stSel = j; openZone(i); });
+  renderStageDetail();
+}
+// 2026-11-27 選關：點關卡只是選擇，下面看詳細，按「出發」才開打
+let stSel = null;
+const STAGES = [   // [標題, 提示, 敵人, 碎片, 第一次過關的劇情獎勵, 備註]　2026-11-28 第零章 7 關（原本 10 關，沒有小故事的關併在一起）
+  ['餓', '從昨天中午就沒吃東西了。附近只有廢鐵。', ['zombie'], 'scrap', [['@scrap', '廢鐵採集機器人碎片 ×9'], ['img/dev_food.webp', '食物機器人']], ''],
+  ['當機', '要做更多機器人，就要更多廢鐵。前面三隻，排好再消。', ['zombie', 'dasher'], 'scrap', [['img/dev_scrap.webp', '廢鐵採集機器人'], ['img/r_power.webp', '電力']], '打 2 波'],
+  ['三輪車', '破腳踏車快散了。', ['dasher', 'zombie'], 'scrap', [['img/v1.webp', '三輪車']], ''],
+  ['殭屍店員', '便利商店的自動門卡在半開。櫃台後面，有人還在上班。', ['zombie', 'clerk'], 'scrap', [['🔧', '第一座砲塔'], ['img/r_coin.webp', '金幣']], '中型頭目：打 2 波'],
+  ['使命必達', '路邊有一台有車斗的小貨車，引擎還是好的。', ['zombie', 'heavy', 'dasher'], 'scrap', [['img/v2.webp', '小貨車'], ['img/r_fuel.webp', '汽油']], ''],
+  ['狗叫聲', '遠方傳來機械的狗叫聲。有東西在追我們。', ['heavy', 'dasher', 'zombie'], 'scrap', [['🌫️', '看見遠方的煙']], '打 2 波'],
+  ['機械獵犬', '一隻機械獵犬，一路聞著你的味道追來。', ['zombie', 'heavy', 'hound'], 'scrap', [['img/story/i_dog.webp', '淨化／鐵鏽加入']], '大頭目：打 3 波'],
+  // 2026-11-28 第一章　一號廢域（全域第 8～17 關）
+  ['不熟', '往難民營的路上，遇到一支收物資的小車隊。', ['hemech'], 'scrap', [['img/story/p_he_smile.webp', '遇見小禾']], '頭目：小禾的改裝機（1 波）'],
+  ['狗', '小禾蹲下來，修鐵鏽卡住的腳。', ['zombie', 'drone', 'heavy'], 'scrap', [['🔧', '小禾的改裝']], '打 2 波'],
+  ['拼', '「你們那邊的人，為什麼要那麼拼？」', ['zombie', 'dasher', 'heavy'], 'scrap', [['img/dev_oil.webp', '石油收集器']], '打 2 波'],
+  ['照片', '小禾的遮陽板上，夾著一張舊照片。', ['drone', 'dasher', 'heavy'], 'scrap', [['img/dev_power.webp', '電能機器人']], '打 2 波'],
+  ['營門屍群', '難民營門口，被殭屍堵死了。', ['zombie', 'heavy', 'horde'], 'scrap', [['🏕️', '難民營（金幣兌換）']], '中型頭目：打 3 波'],
+  ['醫生', '營裡有人，用手在幫傷患縫合傷口。', ['zombie', 'heavy', 'drone'], 'scrap', [['img/story/p_yeh.webp', '葉醫生的修補']], '打 2 波'],
+  ['阿凱', '守營門的年輕人，很愛開玩笑。', ['dasher', 'zombie', 'heavy'], 'scrap', [['img/story/p_kai.webp', '認識阿凱']], '打 2 波'],
+  ['放手', '夜裡，殭屍爬進了營地。', ['zombie', 'drone', 'heavy'], 'scrap', [['🕯️', '……']], '打 2 波'],
+  ['房車', '營裡的人，把露營用品店的展示房車拖了出來。', ['heavy', 'dasher', 'zombie'], 'scrap', [['img/v3.webp', '房車（拼圖合成、取名）']], '打 2 波'],
+  ['屍潮', '所有殘破的螢幕，同時亮了起來。', ['drone', 'heavy', 'titan'], 'scrap', [['🌙', '無盡模式']], '屍潮防守戰：打 4 波'],
+];
+const FRAG_N = { scrap: '廢鐵採集機器人', oil: '石油收集器', power: '電能機器人' };
+const BOSS_J = 6, MID_J = 3;   // （舊；現在用 isBoss／isMid）   // 2026-11-28 7 關   // 2026-11-28 第零章：第 10 關大頭目、第 5 關中型頭目
+function renderStageDetail() {
+  const j = stSel, [t, hint, ens, fk, first, note] = STAGES[j], boss = isBoss(j), cl = S.cleared.zero || 0, done = j < cl;
+  const st = (S.stars || {})['zero-' + (j + 1)] || 0, kills = S.codex.kills || {}, seen = S.codex.seen || {};
+  const gearId = window.ZW_GEAR && Object.keys(ZW_GEAR.ITEMS).find(k => ZW_GEAR.ITEMS[k].from === j + 1), gear = gearId && ZW_GEAR.ITEMS[gearId];
+  const cost = boss ? 20 : 10, free = S.tier < 2, enough = free || S.res.fuel >= cost;
+  const recOk = !boss || S.tier > 1 || (S.sub || 0) >= 2;
+  const enHtml = ens.map(k => { const c = CODEX.find(x => x[0] === k), known = kills[k] || seen[k];
+    return `<div><img src="img/${c ? c[1] : 'e_zombie'}.webp" alt="" style="${known ? '' : 'filter:brightness(0);opacity:.6'}">${known && c ? c[2] : '？？？'}</div>`; }).join('');
+  const GEAR_IC = { tool: '🔧', gear: '🛡️', charm: '🎖️' };
+  const ico = im => im.startsWith('@') ? `<b class="fr"><img src="img/dev_${im.slice(1)}.webp" alt=""><i>🧩</i></b>` : im.startsWith('img/') ? `<img src="${im}" alt="">` : `<b style="font-size:20px;width:28px;text-align:center">${im}</b>`;
+  const chip = ([im, tx], cls) => `<span${cls ? ` class="${cls}"` : ''}>${ico(im)}${tx}</span>`;
+  const firstItems = first.concat(gear ? [[GEAR_IC[gear.slot] || '🎒', '裝備：' + gear.n]] : []);
+  $('stDetail').innerHTML = `<h4>${stageCode(j)}　${t}<small>${'★'.repeat(st)}${'☆'.repeat(3 - st)}</small></h4>
+    <div class="hint">${hint}</div>${note ? `<div class="hint" style="color:#ffd23f">⚠ ${note}</div>` : ''}
+    <div class="lab">會遇到</div><div class="ens">${enHtml}</div>
+    <div class="lab">可能掉落</div><div class="drops">${[['img/r_scrap.webp', '廢鐵']].concat(resSeen('coin') ? [['img/r_coin.webp', '金幣']] : []).concat(resSeen('fuel') ? [['img/r_fuel.webp', '汽油']] : []).concat(boss && done ? [['img/r_core.webp', '青晶核心 ×2～3']] : []).concat([['@' + fk, FRAG_N[fk] + '碎片 ×2～4']]).map(x => chip(x)).join('')}</div>
+    <div class="lab">第一次過關</div><div class="drops">${firstItems.map(x => chip(x, 'first' + (done ? ' got' : ''))).join('')}${done ? '<span style="border:0;background:none;color:var(--dim)">已領取</span>' : ''}</div>
+    ${window.ZW_GEAR ? (() => { const r = ZW_GEAR.rec(j + 1), lv = ZW_GEAR.recLevel(S, j + 1), P = ZW_GEAR.power(S).total, M = { easy: ['#7fe39a', '🟢 輕鬆'], even: ['#ffd23f', '🟡 勢均力敵'], hard: ['#ff6a78', '🔴 危險'] }[lv];
+      return `<div style="margin:6px 0;padding:6px 10px;border-radius:8px;border:1.5px solid ${M[0]};color:${M[0]};font:800 17px sans-serif">${M[1]}　建議戰力 ${r}　｜　你的戰力 ${P}${lv === 'hard' ? '<br><span style="font-size:15px;color:#ffb3bb">先到「隊伍」看推薦升級</span>' : ''}</div>`; })() : ''}
+    <div class="cost"><b>${free ? '🚲 用腳踩，不花汽油' : `⛽ 汽油 -${cost}`}</b><span class="${enough ? '' : 'warn'}">${free ? '' : `剩 ${S.res.fuel}`}</span></div>
+    ${boss ? `<div class="${recOk ? '' : 'warn'}" style="margin-top:6px">${recOk ? '✔' : '✖'} 建議：載具改裝到 +2 以上${recOk ? '' : '（到「載具」改裝）'}</div>` : ''}
+    <button id="stGo" class="${enough ? '' : 'dim'}">出發</button>`;
+  $('stGo').onclick = () => {
+    if (!enough) { toast('汽油不夠。石油收集器會慢慢收集，也可以到營地交易所換。', 2600); return; }
+    if (!recOk && !$('stGo').dataset.ok) { $('stGo').dataset.ok = 1; toast('載具還沒改裝，頭目會很硬。真的要去的話再按一次「出發」。', 2800); return; }
     tickResources();
-    if (!free && S.res.fuel < cost) { toast('油箱見底。你可以等，也可以去撿。（每 6 分鐘回 1）', 2600); return; }
     if (!free) S.res.fuel -= cost; S.lastSeen = NOW(); save();
     location.href = 'battle/?stage=' + (j + 1);
-  });
+  };
 }
 
 // ═══ 車庫：9 階載具 ═══
 // 改裝：每 +1 傷害 +8%、裝甲 +10%，最多 +5；升階：第 1→2 階只要資源，第 2→3 階要零號廢域頭目的藍圖；第 4 階以後之後開放
 const subCost = () => ({ scrap: 120 * (S.sub + 1) * S.tier, coin: 80 * (S.sub + 1) * S.tier });
 const tierCost = () => ({ scrap: 900 * S.tier, coin: 600 * S.tier, chip: 60 * S.tier, blueprint: S.tier >= 2 ? 1 : 0 });
-const RN = { scrap: '廢鐵', coin: '金幣', chip: '電路板', blueprint: '藍圖' };
+const RN = { scrap: '廢鐵', coin: '金幣', chip: '電路板', blueprint: '藍圖', core: '青晶核心' };
 const costText = c => Object.entries(c).filter(([, v]) => v).map(([k, v]) => `${RN[k]} ${fmt(v)}`).join('、');
 const afford = c => Object.entries(c).every(([k, v]) => (S.res[k] || 0) >= v);
 const pay = c => Object.entries(c).forEach(([k, v]) => S.res[k] -= v);
@@ -461,36 +988,133 @@ function renderGarage() {
   const sc = subCost(), tc = tierCost(), maxSub = S.sub >= 5, canTier = S.tier < 3;
   const up = `<div class="card" style="grid-column:1/-1;text-align:left;padding:12px">
     <div style="font:900 17px sans-serif;color:#9ff8ff">改裝 ${VEH[S.tier - 1]}（目前 +${S.sub}）</div>
-    <div class="sub" style="font-size:13px">${maxSub ? '已經改到最滿 +5，可以升階了' : `+${S.sub + 1}：傷害 +8%、裝甲 +10%｜花費：${costText(sc)}`}</div>
-    ${maxSub ? '' : `<button class="btn" id="upSub" style="position:relative;margin-top:8px;height:44px;width:100%;font-size:18px;${afford(sc) ? '' : 'opacity:.4'}">改裝 +${S.sub + 1}</button>`}
+    <div class="sub" style="font-size:16px">${maxSub ? '已經改到最滿 +5，可以升階了' : `+${S.sub + 1}：傷害 +8%、裝甲 +10%｜花費：${costText(sc)}`}</div>
+    ${maxSub ? '' : `<button class="btn" id="upSub" style="position:relative;margin-top:8px;height:auto;min-height:44px;padding:6px;line-height:1.25;white-space:normal;border-radius:14px;width:100%;font-size:18px;${afford(sc) ? '' : 'opacity:.4'}">改裝 +${S.sub + 1}${window.ZW_GEAR ? `<span style="display:block;font-size:15px;color:#0b4d26">戰力 ${ZW_GEAR.power(S).total} → ${ZW_GEAR.power(S, { sub: S.sub + 1 }).total}</span>` : ''}</button>`}
     <div style="font:900 17px sans-serif;color:#ffd23f;margin-top:12px">升階 → ${S.tier < 9 ? VEH[S.tier] : '（最高了）'}</div>
-    <div class="sub" style="font-size:13px">${canTier ? `花費：${costText(tc)}${S.tier >= 2 ? '（藍圖：打倒零號廢域頭目）' : ''}` : '第 4 階以後：之後開放（要破解後面的廢域）'}</div>
+    <div class="sub" style="font-size:16px">${canTier ? `花費：${costText(tc)}${S.tier >= 2 ? '（藍圖：打倒零號廢域頭目）' : ''}` : '第 4 階以後：之後開放（要破解後面的廢域）'}</div>
     ${canTier ? `<button class="btn" id="upTier" style="position:relative;margin-top:8px;height:44px;width:100%;font-size:18px;background:#ffd23f;color:#3a2600;${afford(tc) ? '' : 'opacity:.4'}">升到第 ${S.tier + 1} 階</button>` : ''}
   </div>`;
   $('garageGrid').innerHTML = up + cards.join('');
-  if ($('upSub')) $('upSub').onclick = () => { if (!afford(sc)) { toast('資源不夠：' + costText(sc)); return; } pay(sc); S.sub++; save(); toast(`改裝完成：+${S.sub}`); renderGarage(); };
+  if ($('upSub')) $('upSub').onclick = () => { if (!afford(sc)) { toast('資源不夠：' + costText(sc)); return; } const pw0 = window.ZW_GEAR ? ZW_GEAR.power(S).total : 0; pay(sc); S.sub++; if (window.ZW_GEAR) setTimeout(() => toast(`戰力 +${ZW_GEAR.power(S).total - pw0}`, 1800), 1600); if (S.flags && S.flags.firstUp === 1) { S.flags.firstUp = 2; toast('改裝完成 +1。零：「……勉強像一台車了。」', 3200); } else toast(`改裝完成：+${S.sub}`); save(); renderGarage(); };
   if ($('upTier')) $('upTier').onclick = () => {
+    if (((S.cleared && S.cleared.zero) || 0) < 17) { toast('🔒 前兩章，車子要靠劇情升級（小貨車、房車都是撿來拼的）', 2600); return; }
     if (!afford(tc)) { toast('資源不夠：' + costText(tc), 2400); return; }
     pay(tc); S.tier++; S.sub = 0; addDiary(`把車升級成「${VEH[S.tier - 1]}」了。零說：「終於不像垃圾車了。勉強像回收車。」`); save(); toast(`升階完成：${VEH[S.tier - 1]}！`, 2400); renderGarage();
   };
 }
+// ═══ 倉庫：撿回來的東西（數量／上限／用途）、還沒穿的裝備、擴建 ═══
+const STORE_RES = [['coin', '金幣', '舊硬幣。什麼都能買，除了尊嚴'], ['scrap', '廢鐵', '改裝載具'], ['chip', '電路板', '讓零和夥伴變強'], ['fuel', '汽油', '裝上石油收集器、車子有引擎以後，出發要用'], ['power', '電力', '機器人一直耗電，沒電就停工。踩踏板會發電，電能機器人也會發電'], ['core', '青晶核心', '稀有。高級升級要用'], ['blueprint', '藍圖', '載具升階要用']];
+function resCap(k) { return k === 'power' ? POWER_MAX() : Infinity; }   // 2026-11-28 只有電力有上限
+// ═══ 交易所（商場街營地的阿珍）：打過 1-5 開放 ═══
+function tradeList() {
+  const L = [['廢鐵 200 → 金幣 100', { scrap: 200 }, { coin: 100 }], ['金幣 300 → 電路板 15', { coin: 300 }, { chip: 15 }], ['金幣 200 → 汽油 20', { coin: 200 }, { fuel: 20 }]];
+  DEV.forEach(([k, n, , , mx, need]) => { if (mx > 1 && need()) L.push([`金幣 400 → 🧩${n}碎片 ×1`, { coin: 400 }, { frag: k }]); });
+  return L;
+}
+function tradeHtml() {
+  if (!(S.story && S.story.c1s6)) return '';
+  return `<div class="sthead" style="margin-bottom:10px;flex-direction:column;align-items:stretch;gap:8px"><div>🏪 交易所 <small>商場街營地・阿珍：「AI 做的東西不收。」</small></div>` +
+    tradeList().map(([t, give], i) => `<button data-tr="${i}" class="${afford(give) ? '' : 'dim'}" style="text-align:left">${t}</button>`).join('') + '</div>';
+}
+function bindTrade() {
+  $('storeGrid').querySelectorAll('[data-tr]').forEach(b => b.onclick = () => {
+    const [t, give, get] = tradeList()[+b.dataset.tr];
+    if (!afford(give)) { toast('不夠換：' + costText(give), 2000); return; }
+    if (get.fuel && S.res.fuel >= FUEL_MAX()) { toast('油箱滿了', 1800); return; }
+    pay(give);
+    if (get.frag) { S.frag = S.frag || {}; S.frag[get.frag] = (S.frag[get.frag] || 0) + 1; }
+    else for (const k in get) S.res[k] = k === 'fuel' ? Math.min(FUEL_MAX(), S.res.fuel + get[k]) : (S.res[k] || 0) + get[k];
+    save(); renderTop(); renderStore(); toast('換好了：' + t, 1800);
+  });
+}
+const GEAR_ICON = { badge: '🪪', wrench: '🔧', box: '📦', tag: '🏷️', keyring: '🔑', helmet: '⛑️', nailgun: '🔩' };
+// 2026-11-28 倉庫改版：資源不放這裡（點上方資源看）；放裝備、碎片、特殊道具、紀念品；沒有容量上限、不能擴建
+const MEMO = [   // 紀念品：劇情裡拿到的東西（說明用劇本原句）
+  ['nametag', '店員的名牌', 'img/i_nametag.webp', () => S.story && S.story.c0s5b, '名牌從她的制服上掉下來。他撿起來，放進口袋。', '0-4　殭屍店員'],
+];
+let storeSel = null;
+function renderStore() {
+  const G = window.ZW_GEAR, sec = [];
+  if (G) sec.push(['裝備', S.gear.own.map(id => ({ id: 'g:' + id, html: `<span class="gi">${GEAR_ICON[id] || '❔'}</span>${Object.values(S.gear.eq).includes(id) ? '<em>穿</em>' : ''}${S.gear.fresh.includes(id) ? '<em style="left:auto;right:5px;background:#ff6a78;color:#fff">NEW</em>' : ''}` }))]);
+  const fr = DEV.filter(([k, , , , mx]) => mx > 1 && (fragHave(k) || S.dev[k])).map(([k, n, , img]) => ({ id: 'f:' + k, html: `<img src="${img}" alt=""><b style="position:absolute;left:4px;top:2px;font-size:18px">🧩</b><i>${fragHave(k)}</i>` }));
+  if (fr.length) sec.push(['碎片', fr]);
+  const sp = [['blueprint', '藍圖']].filter(([k]) => S.res[k]).map(([k]) => ({ id: 'r:' + k, html: `<img src="img/r_${k}.webp" alt=""><i>${fmt(S.res[k])}</i>` }));
+  if (sp.length) sec.push(['特殊道具', sp]);
+  const mm = MEMO.filter(m => m[3]()).map(([id, , img]) => ({ id: 'm:' + id, html: `<img src="${img}" alt="">` }));
+  if (mm.length) sec.push(['紀念品', mm]);
+  const all = sec.flatMap(x => x[1]); if (!storeSel || !all.some(c => c.id === storeSel)) storeSel = all.length ? all[0].id : null;
+  let html = sec.map(([t, cells]) => `<div style="margin:12px 0 0;font:900 17px sans-serif;color:var(--dim);letter-spacing:1px">${t}</div><div class="stgrid">` +
+    cells.map(c => `<div class="stc${c.id === storeSel ? ' sel' : ''}" data-id="${c.id}">${c.html}</div>`).join('') + '</div>').join('') + '<div class="stinfo" id="stInfo"></div>';
+  $('storeGrid').innerHTML = html;
+  $('storeGrid').querySelectorAll('.stc[data-id]').forEach(e => e.onclick = () => { storeSel = e.dataset.id; renderStore(); });
+  let info = '';
+  const [ty, id] = storeSel ? [storeSel.slice(0, 1), storeSel.slice(2)] : ['', ''];
+  if (ty === 'g' && G) { const it = G.ITEMS[id], on = S.gear.eq[it.slot] === id;
+    info = `<div class="sti"><span class="gi big">${GEAR_ICON[id] || '❔'}</span><div><b>${it.n}</b>　<small>${G.SLOTS[it.slot]}${on ? '｜穿著中' : ''}</small><p style="color:#9ff8ff">${it.txt}</p><p>${it.d}</p>
+      <button id="stEq" style="margin-top:6px;background:${on ? 'rgba(4,30,36,.9)' : '#ffd23f'};color:${on ? 'var(--cyan)' : '#2a1c00'};border:1.5px solid ${on ? 'var(--cyan)' : '#ffd23f'};border-radius:10px;padding:8px 18px;font:900 17px sans-serif">${on ? '脫下' : '穿上'}</button></div></div>`;
+    if (S.gear.fresh.includes(id)) { S.gear.fresh = S.gear.fresh.filter(x => x !== id); save(); }
+  } else if (ty === 'f') { const d = DEV.find(x => x[0] === id), l = S.dev[id] || 0, need = fragNeed(l + 1, id);
+    info = `<div class="sti"><img src="${d[3]}" alt=""><div><b>${d[1]}碎片</b>　<small>${fragHave(id)}${need && l < d[4] ? ' / ' + need : ''}</small><p>${l >= d[4] ? '已經最高級了。' : `${l ? '升級' : '合成'}要 ${need} 片。`}</p><p class="dimt">零號廢域每一關都會掉 2～4 片</p></div></div>`;
+  } else if (ty === 'r') { info = `<div class="sti"><img src="img/r_${id}.webp" alt=""><div><b>藍圖</b>　<small>${fmt(S.res[id])}</small><p>載具升階要用。</p></div></div>`;
+  } else if (ty === 'm') { const m = MEMO.find(x => x[0] === id);
+    info = `<div class="sti"><img src="${m[2]}" alt=""><div><b>${m[1]}</b>　<small>${m[5]}</small><p>${m[4]}</p></div></div>`; }
+  $('stInfo').innerHTML = info;
+  if ($('stEq')) $('stEq').onclick = () => { const it = G.ITEMS[id]; S.gear.eq[it.slot] = S.gear.eq[it.slot] === id ? null : id; save(); renderStore(); };
+}
 // ═══ 設施 ═══
 const FAC = [
   ['tank', '油箱', '燃料上限', l => `上限 ${100 + (l - 1) * 20}`],
-  ['store', '倉庫', '資源上限', l => `每種最多 ${fmt(2000 * l)}`],
   ['recycle', '回收站', '掛機產出', l => `產出 ×${(1 + 0.25 * (l - 1)).toFixed(2)}`],
-  ['battery', '電池', '掛機最長時間', l => `最多 ${8 + (l - 1)} 小時`],
+  ['battery', '電池', '電力上限', l => `容量 ${100 + 50 * (l - 1)}`],   // 2026-11-28 電池＝電力上限
   ['workshop', '工坊', '武器升級', l => `武器最高 Lv.${l * 5}`],
   ['dock', '零的充電座', '零的進化', l => `零 Lv.${l}`],
 ];
 const facCost = l => ({ coin: Math.round(250 * Math.pow(l, 1.6)), scrap: Math.round(100 * l) });
+function devEff(k, l) {
+  if (k === 'food') return '吃飯問題解決了';
+  if (k === 'scrap') return `廢鐵 +${DEV_OUT.scrap(l)}/小時｜耗電 ${2 + l}/小時`;
+  if (k === 'oil') return `汽油 +${DEV_OUT.oil(l)}/小時｜油箱 ${100 + (l - 1) * 50}｜耗電 ${2 + l}/小時`;
+  if (k === 'power') return `發電 ${4 + 4 * l}/小時｜電池 ${100 + 50 * l}`;
+}
 function renderFac() {
-  $('facGrid').innerHTML = FAC.map(([k, n, what, eff]) => { const l = S.fac[k], c = facCost(l), mx = l >= 10;
+  const use = devUse(), gen = devGen();
+  let html = `<div class="card" style="grid-column:1/-1;text-align:left;padding:12px 14px"><div style="font:900 18px sans-serif">⚡ 電力 ${Math.floor(S.res.power)} / ${POWER_MAX()}</div>
+    <div class="sub">每小時：發電 ${gen}｜耗電 ${use}${use > gen ? `｜大約 ${Math.max(0, Math.floor(S.res.power / (use - gen)))} 小時後沒電` : ''}</div>
+    <div class="sub" style="color:#9ff8ff">沒電機器人就停工。每打完一關，踩踏板會發電 +15。</div></div>`;
+  html += DEV.map(([k, n, d, img, mx, need, needT]) => {
+    const l = S.dev[k] || 0, lock = !need();
+    if (lock) return `<div class="card" style="opacity:.45;filter:grayscale(1)"><span class="tag">🔒</span><img src="${img}" alt=""><div>${n}</div><div class="sub">${needT}</div></div>`;
+    const nl = l + 1, c = k === 'food' ? {} : devCost(nl), top = l >= mx, tierOk = S.tier >= devTier(nl), fOk = fragHave(k) >= fragNeed(nl, k), ok = afford(c) && tierOk && fOk;
+    return `<div class="card"><span class="tag">${l ? 'Lv.' + l : '未合成'}</span><img src="${img}" alt=""><div>${n}</div>
+      <div class="sub">${l ? devEff(k, l) : d}</div>
+      ${top ? '<div class="sub" style="color:#ffd23f">已經最高</div>' : `<div class="sub" style="color:#ffd23f">${l ? '下一級：' + devEff(k, nl) : '合成後：' + devEff(k, 1)}</div>
+      <div class="sub" style="color:${fOk ? '#9ff8ff' : '#ff9a9a'}">${fragNeed(nl, k) ? `🧩 碎片 ${fragHave(k)} / ${fragNeed(nl, k)}` : '🧩 零免費送碎片'}</div>
+      ${tierOk ? '' : `<div class="sub" style="color:#ff9a9a">要載具 Lv.${devTier(nl)}</div>`}
+      <button class="btn" data-dev="${k}" style="position:relative;margin-top:6px;height:auto;min-height:36px;padding:5px 4px;line-height:1.25;white-space:normal;border-radius:14px;width:100%;font-size:15px;${ok ? '' : 'opacity:.4'}">${l ? '升級' : '合成'}（${PZ_SIZE[nl]}×${PZ_SIZE[nl]} 拼圖）<br>${costText(c)}</button>`}</div>`;
+  }).join('');
+  html += `<div style="grid-column:1/-1;margin-top:8px;font:800 17px sans-serif;color:var(--dim)">設施</div>`;
+  html += FAC.filter(f => f[0] === 'battery' /* 2026-11-28 只留電池；工坊、充電座沒作用拿掉 */).map(([k, n, what, eff]) => { const l = S.fac[k], c = facCost(l), mx = l >= 10;
     return `<div class="card"><span class="tag">Lv.${l}</span><img src="img/f_${k}.webp" alt=""><div>${n}</div><div class="sub">${what}：${eff(l)}</div>
     <div class="sub" style="color:#ffd23f">${mx ? '已經最高' : '下一級：' + eff(l + 1)}</div>
-    ${mx ? '' : `<button class="btn" data-fac="${k}" style="position:relative;margin-top:6px;height:36px;width:100%;font-size:14px;${afford(c) ? '' : 'opacity:.4'}">升級（${costText(c)}）</button>`}</div>`; }).join('');
+    ${mx ? '' : `<button class="btn" data-fac="${k}" style="position:relative;margin-top:6px;height:auto;min-height:36px;padding:5px 4px;line-height:1.25;white-space:normal;border-radius:14px;width:100%;font-size:15px;${afford(c) ? '' : 'opacity:.4'}">升級（${costText(c)}）</button>`}</div>`; }).join('');
+  $('facGrid').innerHTML = html;
   $('facGrid').querySelectorAll('[data-fac]').forEach(b => b.onclick = () => { const k = b.dataset.fac, c = facCost(S.fac[k]);
     if (!afford(c)) { toast('資源不夠：' + costText(c)); return; } pay(c); S.fac[k]++; save(); toast('升級完成'); renderFac(); });
+  $('facGrid').querySelectorAll('[data-dev]').forEach(b => b.onclick = () => {
+    const k = b.dataset.dev, row = DEV.find(x => x[0] === k), l = S.dev[k] || 0, nl = l + 1, c = k === 'food' ? {} : devCost(nl);
+    if (S.tier < devTier(nl)) { toast(`載具要先升到 Lv.${devTier(nl)}`, 2200); return; }
+    if (fragHave(k) < fragNeed(nl, k)) { toast(`🧩 碎片不夠（${fragHave(k)} / ${fragNeed(nl, k)}）。去關卡裡收集。`, 2600); return; }
+    if (!afford(c)) { toast('材料不夠：' + costText(c), 2400); return; }
+    Puzzle.open({ img: /dev_/.test(row[3]) ? row[3].replace('.webp', '_pz.webp') : row[3], size: PZ_SIZE[nl], title: (l ? '升級：' : '合成：') + row[1] + (l ? ` Lv.${nl}` : ''), onDone: r => {
+      if (!afford(c)) { toast('材料不夠了', 2000); return; }
+      runDevices(); pay(c);
+      if (r && r.fast) { const back = {}; for (const kk in c) if (c[kk] > 0) back[kk] = Math.floor(c[kk] * 0.3); for (const kk in back) S.res[kk] = (S.res[kk] || 0) + back[kk]; if (Object.values(back).some(v => v > 0)) setTimeout(() => toast('⚡ 快速完成！返還 ' + costText(back), 2600), 2600); }   // 2026-11-28 快速完成獎勵
+      S.frag = S.frag || {}; S.frag[k] = fragHave(k) - fragNeed(nl, k); S.dev[k] = nl; save(); renderTop(); renderFac();
+      toast(l ? `${row[1]} 升到 Lv.${nl}！` : `${row[1]} 合成成功！`, 2400);
+      if (!l) addDiary(`用手合成了「${row[1]}」。零說零件放錯一塊就會爆炸，我沒問它是不是在開玩笑。`);
+      if (k === 'food' && !l && window.Story && window.STORY_C1) { S.story.c1food = 1; seeRes('food'); save(); setTimeout(() => Story.play(STORY_C1.scenes.c0food ? 'c0food' : 'c1food', { name: S.hero, base: '', onDone: () => { renderFac(); setTimeout(scrapGuide, 300); } }), 400); }
+    } });
+  });
 }
 // ═══ 日記本：日記／影片回放／紀錄 ═══
 let diaryTab = 'log';
@@ -501,11 +1125,24 @@ function renderDiary() {
   const B = $('diaryBody');
   if (diaryTab === 'log') B.innerHTML = S.diary.slice().reverse().map(e => `<div class="entry"><b>第 ${e.day} 天</b>　${e.text}</div>`).join('') || '（還沒有日記）';
   else if (diaryTab === 'video') {
-    const V = [['opening', '加班到穿越（開場）'], ['explainA', '這是什麼世界'], ['explainB', '從三輪車開始']];
-    B.innerHTML = V.map(([k, n]) => `<div class="vrow" data-v="${k}"><span>▶</span>${n}</div>`).join('') + '<div style="font-size:14px;color:#7a6440">之後每破解一個廢域，會解鎖一支新影片</div>';
-    B.querySelectorAll('.vrow').forEach(r => r.onclick = () => playVideo(`video/${r.dataset.v}.mp4`, () => { openScreen('diary'); $('openDiary').onclick(); }, { replay: true }));
+    // 照劇情時間排成一條：開場三支影片 → 第一章各段劇情（看過的）→ 章末影片插在「拒絕」和「營火」中間
+    const SC = (window.STORY_C1 && window.STORY_C1.scenes) || {}, seen = k => S.story && S.story[k];
+    const ORDER = ['c0over', 'c0s1', 'c0s1b', 'c0food', 'c0m2', 'c0s3b', 'c0s2b', 'c0s4', 'c0s4b', 'c0s4c', 'c0s5', 'c0s5b', 'c0m4h', 'c0s8', 'c0s8b', 'c0m6', 'c0m6b', 'c0s10', 'c0s10b'];   // 2026-11-28 7 關   // 2026-11-28 第零章
+    Object.keys(SC).forEach(k => { if (!ORDER.includes(k) && !['c0s2', 'c0s3', 'c0s6', 'c0s6b', 'c0s7', 'c0s7b', 'c0s9', 'c0s9b'].includes(k)) ORDER.push(k); });   // 併進 c0m* 的舊段落不重複列   // 之後新增的段落接在最後
+    const row = (attr, n) => `<div class="vrow" ${attr}><span>▶</span>${n}</div>`;
+    const C0T = { c0m2: '0-2　當機', c0m4h: '收費亭', c0m6: '0-6　狗叫聲', c0m6b: '不要放棄', c0s10: '0-7　機械獵犬', c0s5: '0-4　殭屍店員', c0s1: '0-1　餓', c0s1b: '廢鐵', c0food: '食物機器人', c0s2: '0-2　彎腰', c0s2b: '撿廢鐵的機器人', c0s3: '0-3　當機', c0s3b: '電池', c0s4: '0-3　三輪車', c0s5b: '店員的名牌', c0s6: '0-6　收費亭', c0s6b: '金幣', c0s7: '0-7　狗叫聲', c0s7b: '不要放棄', c0s8: '0-5　使命必達', c0s8b: '小貨車', c0s9: '0-9　煙', c0s9b: '往東', c0name: '記下了' };
+    let h = '<div style="margin:0 0 6px;font-weight:900;color:#5a4423">序章</div>' + row('data-v="opening_v6"', '符合傳送資格（開場）');
+    const c1 = ORDER.filter(k => k[0] === '@' ? seen('c1s8') : SC[k] && seen(k) && k.startsWith('c0'));
+    if (c1.length) h += '<div style="margin:14px 0 6px;font-weight:900;color:#5a4423">第零章　零號廢域</div>' + c1.map(k => k[0] === '@' ? row(`data-v="${k.slice(1)}"`, '🎬 章末：被丟掉的東西') : row(`data-s="${k}"`, SC[k].title || C0T[k] || k)).join('');
+    { const K1 = ['k1s1', 'k1s1b', 'k1s2', 'k1s2b', 'k1s3', 'k1s3b', 'k1s4', 'k1s4b', 'k1s5', 'k1s5b', 'k1s6', 'k1s6b', 'k1s7', 'k1s7b', 'k1s8', 'k1s8x', 'k1s8b', 'k1s8xb', 'k1s9', 'k1s9b', 'k1s10', 'k1s10b', 'k1end', 'k1endx'].filter(k => SC[k] && seen(k));   // 2026-11-28 第一章
+      const K1T = { k1s1: '1-1　不熟', k1s1b: '小禾', k1s2: '1-2　狗', k1s2b: '改裝', k1s3: '1-3　拼', k1s3b: '什麼都不想做', k1s4: '1-4　照片', k1s4b: '青色的線條', k1s5b: '騎小貨車的瘋子', k1s6: '1-6　醫生', k1s6b: '來這裡以前', k1s7: '1-7　阿凱', k1s7b: '夜裡', k1s8b: '沒救到的', k1s8xb: '救到了', k1s9: '1-9　房車', k1s10b: '今晚' };
+      if (K1.length) h += '<div style="margin:14px 0 6px;font-weight:900;color:#5a4423">第一章　一號廢域</div>' + K1.map(k => row(`data-s="${k}"`, SC[k].title || K1T[k] || k)).join(''); }
+    h += '<div style="font-size:17px;color:#7a6440;margin-top:8px">' + (seen('c1s8') ? '下一章破解後，會再解鎖新的劇情' : '繼續往前走，劇情會一段一段解鎖') + '</div>';
+    B.innerHTML = h;
+    B.querySelectorAll('.vrow[data-v]').forEach(r => r.onclick = () => playVideo(`video/${r.dataset.v}.mp4`, () => { openScreen('diary'); $('openDiary').onclick(); }, { replay: true, ov: r.dataset.v === 'opening_v6' ? 'video/opening_v6.json' : null }));
+    if (window.Story) B.querySelectorAll('.vrow[data-s]').forEach(r => r.onclick = () => Story.play(r.dataset.s, { name: S.hero, base: '' }));
   } else {
-    const st = S.stats, rows = [['遊玩天數', day() + ' 天'], ['載具', `${VEH[S.tier - 1]} Lv.${S.tier}`], ['破解廢域', `${(S.cleared.zero || 0) >= 11 ? 1 : 0} / 6`], ['零號廢域進度', `${S.cleared.zero || 0} / 11 關`], ['最高連擊', st.maxCombo], ['最高傷害', fmt(st.maxHit)], ['圖鑑', `${Object.keys(S.codex.kills).length} / ${CODEX.length}`]];
+    const st = S.stats, rows = [['遊玩天數', day() + ' 天'], ['載具', `${VEH[S.tier - 1]} Lv.${S.tier}`], ['破解廢域', `${(S.cleared.zero || 0) >= 6 ? 1 : 0} / 6`], ['進度', (S.cleared.zero || 0) > 7 ? `第一章 1-${(S.cleared.zero || 0) - 7}（共 10 關）` : `第零章 0-${S.cleared.zero || 0}（共 7 關）`], ['最高連擊', st.maxCombo], ['最高傷害', fmt(st.maxHit)], ['圖鑑', `${Object.keys(S.codex.kills).length} / ${CODEX.length}`]];
     B.innerHTML = rows.map(([k, v]) => `<div><b>${k}</b>　${v}</div>`).join('');
   }
 }
@@ -515,6 +1152,12 @@ const CODEX = [
   ['dasher', 'e_dasher', '衝刺型', '機械屍群', '零號廢域', '攻擊倒數只有 1，每回合都會撲過來，血量低。', '腦袋跟速度成反比。建議優先處理。'],
   ['heavy', 'e_heavy', '重裝型', '機械屍群', '零號廢域', '血很厚、攻擊很痛，但倒數比較長。', '它的裝甲比你的存款還厚。'],
   ['bomber', 'e_bomber', '自爆型', '機械屍群', '零號廢域', '走到面前會自爆，對房車造成大傷害。', '在它走近之前打爆它。不然換你被打爆。'],
+  ['clerk', 'e_clerk', '殭屍店員', '中型頭目', '零號廢域', '便利商店的店員。一直說歡迎光臨，一直沒有下班。', '那不是記得。是被留下來的工作程式。'],
+  ['hound', 'e_wolf', '機械獵犬', '頭目', '零號廢域', '聞著味道追人的機械狗。左耳只剩一半，項圈上有編號。', '牠還記得什麼。還記得，就還會痛。'],
+  ['drone', 'e_drone', '偵察無人機', '紅眼的眼睛', '一號廢域', '紅眼的偵察機。飛得低、血少，但會一直啄車子。', '它在看你。你最好也看它。'],
+  ['horde', 'e_horde', '屍群首領', '中型頭目', '一號廢域', '堵在難民營門口的那一大隻。屍群跟著它走。', '大，不等於聰明。這點你們很像。'],
+  ['titan', 'e_titan', '屍潮巨獸', '頭目', '一號廢域', '屍潮裡最大的那一隻。倒下時，胸口掉出一塊碎片。', '……那塊碎片，給我。'],
+  ['hemech', 'e_hemech', '小禾的改裝機', '頭目', '一號廢域', '小禾用廢料自己改裝的機器。她以為零是紅眼的偵察機。', '我剛剛還救了你。'],
   ['mech', 'b_mech', '巨型機甲', '頭目', '零號廢域', '零號廢域的頭目。血量一半以下會暴走，攻擊變頻繁。', '存活機率 3%。不過你的運氣一向很差。'],
   ['scout', 'e_scout', '偵察機', '無人機群', '一號廢域', '飛在空中，只有機槍和閃電打得到。', '它在看你。我也在看你。差別是我比較嫌棄。'],
   ['bombdrone', 'e_bombdrone', '轟炸機', '無人機群', '一號廢域', '從空中丟炸彈，會打亂你的零件。', '炸彈的準度比你的轉珠好。'],
@@ -551,11 +1194,42 @@ function renderCodex() {
 }
 
 $('acctBtn').onclick = () => {
-  if (!Cloud.user) { ask('登入備份存檔', '用 Google 帳號登入後，存檔會自動備份到雲端，換手機也能接著玩。<br><span style="color:#8fa0ae;font-size:13px">只用來存遊戲進度，不會顯示或公開你的 Email。不登入也可以一直玩。</span>', [['用 Google 登入', () => cloudLogin(false), true], ['先不要']]); return; }
+  if (!Cloud.user) { ask('登入備份存檔', '用 Google 帳號登入後，存檔會自動備份到雲端，換手機也能接著玩。<br><span style="color:#8fa0ae;font-size:16px">只用來存遊戲進度，不會顯示或公開你的 Email。不登入也可以一直玩。</span>', [['用 Google 登入', () => cloudLogin(false), true], ['先不要']]); return; }
   ask('存檔已備份', '登入中，進度會自動存到雲端。', [['立刻備份一次', () => Cloud.push(S).then(() => toast('已備份')), true], ['登出', () => Cloud.logout().then(() => { renderAcct(); toast('已登出（手機裡的存檔還在）'); })], ['關閉']]);
 };
 // ═══ 開始 ═══
 if (S.intro !== 'done') runIntro(); else goHome();
+window.__zwS = () => S; window.__zwSave = () => { save(); try { renderTop(); } catch (e) {} };   // 給 extras.js 用
+
+// ═══ 寬螢幕（電腦／橫拿平板，2026-11-26）：兩邊放模糊背景＋左右資訊欄；直式手機不受影響（文字用 tr()，見 i18n.js）═══
+if (window.ZW_WIDE) {
+  const tr = window.tr || (s => s);
+  ZW_WIDE.init({ bg: 'img/home_bg.webp', stageW: () => 540 * Math.min(innerWidth / 540, innerHeight / 960) });
+  const RES_N = [['coin', '金幣'], ['scrap', '廢鐵'], ['chip', '電路板'], ['fuel', '汽油'], ['core', '青晶核心']], CH1 = 7;
+  const wideTick = () => {
+    if (!ZW_WIDE.on || !S) return;
+    const ready = S.intro === 'done';
+    let l = '<img src="img/logo.webp" alt="" style="width:100%;display:block;margin:-4px 0 8px">';
+    if (ready) {
+      const cl = Math.min((S.cleared && S.cleared.zero) || 0, CH1);
+      l += `<h4>${tr('倖存者')}</h4><div class="big">${S.hero || tr('我')}</div><div class="dim">${tr('載具：{v}', { v: tr(VEH[(S.tier || 1) - 1]) })}${S.sub ? ' +' + S.sub : ''}</div>`;
+      l += `<hr><h4>${tr('第零章　零號廢域')}</h4><div class="row"><span>${tr('進度')}</span><span>${tr('{n} / {m} 關', { n: cl, m: CH1 })}</span></div><div class="bar"><i style="width:${cl / CH1 * 100}%;background:#3ff0ff"></i></div>`;
+    } else l += `<div class="dim">${tr('穿越到末日廢土的社畜，和 AI「零」一起把三輪貨車改成方舟。')}</div>`;
+    let r = '';
+    if (ready && S.res) r += `<h4>${tr('倉庫')}</h4>` + RES_N.map(([k, n]) => `<div class="row"><span><img class="ic" src="img/r_${k}.webp" alt="">${tr(n)}</span><span>${k === 'fuel' ? S.res.fuel + ' / ' + FUEL_MAX() : fmt(S.res[k] || 0)}</span></div>`).join('');
+    r += `<div class="tip">🖱 ${tr('電腦版用滑鼠點選操作。')}<br>${tr('手機直拿是手機版面；電腦或橫拿平板會自動換成這個版面。')}</div>`;
+    ZW_WIDE.set('L', l); ZW_WIDE.set('R', r);
+  };
+  setInterval(wideTick, 1000); wideTick();
+}
+</script>
+<script src="extras.js?v=11292037"></script>
+<script src="team.js?v=11292037"></script>
+<script src="puzzle.js?v=11292037"></script>
+<script>   // 2026-11-26 拼圖試玩：網址加 ?puzzle=3（3～6）直接打開合成拼圖，不影響存檔
+(() => { const m = location.search.match(/[?&]puzzle=([3-6])/); if (!m) return;
+  const go = n => Puzzle.open({ img: 'img/v1.webp', size: n, title: '合成：三輪車', onDone: r => { toast('合成成功！用了 ' + r.moves + ' 步', 2400); setTimeout(() => go(Math.min(6, n + 1)), 2500); }, onCancel: () => toast('離開拼圖') });
+  setTimeout(() => go(+m[1]), 600); })();
 </script>
 <script type="module">
 const FIREBASE_CONFIG = {   // Firebase 網頁設定（公開資訊，本來就放在網頁裡；資料靠 Firestore 安全規則保護）
@@ -566,7 +1240,8 @@ const FIREBASE_CONFIG = {   // Firebase 網頁設定（公開資訊，本來就�
   messagingSenderId: "755157409151",
   appId: "1:755157409151:web:3e3ebed5c6a055d986ce4a"
 };
-if (FIREBASE_CONFIG) {
+const ACCOUNT_ON = false;   // 2026-11-27 使用者：先拿掉帳號（登入、雲端備份）；要恢復改成 true
+if (ACCOUNT_ON && FIREBASE_CONFIG) {
   const V = '10.12.2', base = `https://www.gstatic.com/firebasejs/${V}/`;
   const [{ initializeApp }, A, F] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
   const app = initializeApp(FIREBASE_CONFIG), auth = A.getAuth(app), db = F.getFirestore(app);
@@ -586,6 +1261,100 @@ if (FIREBASE_CONFIG) {
   if (window.onCloudUser) window.onCloudUser(null);
 }
 </script>
-<div class="tmg-privacy" style="font-size:11px;line-height:1.6;opacity:.7;text-align:center;margin:10px auto 0;max-width:520px">本站使用 Google Analytics 統計匿名瀏覽數據，不收集個人身分資料。排行榜只存你自己輸入的名字和成績。</div>
+<!-- 2026-11-26 廢域方舟「加到主畫面」橫幅（由 tools/site_build.py 插入 zero-test 首頁；來源 tools/a2hs_snippet.html 改字） -->
+<style>
+#tmgA2hs{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:520px;margin:0 auto;background:#0b1118;color:#fff;border:2px solid #3ff0ff;border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:12px 12px 12px 14px;display:none;align-items:center;gap:10px;font:700 15px/1.35 -apple-system,'Microsoft JhengHei','PingFang TC',sans-serif}
+#tmgA2hs.show{display:flex}
+#tmgA2hs img{width:44px;height:44px;border-radius:10px;flex:none}
+#tmgA2hs .t{flex:1;min-width:0}
+#tmgA2hs .t small{display:block;font-weight:500;font-size:12px;opacity:.75;margin-top:2px}
+#tmgA2hs button{font:800 15px/1 inherit;border:0;border-radius:999px;cursor:pointer}
+#tmgA2hs .go{background:#3ff0ff;color:#1a1d2e;padding:10px 14px;flex:none}
+#tmgA2hs .x{background:transparent;color:#fff;opacity:.6;font-size:20px;padding:4px 6px;flex:none}
+#tmgA2hsHelp{position:fixed;inset:0;z-index:10000;background:rgba(10,12,20,.82);display:none;align-items:flex-end;justify-content:center;font:600 17px/1.5 -apple-system,'Microsoft JhengHei','PingFang TC',sans-serif}
+#tmgA2hsHelp.show{display:flex}
+#tmgA2hsHelp .card{background:#fff;color:#1a1d2e;border-radius:22px 22px 0 0;width:100%;max-width:560px;padding:22px 22px 30px;box-sizing:border-box}
+#tmgA2hsHelp h3{margin:0 0 12px;font-size:20px}
+#tmgA2hsHelp ol{margin:0;padding-left:1.4em}
+#tmgA2hsHelp li{margin:8px 0}
+#tmgA2hsHelp .ic{display:inline-block;background:#eef1f6;border-radius:8px;padding:0 8px;font-weight:800}
+#tmgA2hsHelp .ok{display:block;width:100%;margin-top:18px;background:#1a1d2e;color:#3ff0ff;border:0;border-radius:999px;padding:14px;font:800 17px/1 inherit;cursor:pointer}
+#tmgA2hsHelp.mid{align-items:center}
+#tmgA2hsHelp.mid .card{border-radius:22px;width:calc(100% - 32px)}
+#tmgA2hsHelp .arrow{pointer-events:none;position:fixed;font-size:44px;color:#3ff0ff;text-shadow:0 2px 6px #000;animation:tmgBob 1s ease-in-out infinite}
+@keyframes tmgBob{50%{transform:translateY(8px)}}
+</style>
+<div id="tmgA2hs" role="dialog" aria-label="加到主畫面">
+  <img src="icons/apple-touch-icon.png" alt="">
+  <div class="t">把廢域方舟加到主畫面<small>像 App 一樣，一點就回到廢土</small></div>
+  <button class="go" type="button">📲 加入</button>
+  <button class="x" type="button" aria-label="不用了">✕</button>
+</div>
+<div id="tmgA2hsHelp"><div class="arrow" style="display:none"></div><div class="card"></div></div>
+<script>
+(function () {
+  var KEY = 'zw-a2hs-hide', bar = document.getElementById('tmgA2hs'), help = document.getElementById('tmgA2hsHelp');
+  var ua = navigator.userAgent || '', deferred = null;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function track(n, p) { try { window.tmgTrack && window.tmgTrack(n, p); } catch (e) {} }
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Bytedance|BytedanceWebview|Threads|Barcelona|MicroMessenger|YouTube|; wv\)/i.test(ua);
+  var kind = inApp ? 'inapp' : ios ? 'ios' : android ? 'android' : '';
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (!kind) kind = 'android'; maybeShow(); });
+  window.addEventListener('appinstalled', function () { bar.classList.remove('show'); store(KEY, 'installed'); track('a2hs_installed'); });
+
+  function maybeShow() {
+    if (standalone || !kind || store(KEY)) return;
+    if (window.ZW_A2HS_OK && !window.ZW_A2HS_OK()) { setTimeout(maybeShow, 4000); return; }   // 開場、劇情中不打擾
+    setTimeout(function () { if (window.ZW_A2HS_OK && !window.ZW_A2HS_OK()) { maybeShow(); return; } bar.classList.add('show'); track('zw_a2hs_banner', { kind: kind }); }, 2500);
+  }
+  function showHelp(html, arrow) {
+    help.querySelector('.card').innerHTML = html + '<button class="ok" type="button">知道了</button>';
+    var a = help.querySelector('.arrow');
+    if (arrow) { a.textContent = arrow.t; a.style.cssText = 'display:block;' + arrow.pos; } else { a.style.display = 'none'; }
+    help.classList.toggle('mid', !!(arrow && arrow.mid));   // 箭頭在下面時，卡片放中間，不會被擋住
+    help.classList.add('show');
+  }
+  help.addEventListener('click', function (e) { if (e.target === help || e.target.classList.contains('ok')) help.classList.remove('show'); });
+
+  bar.querySelector('.x').onclick = function () { bar.classList.remove('show'); store(KEY, 'no'); track('a2hs_dismiss', { kind: kind }); };
+  bar.querySelector('.go').onclick = function () {
+    track('a2hs_click', { kind: kind });
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function (r) { track('a2hs_choice', { outcome: r.outcome }); if (r.outcome === 'accepted') { bar.classList.remove('show'); store(KEY, 'installed'); } deferred = null; });
+      return;
+    }
+    if (kind === 'inapp') {
+      showHelp('<h3>先用瀏覽器打開 👀</h3><ol><li>點右上角的 <span class="ic">⋯</span> 或 <span class="ic">⋮</span></li><li>選「用瀏覽器開啟」' + (ios ? '（Safari）' : '（Chrome）') + '</li><li>打開後再按一次「📲 加入」</li></ol><p style="font-size:14px;opacity:.7;margin:12px 0 0">IG、TikTok、YouTube 裡面的瀏覽器沒辦法加到主畫面</p>',
+        { t: '↗', pos: 'top:10px;right:18px' });
+    } else if (kind === 'ios') {
+      showHelp('<h3>加到主畫面只要 2 步 📲</h3><ol><li>點下方的「分享」按鈕 <span class="ic">⬆︎</span>（方框加向上箭頭）</li><li>往下滑，點「<b>加入主畫面</b>」</li></ol><p style="font-size:14px;opacity:.7;margin:12px 0 0">之後在桌面點「廢域方舟」就能直接玩</p>',
+        { t: '⬇', pos: 'bottom:8px;left:50%;margin-left:-14px', mid: true });
+    } else {
+      showHelp('<h3>加到主畫面只要 2 步 📲</h3><ol><li>點右上角的 <span class="ic">⋮</span></li><li>點「<b>加到主畫面</b>」或「<b>安裝應用程式</b>」</li></ol>',
+        { t: '↗', pos: 'top:10px;right:18px' });
+    }
+  };
+  // 設定裡的「手動加到主畫面」按鈕（不管提示條有沒有被關掉都能用）
+  window.zwA2hsManual = function () {
+    track('a2hs_manual', { kind: kind, standalone: standalone });
+    if (standalone) {
+      showHelp('<h3>你現在是從主畫面的捷徑打開的</h3><ol><li>用手機的瀏覽器（Chrome 或 Safari）打開<br><b>talkmakesgames.github.io/zero/</b></li><li>在那裡再按一次「📲 加到主畫面」</li></ol><p style="font-size:14px;opacity:.7;margin:12px 0 0">如果主畫面已經有「廢域方舟」，就不用再加了</p>');
+      return;
+    }
+    if (!kind) kind = 'android';
+    bar.querySelector('.go').onclick();
+  };
+  maybeShow();
+})();
+</script>
+
 </body>
 </html>
