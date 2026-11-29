@@ -46,6 +46,12 @@ h2 small{font-size:12px;color:var(--tan);font-weight:700}
 .ev.locked button{background:#e7d6bf}
 .win{color:#2e7d32}.lose{color:var(--purple)}
 .cast{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cast div{cursor:pointer}
+.cast img.sheet{height:auto;width:100%;border-radius:10px}
+#lb{position:fixed;inset:0;background:rgba(20,10,4,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:12px;flex-direction:column;gap:8px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:85vh;border-radius:12px;border:3px solid #fff}
+#lb p{color:#fff;font-weight:800;margin:0}
 .cast div{background:#fff;border:3px solid var(--brown);border-radius:18px;padding:8px;text-align:center}
 .cast img{height:88px;max-width:100%;object-fit:contain}
 .cast b{display:block;font-size:16px}
@@ -99,7 +105,7 @@ h2 small{font-size:12px;color:var(--tan);font-weight:700}
 <body>
 <div id="home">
   <div style="margin:2px 0 8px"><a class="tmg-back" href="../index.html" style="display:inline-block;font:800 14px/1 -apple-system,'Microsoft JhengHei',sans-serif;color:#3a1e0f;background:#ffd84d;border:2px solid #3a1e0f;border-radius:999px;padding:7px 12px;text-decoration:none;">← 動嘴做遊戲</a></div>
-  <div class="brand"><span>🎮 動嘴做遊戲 出品</span><b>陸續開放新項目</b></div>
+  <div class="brand"><span>🎮 動嘴做遊戲 出品</span><b>3 項比賽開放中</b></div>
   <div class="hero">
     <div class="flags"></div>
     <h1>薯懶懶人運動會</h1>
@@ -113,16 +119,20 @@ h2 small{font-size:12px;color:var(--tan);font-weight:700}
     <button class="btnMain" id="bGo">開始比賽</button>
   </div>
 
-  <h2>比賽項目 <small>依序解鎖</small></h2>
+  <h2>比賽項目 <small>3 項都能直接玩</small></h2>
   <div id="events"></div>
 
-  <h2>參賽成員</h2>
+  <h2 id="cast">角色設計 <small>點圖看大張設定圖</small></h2>
   <div class="cast">
-    <div><img data-s="shu_smug" alt="薯懶"><b>薯懶</b><span>被迫參賽・只想躺著</span></div>
-    <div><img data-s="qin_proud" alt="勤薯"><b>勤薯</b><span>死對頭・自律狂地瓜</span></div>
-    <div><img data-s="hua_lecture" alt="花椰長"><b>花椰長</b><span>主辦人兼裁判</span></div>
-    <div><img data-s="pian_adore" alt="片片"><b>片片</b><span>啦啦隊・薯懶頭號粉絲</span></div>
+    <div data-big="cast/shulan.webp"><img class="sheet" src="cast/shulan_s.webp" alt="薯懶設定圖" loading="lazy"><b>薯懶</b><span>頻道吉祥物。整天窩在沙發上吃洋芋片，只動嘴叫 AI 做事</span></div>
+    <div data-big="cast/qinshu.webp"><img class="sheet" src="cast/qinshu_s.webp" alt="勤薯設定圖" loading="lazy"><b>勤薯</b><span>死對頭。自律狂地瓜，每天深蹲三百下</span></div>
+    <div data-big="cast/huayezhang.webp"><img class="sheet" src="cast/huayezhang_s.webp" alt="花椰長設定圖" loading="lazy"><b>花椰長</b><span>剋星兼運動會主辦人，口頭禪「多吃蔬菜！」</span></div>
+    <div data-big="cast/pianpian.webp"><img class="sheet" src="cast/pianpian_s.webp" alt="片片設定圖" loading="lazy"><b>片片</b><span>頭號粉絲。小洋芋片，常被薯懶咬掉一角</span></div>
+    <div data-big="cast/dongzuige.webp"><img class="sheet" src="cast/dongzuige_s.webp" alt="動嘴哥設定圖" loading="lazy"><b>動嘴哥</b><span>頻道主本人。白天上班，晚上動嘴叫 AI 做遊戲</span></div>
+    <div data-big="cast/suanmihua.webp"><img class="sheet" src="cast/suanmihua_s.webp" alt="酸米花設定圖" loading="lazy"><b>酸米花</b><span>場邊鍵盤俠，什麼都要酸一句</span></div>
+    <div data-big="cast/ai.webp"><img class="sheet" src="cast/ai_s.webp" alt="AI設定圖" loading="lazy"><b>AI</b><span>負責寫程式的 AI，被大家使喚</span></div>
   </div>
+  <div id="lb"><img alt="角色設定圖"><p>點一下關閉</p></div>
 
   <div class="foot">
     薯懶懶人運動會・第一季<br>
@@ -319,12 +329,7 @@ const EVENTS=[
  {id:'sumo',t:'沙發相撲',d:'薯懶 vs 勤薯，把對手推出擂台，三戰兩勝',game:'sumo'},
  {id:'chips',t:'補給站大胃王',d:'45 秒吃到 25 片洋芋片，小心花椰長丟蔬菜',game:'chips'},
  {id:'race',t:'沙發賽車',d:'薯懶開沙發、勤薯騎健身車、花椰長推蔬菜車，三圈定勝負',game:'race'},
- {id:'dodge',t:'蔬菜躲避球',d:'花椰長丟蔬菜，薯懶要躲'},
- {id:'tug',t:'拔河',d:'薯懶 vs 勤薯，連打按鈕比力氣'},
- {id:'jump',t:'懶人跳遠',d:'從沙發彈出去，看誰飛得遠'},
- {id:'marathon',t:'馬拉松',d:'勤薯認真跑，薯懶想辦法搭便車'},
- {id:'final',t:'總決賽',d:'由觀眾投票決定項目'}
-];
+];   // 2026-11-29 使用者：未開發的 5 項（躲避球、拔河、跳遠、馬拉松、總決賽）拿掉
 function isTester(){try{return localStorage.getItem('tmg-tester')==='1';}catch(_){return false;}}
 function renderHome(){
   let a=0,b=0; for(const k in P.res){if(P.res[k].win)a++; else b++;}
@@ -332,7 +337,7 @@ function renderHome(){
   const box=$('events'); box.innerHTML='';
   EVENTS.forEach((e,i)=>{
     const tester=e.soon&&isTester();   // 即將上線：一般人鎖住；連點 10 下解鎖的手機可以試玩
-    const playable=!!e.game&&(!e.soon||tester)&&(tester||i===0||P.res[EVENTS[i-1].id]);
+    const playable=!!e.game&&(!e.soon||tester);   // 2026-11-29 取消依序解鎖：3 項一進來都能玩
     const r=P.res[e.id];
     let st='';
     if(!e.game) st='<span>🔒 即將開放</span>';
@@ -353,11 +358,14 @@ function renderHome(){
   sp.innerHTML='<div class="no" style="background:#ff9f43">🛋️</div><div class="info"><div class="t">中場事件：搶回沙發</div><div class="d">沙發被花椰長沒收 11 天！薯懶要親自搶回來</div><div class="st"><span>不算總比分・隨時可以玩</span></div></div><button>去搶 →</button>';
   sp.querySelector('button').onclick=()=>{window.tmgTrack&&tmgTrack('select_content',{game_name:'薯懶懶人運動會',level_name:'中場事件：搶回沙發'}); location.href=COMEBACK_URL;};
   box.insertBefore(sp, box.children[3]||null);   // 放在第 3 項後面
-  const next=EVENTS.find((e,i)=>e.game&&(!e.soon||isTester())&&(i===0||P.res[EVENTS[i-1].id])&&!P.res[e.id]);
+  const next=EVENTS.find(e=>e.game&&(!e.soon||isTester())&&!P.res[e.id]);
   $('bGo').textContent=next?'出賽：'+next.t:'再挑戰一次';
   $('bGo').onclick=()=>enter(next||EVENTS[0]);
 }
 $('bReset').onclick=()=>{P={seenIntro:false,res:{}}; save(); renderHome();};
+// 角色設定圖：點小圖看大圖
+document.querySelectorAll('.cast [data-big]').forEach(d=>d.onclick=()=>{const lb=$('lb'); lb.querySelector('img').src=d.dataset.big; lb.classList.add('on');});
+$('lb').onclick=()=>$('lb').classList.remove('on');
 
 // ---------- dialog ----------
 let dq=[],dDone=null;
