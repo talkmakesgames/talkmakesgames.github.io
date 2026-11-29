@@ -131,7 +131,7 @@ button{font-size:19px;font-weight:700;padding:14px 36px;border-radius:12px;borde
   <button id="bLine">分享到 LINE 挑戰朋友</button>
   <div class="shr"><button class="ghost" id="bCopy">複製挑戰連結</button><button class="ghost" id="bShare">分享圖片</button></div>
   <button id="again">再來一局</button>
-  <div class="cta">這場戰爭的故事，在《廢域方舟》裡。<br>開發中，留言 +1 搶先試玩</div>
+  <div class="cta">這場戰爭的故事，在《零號廢域》裡。<br>開發中，留言 +1 搶先試玩</div>
   <button id="bYT">▶ 到 YouTube 留言 +1（@talkmakesgames）</button>
 </div>
 <div id="toast"></div>
@@ -144,6 +144,7 @@ const CFG = {
   LOSE_GRAY: 0.15,       // 灰色地帶剩不到 15% 之後，10% 規則才開始算
   SPEED: 2,              // 遊戲速度（觀戰模式另外再快）
   T_GRAY: 0.2, T_ENEMY: 0.6,
+  R_ENEMY: 0.5,          // 初吃零的格子要幾秒（比零快約 20%）
   SLOT_PER: 40, SLOT_MAX: 3,
   THINK: 0.6, DEFEND: 0.25,
   DEF_R: 6,              // 初的回防範圍：離初的基地幾格內算「家門口」
@@ -258,7 +259,7 @@ function startCap(i,side){
   if(side===R && grid[i]===P && fwT>0) return; // 防火牆
   const ex=caps.get(i);
   if(ex && ex.side!==side) interrupt(i);
-  let need=(exposed && isBase(i)===R) ? CFG.CORE_T : (grid[i]===N ? CFG.T_GRAY : CFG.T_ENEMY);
+  let need=(exposed && isBase(i)===R) ? CFG.CORE_T : (grid[i]===N ? CFG.T_GRAY : (side===R ? CFG.R_ENEMY : CFG.T_ENEMY));
   caps.set(i,{side,t:0,need});
 }
 function interrupt(i){
