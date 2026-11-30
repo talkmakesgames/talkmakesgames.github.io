@@ -119,6 +119,7 @@ button{font-size:19px;font-weight:700;padding:14px 36px;border-radius:12px;borde
   <p class="sub">懶得動手？把下方「自動」打開，讓 AI 幫你打</p>
   <p id="lv" class="sub"></p>
   <button id="go">開始</button>
+  <button id="bLb" class="ghost" style="font-size:15px;padding:8px 22px;margin-top:12px">🏆 排行榜</button>
   <p class="sub" style="margin-top:22px">動嘴做遊戲・試玩版</p>
   <p class="sub" style="font-size:11px;max-width:320px">本站使用 Google Analytics 統計匿名瀏覽數據，不收集個人身分資料。排行榜只存你自己輸入的名字和成績。</p>
 </div>
@@ -135,6 +136,7 @@ button{font-size:19px;font-weight:700;padding:14px 36px;border-radius:12px;borde
   <div class="cta">這場戰爭的故事，在《零號廢域》裡。<br>開發中，留言 +1 搶先試玩</div>
   <button id="bYT">▶ 到 YouTube 留言 +1（@talkmakesgames）</button>
 </div>
+<div id="lbOv" class="ov hidden" style="z-index:9;overflow-y:auto;justify-content:flex-start;padding-top:40px"><div id="lbView" style="width:100%;max-width:340px"></div><button id="lbClose" class="ghost" style="font-size:16px;padding:10px 30px">關閉</button></div>
 <div id="toast"></div>
 
 <script>
@@ -287,6 +289,7 @@ button{font-size:19px;font-weight:700;padding:14px 36px;border-radius:12px;borde
       const bt = (p) => !p || (cfg.low ? v < p.v : v > p.v);
       scs = ok ? ['a', 'm'].filter(s => bt(prev[s])) : [];
       if (ok && !scs.length) { el.querySelector('.f').remove(); msg.textContent = '你的最佳：' + cfg.show(prev.a.v) + '（這次 ' + cfg.show(v) + '，沒超過就不更新）'; }
+      else if (!ok && prev.a) msg.textContent = '你的最佳：' + cfg.show(prev.a.v);   // 只看（例如開始畫面）
       else if (ok && prev.a) msg.textContent = '這次 ' + cfg.show(v) + '，比你的最佳 ' + cfg.show(prev.a.v) + ' 更好！';
     }
     await draw();
@@ -1209,6 +1212,8 @@ document.getElementById('bShare').onclick = async () => {
     else { document.getElementById('bCopy').onclick(); toast('這台裝置不支援系統分享，已改成複製連結；圖片可以長按結算卡儲存'); }
   } catch (e) {}
 };
+document.getElementById('bLb').onclick = () => { document.getElementById('lbOv').classList.remove('hidden'); if (window.TMGLB) TMGLB.mount(document.getElementById('lbView'), { game: 'frontline', v: null, why: '打完一局就能上榜' }); };
+document.getElementById('lbClose').onclick = () => document.getElementById('lbOv').classList.add('hidden');
 document.getElementById('bYT').onclick = () => window.open('https://www.youtube.com/@talkmakesgames', '_blank');
 </script>
 </body>
