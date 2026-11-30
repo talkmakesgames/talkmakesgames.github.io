@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HJVDZQNFML"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-HJVDZQNFML",{allow_google_signals:false,allow_ad_personalization_signals:false});window.tmgTrack=function(n,p){try{gtag("event",n,p||{});}catch(e){}};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1c0f0a">
+<title>乾啦！下一杯誰喝｜熱炒店喝酒派對遊戲</title>
+<meta name="description" content="聚餐用的喝酒派對遊戲：開房間大家用自己的手機一起玩。燙手熱鍋、轉瓶子、炸彈數字、懲罰卡、誰最可能、尾牙摸彩。">
+<style>
+:root{--red:#c8141e;--red2:#8e0d14;--yel:#ffd21f;--cream:#fff3d6;--ink:#2a1209;--bg:#1c0f0a;--gold:#f7c948}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overscroll-behavior:none}
+body{background:
+  radial-gradient(ellipse at 50% -10%,rgba(255,190,90,.22),transparent 60%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 46px),var(--bg)}
+button{font-family:inherit;cursor:pointer;border:0}
+button:disabled{opacity:.45}
+.hidden{display:none!important}
+.scr{position:fixed;inset:0 0 34px 0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:14px 16px 20px}
+.wrap{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center}
+.sign{width:100%;background:linear-gradient(#d5161f,#a50f17);border:4px solid #fff1c9;border-radius:14px;padding:14px 10px 12px;text-align:center;
+  box-shadow:0 0 0 4px var(--red2),0 10px 30px rgba(0,0,0,.5),0 0 40px rgba(255,60,40,.25);position:relative}
+.sign h1{margin:0;font-size:50px;font-weight:900;letter-spacing:4px;color:var(--yel);text-shadow:0 3px 0 #6b0a0f,0 0 18px rgba(255,210,31,.35)}
+.sign p{margin:4px 0 0;font-size:15px;font-weight:800;color:#fff1c9;letter-spacing:3px}
+.sign:before,.sign:after{content:"";position:absolute;top:8px;bottom:8px;width:8px;background:radial-gradient(circle,#ffe9a0 2.5px,transparent 3px) 0 0/8px 14px}
+.sign:before{left:6px}.sign:after{right:6px}
+.big{display:block;width:100%;font-size:24px;font-weight:900;padding:18px 10px;border-radius:16px;margin-top:14px;background:var(--yel);color:var(--ink);box-shadow:0 5px 0 #a8840b}
+.big small{display:block;font-size:14px;font-weight:800;opacity:.75;margin-top:3px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #a8840b}
+.big.red{background:var(--red);color:#fff;box-shadow:0 5px 0 #6b0a0f}
+.big.ghost{background:transparent;color:var(--cream);border:3px solid rgba(255,243,214,.5);box-shadow:none}
+.big.cream{background:var(--cream);color:var(--ink);box-shadow:0 5px 0 #b9a77e}
+.q{font-size:28px;font-weight:900;margin:34px 0 6px;text-align:center}
+.note{font-size:15px;opacity:.8;text-align:center;line-height:1.6;margin:6px 0}
+.top{width:100%;max-width:460px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.top .t{flex:1;text-align:center;font-size:22px;font-weight:900;color:var(--yel);white-space:nowrap}
+.pill{font-size:16px;font-weight:900;padding:10px 14px;border-radius:999px;background:rgba(255,243,214,.12);color:var(--cream);border:2px solid rgba(255,243,214,.3);white-space:nowrap}
+.inp{width:100%;font-size:22px;font-weight:800;padding:12px 14px;border-radius:12px;border:3px solid #fff1c9;background:#fffaf0;color:var(--ink);font-family:inherit}
+.code{font-size:56px;letter-spacing:18px;text-align:center;padding:10px 0 10px 18px}
+.plist{width:100%;margin-top:8px}
+.prow{display:flex;gap:8px;margin:8px 0;align-items:center}
+.prow span{width:30px;font-weight:900;color:var(--yel);text-align:center}
+.prow input{flex:1;min-width:0}
+.stepper{display:flex;align-items:center;gap:14px;margin-top:10px}
+.stepper button{width:62px;height:62px;border-radius:50%;font-size:34px;font-weight:900;background:var(--cream);color:var(--ink);box-shadow:0 4px 0 #b9a77e}
+.stepper b{font-size:46px;min-width:110px;text-align:center}
+.seg{display:flex;gap:10px;width:100%;margin-top:6px}
+.seg button{flex:1;font-size:19px;font-weight:900;padding:13px 4px;border-radius:14px;background:rgba(255,243,214,.1);color:var(--cream);border:3px solid rgba(255,243,214,.25)}
+.seg button.on{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+.lab{align-self:flex-start;font-size:17px;font-weight:900;margin:18px 0 0;color:var(--yel)}
+.err{color:#ff8a80;font-weight:800;min-height:1.3em;margin-top:8px;text-align:center}
+.room{width:100%;margin-top:12px;background:rgba(0,0,0,.35);border:2px dashed rgba(255,210,31,.5);border-radius:16px;padding:10px;text-align:center}
+.room .c{font-size:44px;font-weight:900;letter-spacing:10px;color:var(--yel);line-height:1.1}
+.room .h{font-size:14px;font-weight:800;opacity:.8}
+.ppl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.ppl button{font-size:16px;font-weight:900;padding:7px 12px;border-radius:999px;background:var(--cream);color:var(--ink)}
+.ppl button.away{background:rgba(255,255,255,.15);color:rgba(255,243,214,.55);text-decoration:line-through}
+.ppl button.me{box-shadow:0 0 0 3px var(--yel)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:14px}
+.tile{position:relative;background:var(--cream);color:var(--ink);border-radius:18px;padding:16px 8px 13px;text-align:center;box-shadow:0 5px 0 #b9a77e;font-weight:900}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #b9a77e}
+.tile .i{font-size:42px;line-height:1}.tile .n{font-size:22px;margin-top:7px}.tile .d{font-size:13px;opacity:.7;margin-top:4px;font-weight:700}
+.tile.hot{grid-column:1/3;background:linear-gradient(#ffe36b,#ffc81f);box-shadow:0 5px 0 #a8840b}
+.tile .badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:14px;padding:4px 10px;border-radius:999px}
+.tile.lot{grid-column:1/3;background:linear-gradient(135deg,#8e0d14,#c8141e 45%,#8e0d14);color:#fff;border:3px solid var(--gold);box-shadow:0 5px 0 #5a070b,0 0 24px rgba(247,201,72,.35)}
+.tile.lot .n{color:var(--gold)}
+.row2{display:flex;gap:10px;width:100%;margin-top:14px}.row2 .pill{flex:1;text-align:center;padding:13px 6px}
+#warn{position:fixed;left:0;right:0;bottom:0;height:34px;display:flex;align-items:center;justify-content:center;background:#0d0705;color:#ffd9a8;font-size:13px;font-weight:800;letter-spacing:1px;z-index:60;border-top:1px solid #3a1d12}
+.turn{font-size:20px;font-weight:800;margin:4px 0;text-align:center}.turn b{font-size:34px;color:var(--yel);font-weight:900}
+.wait{font-size:18px;font-weight:900;color:var(--yel);opacity:.9;text-align:center;margin-top:14px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.4}}
+.range{font-size:64px;font-weight:900;letter-spacing:2px;margin:6px 0 2px;color:#fff;text-shadow:0 0 20px rgba(255,80,60,.5)}
+.range small{font-size:26px;opacity:.6;margin:0 8px}
+.disp{width:72%;font-size:54px;font-weight:900;text-align:center;background:#0f0806;border:3px solid #5a2c1a;border-radius:14px;padding:6px 0;min-height:84px;color:var(--yel)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:12px}
+.pad button{font-size:34px;font-weight:900;padding:14px 0;border-radius:14px;background:var(--cream);color:var(--ink);box-shadow:0 4px 0 #b9a77e}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #b9a77e}
+.pad .ok{background:var(--red);color:#fff;box-shadow:0 4px 0 #6b0a0f}
+.pad .clr{background:#7d6a55;color:#fff;box-shadow:0 4px 0 #4a3b2c}
+#flash{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(255,0,0,.6));opacity:0;z-index:3}
+.deck{width:78%;max-width:320px;aspect-ratio:3/4.1;perspective:1000px;margin:10px 0 6px}
+.card{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.back{background:repeating-linear-gradient(45deg,#b3121b 0 14px,#c8141e 14px 28px);border:6px solid #fff1c9;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.back .lg{background:#fff1c9;color:var(--red);font-size:40px;font-weight:900;padding:14px 18px;border-radius:14px;line-height:1.15;box-shadow:0 0 0 4px var(--red2)}
+.back .tap{margin-top:16px;font-size:18px;font-weight:900;color:#fff1c9}
+.front{background:var(--cream);color:var(--ink);transform:rotateY(180deg);border:6px solid var(--yel);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.front .k{font-size:15px;font-weight:900;color:var(--red);letter-spacing:3px}
+.front .tx{font-size:29px;font-weight:900;line-height:1.45;margin-top:12px}
+.front .tx b{color:var(--red)}
+.acts{width:100%;display:flex;gap:10px}.acts .big{margin-top:10px;font-size:21px;padding:16px 6px}
+#tbl{width:100%;max-width:420px;touch-action:none}
+.hint{font-size:20px;font-weight:900;color:var(--yel);min-height:30px;margin-top:6px;text-align:center}
+#wokc{width:100%;max-width:400px}
+#wokc.out{animation:wout .45s ease-in forwards}#wokc.in{animation:win .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes wout{to{transform:translateX(130%) rotate(30deg);opacity:0}}
+@keyframes win{from{transform:translateX(-130%) rotate(-30deg);opacity:0}}
+.prompt{width:100%;background:var(--cream);color:var(--ink);border-radius:16px;padding:14px 12px;text-align:center;font-size:26px;font-weight:900;margin-top:4px;box-shadow:0 4px 0 #b9a77e}
+.prompt small{display:block;font-size:14px;color:var(--red);letter-spacing:2px;margin-bottom:4px}
+.hotme{display:inline-block;font-size:30px;font-weight:900;color:#fff;background:var(--red);border-radius:14px;padding:6px 14px;animation:hot .5s infinite alternate}
+@keyframes hot{to{background:#ff5a1f;transform:scale(1.04)}}
+.toss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.toss button{font-size:16px;font-weight:900;padding:9px 13px;border-radius:999px;background:rgba(255,243,214,.15);color:var(--cream);border:2px solid rgba(255,243,214,.35)}
+.vq{width:100%;background:var(--cream);color:var(--ink);border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 5px 0 #b9a77e;margin-top:6px}
+.vq small{display:block;font-size:15px;font-weight:900;color:var(--red);letter-spacing:3px}
+.vq div{font-size:30px;font-weight:900;line-height:1.35;margin-top:6px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:14px}
+.vgrid button{font-size:22px;font-weight:900;padding:16px 6px;border-radius:14px;background:var(--yel);color:var(--ink);box-shadow:0 4px 0 #a8840b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vtime{font-size:16px;font-weight:900;color:var(--yel);margin-top:8px;text-align:center}
+.vres{width:100%;margin-top:12px}
+.vr{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:20px;font-weight:900}
+.vr .nm{width:32%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr .bar{flex:1;height:26px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+.vr .bar i{display:block;height:100%;width:0;background:var(--yel);border-radius:999px;transition:width 1.2s cubic-bezier(.3,1.3,.5,1)}
+.vr.top .bar i{background:var(--red)}.vr .c{width:44px;text-align:right}
+.vwho{font-size:15px;opacity:.85;line-height:1.7;text-align:center;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.chips button{font-size:18px;font-weight:900;padding:9px 14px;border-radius:999px;background:#fff;border:3px solid #d8c79f;color:var(--ink)}
+.chips button.on{background:var(--red);border-color:var(--red);color:#fff}
+.dk .chips button{background:rgba(255,243,214,.12);border-color:rgba(255,243,214,.3);color:var(--cream)}
+.dk .chips button.on{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+textarea.inp{font-size:17px;min-height:130px;resize:vertical}
+#lfx{position:fixed;inset:0;z-index:45;background:#120404;overflow:hidden}
+#lfc{position:absolute;inset:0;width:100%;height:100%}
+#lfT{position:absolute;left:0;right:0;top:7%;text-align:center;font-size:30px;font-weight:900;color:var(--gold);text-shadow:0 0 18px rgba(247,201,72,.6),0 3px 0 #5a070b;padding:0 12px}
+#lfBig{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:62px;font-weight:900;color:#fff;letter-spacing:3px;padding:0 10px;word-break:break-all;
+  text-shadow:0 0 30px rgba(255,210,31,.9),0 4px 0 #8e0d14,3px 0 0 #8e0d14,-3px 0 0 #8e0d14}
+#lfBig.pop{animation:pop .7s cubic-bezier(.2,1.8,.4,1)}
+#lfBig.up{top:17%;font-size:40px;transition:all .6s}
+#lfBan{position:absolute;left:6%;right:6%;top:52%;text-align:center;font-size:32px;font-weight:900;color:#5a070b;line-height:1.35;padding:18px 14px;border-radius:16px;
+  background:linear-gradient(#fff3b0,#f7c948 50%,#d99a16);border:4px solid #fff7d6;box-shadow:0 0 0 4px #8e0d14,0 0 40px rgba(247,201,72,.7);animation:pop .7s cubic-bezier(.2,1.8,.4,1)}
+#lfBan small{display:block;font-size:15px;letter-spacing:3px;color:#8e0d14;margin-bottom:4px}
+#lfOk{position:absolute;left:10%;right:10%;bottom:58px;width:auto}
+.ov{position:fixed;inset:0 0 34px 0;background:rgba(10,4,2,.86);z-index:30;display:flex;align-items:center;justify-content:center;padding:18px}
+.box{width:100%;max-width:420px;background:var(--cream);color:var(--ink);border-radius:20px;padding:18px;max-height:100%;overflow-y:auto}
+.box h2{margin:0 0 10px;font-size:26px;text-align:center}
+.rk{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:19px;font-weight:900}
+.rk .nm{width:30%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk .bar{flex:1;height:20px;background:#eadbb8;border-radius:999px;overflow:hidden}.rk .bar i{display:block;height:100%;background:var(--red);border-radius:999px}
+.rk .c{width:48px;text-align:right}
+.rk .aw{font-size:14px;font-weight:900;padding:6px 8px;border-radius:10px;background:#eadbb8;color:var(--ink);white-space:nowrap}
+.rk .aw.on{background:#6b5a46;color:#fff}
+.rk.away .nm,.rk.away .c{opacity:.45}
+.tg{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:900;margin:12px 0;gap:8px}
+.tg .seg{width:64%;margin:0;flex-wrap:wrap;gap:6px}.tg .seg button{font-size:15px;padding:9px 4px;color:var(--ink);border-color:#d8c79f;background:#fff;min-width:28%}
+.tg .seg button.on{background:var(--red);color:#fff;border-color:var(--red)}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:70;background:#fff3d6;color:var(--ink);font-weight:900;font-size:16px;padding:10px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:90%;text-align:center}
+#kp{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;
+  background:radial-gradient(circle at 50% 45%,#ffd21f 0,#f59b0b 30%,#c8141e 62%,#5a070b 100%)}
+#kp .rays{position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.13) 0 10deg,transparent 10deg 20deg);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#kp .w{position:relative;font-size:92px;font-weight:900;color:#fff;letter-spacing:6px;text-shadow:0 6px 0 #7a0a10,0 0 30px rgba(0,0,0,.4);animation:pop .55s cubic-bezier(.2,1.8,.4,1)}
+#kp .who{position:relative;font-size:44px;font-weight:900;color:#fff;margin-top:6px;text-shadow:0 0 6px #6b0a0f,0 3px 0 #7a0a10,2px 0 0 #7a0a10,-2px 0 0 #7a0a10,0 -2px 0 #7a0a10;max-width:96%;word-break:break-all;animation:pop .55s .12s cubic-bezier(.2,1.8,.4,1) both}
+#kp .you{position:relative;font-size:26px;font-weight:900;color:#fff;background:#1c0f0a;border-radius:999px;padding:6px 18px;margin-top:10px;animation:pop .5s .2s both}
+#kp .sub{position:relative;font-size:26px;font-weight:900;color:#3a0a05;background:#fff3d6;border-radius:14px;padding:8px 16px;margin-top:14px;animation:pop .5s .25s both}
+#kp .cont{position:relative;margin-top:34px;font-size:17px;font-weight:800;color:#fff1c9;opacity:.85}
+#kp .mug{position:relative;font-size:70px;animation:clink .7s ease-in-out}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes clink{0%{transform:rotate(-25deg) scale(.6)}50%{transform:rotate(15deg) scale(1.15)}100%{transform:rotate(0) scale(1)}}
+.shake{animation:shk .5s}
+@keyframes shk{10%,50%,90%{transform:translateX(-8px)}30%,70%{transform:translateX(8px)}}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="動嘴做遊戲">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1a1d2e">
+</head>
+<body>
+
+<div id="s-age" class="scr"><div class="wrap">
+  <div class="sign" style="margin-top:30px"><h1>乾啦！</h1><p>下一杯誰喝・熱炒店喝酒遊戲</p></div>
+  <div class="q">你滿 18 歲了嗎？</div>
+  <p class="note">這是喝酒派對遊戲，未滿 18 歲請勿進入。</p>
+  <button class="big" id="ageY">是，我滿 18 歲</button>
+  <button class="big ghost" id="ageN">否</button>
+  <p class="note" id="ageMsg" style="display:none;color:#ff8a80;font-weight:900;font-size:18px">未滿 18 歲不能進入喔，<br>長大再一起來喝！</p>
+</div></div>
+
+<div id="s-home" class="scr hidden"><div class="wrap">
+  <div class="sign" style="margin-top:10px"><h1>乾啦！</h1><p>下一杯誰喝・熱炒店喝酒遊戲</p></div>
+  <button class="big" id="hResume">回到房間</button>
+  <button class="big red" id="hHost">🏮 開房間<small>大家用自己的手機加入，最好玩</small></button>
+  <button class="big cream" id="hJoin">🙋 加入房間<small>朋友已經開好房了，輸入房號</small></button>
+  <button class="big ghost" id="hLocal">📱 一支手機玩<small>沒網路也能玩，手機傳來傳去</small></button>
+</div></div>
+
+<div id="s-host" class="scr hidden"><div class="wrap">
+  <div class="top"><button class="pill" data-go="home">← 返回</button><div class="t">🏮 開房間</div><span style="width:70px"></span></div>
+  <div class="lab">你的名字（可以不填）</div>
+  <input class="inp" id="hoName" maxlength="10" placeholder="玩家1" style="margin-top:6px">
+  <div class="lab">今晚怎麼玩？</div>
+  <div class="seg modeSeg"><button data-m="drink">🍺 喝酒模式</button><button data-m="sober">💧 不喝酒模式</button></div>
+  <p class="note modeNote"></p>
+  <div class="err" id="hoErr"></div>
+  <button class="big red" id="hoGo">開房！</button>
+</div></div>
+
+<div id="s-join" class="scr hidden"><div class="wrap">
+  <div class="top"><button class="pill" data-go="home">← 返回</button><div class="t">🙋 加入房間</div><span style="width:70px"></span></div>
+  <div class="lab">房號（4 個數字）</div>
+  <input class="inp code" id="joCode" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="0000" style="margin-top:6px">
+  <div class="lab">你的名字（可以不填）</div>
+  <input class="inp" id="joName" maxlength="10" placeholder="不填就叫「玩家 N」" style="margin-top:6px">
+  <div class="err" id="joErr"></div>
+  <button class="big red" id="joGo">上桌！</button>
+</div></div>
+
+<div id="s-setup" class="scr hidden"><div class="wrap">
+  <div class="top"><button class="pill" data-go="home">← 返回</button><div class="t">📱 一支手機玩</div><span style="width:70px"></span></div>
+  <div class="lab">幾個人？</div>
+  <div class="stepper"><button id="stM">－</button><b id="stN">4</b><button id="stP">＋</button></div>
+  <div class="lab">名字（可以不填，照座位順序）</div>
+  <div class="plist" id="plist"></div>
+  <div class="lab">今晚怎麼玩？</div>
+  <div class="seg modeSeg"><button data-m="drink">🍺 喝酒模式</button><button data-m="sober">💧 不喝酒模式</button></div>
+  <p class="note modeNote"></p>
+  <button class="big red" id="toMenu">開喝！</button>
+</div></div>
+
+<div id="s-menu" class="scr hidden"><div class="wrap">
+  <div class="sign"><h1>乾啦！</h1><p id="menuSub"></p></div>
+  <div class="room" id="mRoom"></div>
+  <div class="tiles">
+    <button class="tile hot" data-g="wok"><span class="badge">本店招牌</span><div class="i">🔥</div><div class="n">燙手熱鍋</div><div class="d" id="wokD"></div></button>
+    <button class="tile" data-g="spin"><div class="i" id="spinIcon">🍾</div><div class="n">轉瓶子</div><div class="d">指到誰誰喝</div></button>
+    <button class="tile" data-g="vote"><span class="badge" style="font-size:12px;padding:3px 8px">新</span><div class="i">🗳️</div><div class="n">誰最可能</div><div class="d">偷偷投票，最多票的喝</div></button>
+    <button class="tile" data-g="bomb"><div class="i">💣</div><div class="n">炸彈數字</div><div class="d">猜中密碼的人爆炸</div></button>
+    <button class="tile" data-g="card"><div class="i">🃏</div><div class="n">懲罰卡</div><div class="d">抽到什麼做什麼</div></button>
+    <button class="tile lot" data-g="lot"><div class="i">🧧</div><div class="n">尾牙摸彩</div><div class="d">抽誰結帳、抽懲罰，華麗開獎</div></button>
+  </div>
+  <div class="row2"><button class="pill" id="mRank">🍺 誰最慘／🚽 離席</button><button class="pill" id="mSet">⚙️ 設定</button></div>
+  <div class="row2"><button class="pill" id="mLeave">🚪 離開</button></div>
+</div></div>
+
+<div id="s-bomb" class="scr hidden"><div class="wrap">
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">💣 炸彈數字</div><button class="pill rkb">🍺</button></div>
+  <div class="turn" id="bTurn"></div>
+  <div class="range" id="bRange"></div>
+  <div class="note" id="bMsg" style="min-height:1.6em;font-weight:900;font-size:17px"></div>
+  <div class="disp" id="bDisp"></div>
+  <div class="pad" id="bPad"></div>
+  <div class="wait hidden" id="bWait"></div>
+</div></div>
+
+<div id="s-card" class="scr hidden"><div class="wrap">
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🃏 懲罰卡</div><button class="pill rkb">🍺</button></div>
+  <div class="turn" id="cTurn"></div>
+  <div class="deck"><div class="card" id="card">
+    <div class="face back"><div class="lg">乾啦</div><div class="tap" id="cTap">點一下抽卡</div></div>
+    <div class="face front"><div class="k" id="cKind">懲罰卡</div><div class="tx" id="cTx"></div></div>
+  </div></div>
+  <div class="acts" id="cActs"></div>
+  <div class="wait hidden" id="cWait"></div>
+</div></div>
+
+<div id="s-spin" class="scr hidden"><div class="wrap">
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t" id="spinTitle">🍾 轉瓶子</div><button class="pill rkb">🍺</button></div>
+  <canvas id="tbl"></canvas>
+  <div class="hint" id="sHint">點桌子開始轉</div>
+  <button class="big red" id="sGo">轉！</button>
+</div></div>
+
+<div id="s-wok" class="scr hidden"><div class="wrap">
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🔥 燙手熱鍋</div><button class="pill rkb">🍺</button></div>
+  <div class="turn" id="wTurn"></div>
+  <canvas id="wokc"></canvas>
+  <div class="prompt" id="wPrompt"></div>
+  <button class="big red" id="wGo">開火！</button>
+  <div class="toss" id="wToss"></div>
+  <p class="note" id="wNote"></p>
+</div></div>
+
+<div id="s-vote" class="scr hidden"><div class="wrap">
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🗳️ 誰最可能</div><button class="pill rkb">🍺</button></div>
+  <div class="vq" id="vQ"></div>
+  <div id="vBody" style="width:100%"></div>
+</div></div>
+
+<div id="s-lot" class="scr hidden"><div class="wrap dk">
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🧧 尾牙摸彩</div><button class="pill rkb">🍺</button></div>
+  <div class="lab" style="margin-top:4px">抽什麼？</div>
+  <div class="seg" id="lKind"><button data-v="a">🙋 抽人</button><button data-v="b">🎁 抽懲罰</button><button data-v="c">🎊 雙抽</button></div>
+  <p class="note" id="lKindNote"></p>
+  <div id="lA" style="width:100%">
+    <div class="lab">抽到的人要做什麼？</div>
+    <div class="chips" id="lTaskChips"></div>
+    <input class="inp" id="lTask" maxlength="24" placeholder="自己打，例如：今晚結帳">
+  </div>
+  <div id="lB" style="width:100%">
+    <div class="lab">誰要被罰？</div>
+    <div class="chips" id="lWho"></div>
+  </div>
+  <div id="lP" style="width:100%">
+    <div class="lab">懲罰箱放什麼？</div>
+    <div class="chips" id="lPool"></div>
+    <textarea class="inp hidden" id="lCustom" placeholder="一行一條，最多 20 條&#10;例如：&#10;請大家喝飲料&#10;跟老闆合照"></textarea>
+  </div>
+  <div class="err" id="lErr"></div>
+  <button class="big red" id="lGo" style="background:linear-gradient(#e0262f,#a50f17);border:3px solid var(--gold)">🧧 開始摸彩！</button>
+</div></div>
+
+<div id="lfx" class="hidden"><canvas id="lfc"></canvas><div id="lfT"></div><div id="lfBig"></div><div id="lfBan" class="hidden"></div><button class="big hidden" id="lfOk">好！</button></div>
+
+<div id="o-rank" class="ov hidden"><div class="box">
+  <h2>🍺 今晚誰最慘</h2><div id="rkList"></div>
+  <p class="note" style="color:var(--ink);font-size:14px">去廁所、出去講電話就按 🚽，遊戲會先跳過他</p>
+  <button class="big red" id="rkClose">繼續喝</button>
+  <button class="big ghost" id="rkReset" style="color:var(--ink);border-color:#d8c79f;font-size:18px;padding:12px">次數全部歸零</button>
+</div></div>
+
+<div id="o-set" class="ov hidden"><div class="box">
+  <h2>⚙️ 設定</h2>
+  <div class="tg">音效<div class="seg" data-k="snd"><button data-v="1">開</button><button data-v="0">關</button></div></div>
+  <div class="tg">震動<div class="seg" data-k="vib"><button data-v="1">開</button><button data-v="0">關</button></div></div>
+  <div class="tg">模式<div class="seg" data-k="mode"><button data-v="drink">喝酒</button><button data-v="sober">不喝酒</button></div></div>
+  <div class="tg">轉盤<div class="seg" data-k="ptr"><button data-v="bottle">酒瓶</button><button data-v="chop">筷子</button><button data-v="shrimp">炸蝦</button><button data-v="spoon">湯匙</button><button data-v="gun">左輪</button></div></div>
+  <div class="tg">投票<div class="seg" data-k="reveal"><button data-v="0">全匿名</button><button data-v="1">公開誰投誰</button></div></div>
+  <p class="note" id="setNote" style="color:var(--ink);font-size:14px"></p>
+  <button class="big cream hidden" id="setHost" style="font-size:18px;padding:12px">👑 我來當房主</button>
+  <button class="big red" id="setClose">好了</button>
+</div></div>
+
+<div id="o-pick" class="ov hidden"><div class="box">
+  <h2 id="pkT">指定誰喝？</h2><p class="note" style="color:var(--ink)">可以選很多人</p>
+  <div class="chips" id="pkList"></div>
+  <button class="big red" id="pkOk">就是他們！</button>
+</div></div>
+
+<div id="kp" class="hidden"><div class="rays"></div><div class="mug">🍻</div><div class="w" id="kpW">乾啦！</div><div class="who" id="kpWho"></div><div class="you hidden" id="kpYou">就是你！</div><div class="sub" id="kpSub"></div><div class="cont">點一下繼續</div></div>
+<div id="flash"></div>
+<div id="toast" class="hidden"></div>
+<div id="warn">禁止酒駕・未成年請勿飲酒・飲酒過量有害健康</div>
+
+<script>
+// ===================== 基本 =====================
+const FB = { apiKey: 'AIzaSyBOrba0wYsPUa366cQhirN3_IQcOgPpYFI', authDomain: 'talkmakesgames-5cc95.firebaseapp.com', projectId: 'talkmakesgames-5cc95', appId: '1:755157409151:web:3e3ebed5c6a055d986ce4a' };
+const LK = 'drink-v2', ROOM_LIFE = 6 * 3600e3, MAXP = 10;
+const TESTTAB = /[?&]tab=/.test(location.search);   // 測試用：同一台電腦開多個分頁當不同玩家
+let L = { snd: true, vib: true, age: false, name: '', last: null, local: null, custom: [], lot: { kind: 'c', pool: 'mix', task: '' }, mode: 'drink', count: 4, names: [] };
+try { const o = JSON.parse(localStorage.getItem(LK)); if (o && typeof o === 'object') L = Object.assign(L, o); } catch (e) {}
+if (TESTTAB) L.last = null;
+function saveL() { if (TESTTAB) return; try { localStorage.setItem(LK, JSON.stringify(L)); } catch (e) {} }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const rnd = (a, b) => a + Math.random() * (b - a);
+const ri = n => Math.floor(Math.random() * n);
+const pick1 = a => a[ri(a.length)];
+const newId = () => Math.random().toString(36).slice(2, 9);
+const clone = v => v === undefined ? null : JSON.parse(JSON.stringify(v));
+function toast(t, ms = 2600) { const e = $('toast'); e.textContent = t; e.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hidden'), ms); }
+const SOBER_P = ['喝一大口水', '做 5 個深蹲', '回答一個真心話', '用台語大聲說「我認輸」', '學一種動物叫', '唱一句歌', '做 10 下開合跳'];
+
+// ===================== 聲音（全部即時合成）=====================
+let AC = null, NB = null;
+function ac() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); const n = AC.sampleRate * 2; NB = AC.createBuffer(1, n, AC.sampleRate); const d = NB.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; } catch (e) { AC = null; } }
+  if (AC && AC.state === 'suspended') AC.resume();
+  return L.snd ? AC : null;
+}
+function tone(f, t0, dur, vol, type = 'sine', f2) {
+  const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, a.currentTime + t0);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, a.currentTime + t0 + dur);
+  g.gain.setValueAtTime(0.0001, a.currentTime + t0); g.gain.exponentialRampToValueAtTime(vol, a.currentTime + t0 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t0 + dur);
+  o.connect(g).connect(a.destination); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + 0.05);
+}
+function noise(t0, dur, vol, ftype, f1, f2, q = 1) {
+  const a = ac(); if (!a) return;
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = NB; f.type = ftype; f.Q.value = q;
+  f.frequency.setValueAtTime(f1, a.currentTime + t0); if (f2) f.frequency.exponentialRampToValueAtTime(f2, a.currentTime + t0 + dur);
+  g.gain.setValueAtTime(vol, a.currentTime + t0); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + t0 + dur);
+  s.connect(f).connect(g).connect(a.destination); s.start(a.currentTime + t0, Math.random()); s.stop(a.currentTime + t0 + dur + 0.05);
+}
+const SFX = {
+  clink() { [0, 0.07].forEach((t, k) => { [2650, 3480, 4720, 6100].forEach((f, i) => tone(f * (1 + k * 0.013) * rnd(.99, 1.01), t, 0.9 - i * 0.15, 0.09 / (i + 1))); noise(t, 0.03, 0.15, 'highpass', 5000); }); },
+  tap() { noise(0, 0.03, 0.25, 'bandpass', 1800, 0, 2); },
+  tick(v = 1) { noise(0, 0.025, 0.35 * v, 'highpass', 2500); tone(900, 0, 0.03, 0.06 * v, 'square'); },
+  beat(v = 1) { tone(75, 0, 0.16, 0.5 * v, 'sine', 40); tone(70, 0.2, 0.14, 0.35 * v, 'sine', 38); },
+  boom() { noise(0, 1.4, 0.9, 'lowpass', 1800, 80); tone(90, 0, 0.8, 0.6, 'sine', 30); noise(0, 0.15, 0.6, 'highpass', 1500); },
+  flip() { noise(0, 0.22, 0.35, 'bandpass', 600, 3500, 1.5); },
+  whoosh() { noise(0, 0.35, 0.4, 'bandpass', 400, 2800, 1.2); },
+  kanpai() { [660, 880, 1320].forEach((f, i) => tone(f, i * 0.09, 0.25, 0.12, 'triangle')); setTimeout(() => SFX.clink(), 280); },
+  wrong() { tone(220, 0, 0.18, 0.15, 'square', 160); },
+  ding() { tone(1320, 0, 0.5, 0.12, 'triangle'); tone(1980, 0.04, 0.4, 0.06, 'sine'); },
+  drumroll(dur) { let t = 0; while (t < dur) { const p = t / dur; noise(t, 0.06, 0.18 + p * 0.3, 'bandpass', 220 + p * 120, 0, 0.9); t += 0.11 - p * 0.075; } },
+  fanfare() { [523, 659, 784, 1047].forEach((f, i) => { tone(f, i * 0.12, 0.3, 0.09, 'sawtooth'); tone(f * 2, i * 0.12, 0.25, 0.03, 'square'); }); [523, 659, 784, 1047].forEach(f => tone(f, 0.5, 1.2, 0.07, 'sawtooth')); noise(0.5, 0.6, 0.25, 'highpass', 4000); setTimeout(() => SFX.clink(), 520); },
+  stick() { [0, 0.06, 0.13, 0.18, 0.26].forEach(t => noise(t, 0.04, 0.3, 'bandpass', rnd(900, 1600), 0, 3)); },
+};
+function vib(p) { if (L.vib && navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} }
+let siz = null;
+function sizzle(on) {
+  const a = on ? ac() : null;
+  if (on && a && !siz) { const s = a.createBufferSource(), h = a.createBiquadFilter(), b = a.createBiquadFilter(), g = a.createGain(); s.buffer = NB; s.loop = true; h.type = 'highpass'; h.frequency.value = 2500; b.type = 'peaking'; b.frequency.value = 6000; b.gain.value = 8; g.gain.value = 0.0001; s.connect(h).connect(b).connect(g).connect(a.destination); s.start(); siz = { s, g }; }
+  if (!on && siz) { try { siz.s.stop(); } catch (e) {} siz = null; }
+}
+function sizzleVol(v) { if (siz && AC) { const crack = Math.random() < 0.05 + v * 0.3 ? 1.8 : 1; siz.g.gain.setTargetAtTime(Math.max(0.0001, (0.02 + v * 0.22) * crack), AC.currentTime, 0.05); } }
+
+// ===================== 房間資料（連線和單機共用同一套）=====================
+// R＝整桌的狀態：host 房主、seats 座位順序（uid）、p 玩家 {n 名字, away 離席, c 被罰次數}、
+//   g 現在玩什麼、turn 輪到誰、s 這個玩法的狀態、kp 最近一次「乾啦」、mode、ptr 轉盤造型、reveal 投票公開
+let R = null, ME = null, CODE = null, NET = null, unsub = null;
+const online = () => !!CODE;
+const amHost = () => !online() || R.host === ME;
+const mine = u => !online() || u === ME;
+const nm = u => (R && R.p[u] && R.p[u].n) || '？';
+const active = () => R.seats.filter(u => R.p[u] && !R.p[u].away);
+function curU() { const a = active(); if (!a.length) return R.seats[0]; return a.includes(R.turn) ? R.turn : nextOf(R.turn); }   // 輪到的人離席 → 換他的下一位
+function nextOf(u, k = 1) {
+  const a = active(), s = R.seats; if (!a.length) return u;
+  let i = s.indexOf(u); if (i < 0) return a[0];
+  for (let n = 0; n < s.length; n++) { i = (i + k + s.length) % s.length; if (a.includes(s[i])) return s[i]; }
+  return u;
+}
+const sober = () => R && R.mode === 'sober';
+const INC = n => ({ __inc: n });
+function defaultSub() { return sober() ? pick1(SOBER_P) : pick1(['一杯乾掉！', '杯底不可飼金魚！', '喝啦！', '來，乾杯！']); }
+function penal(who, sub, delay = 0) {   // 「罰這些人」：被罰次數＋1，所有手機跳出乾啦畫面
+  who = [...new Set(who)].filter(Boolean);
+  const p = { kp: { id: newId(), who, sub: sub || defaultSub(), delay } };
+  who.forEach(u => p['p.' + u + '.c'] = INC(1));
+  return p;
+}
+function applyPatch(o, p) {
+  for (const k in p) {
+    const ks = k.split('.'); let t = o;
+    for (let i = 0; i < ks.length - 1; i++) { if (!t[ks[i]] || typeof t[ks[i]] !== 'object') t[ks[i]] = {}; t = t[ks[i]]; }
+    const last = ks[ks.length - 1], v = p[k];
+    if (v && v.__inc !== undefined) t[last] = (t[last] || 0) + v.__inc; else t[last] = clone(v);
+  }
+}
+function toFs(p) { const q = {}; for (const k in p) { const v = p[k]; q[k] = v && v.__inc !== undefined ? NET.F.increment(v.__inc) : v === undefined ? null : v; } return q; }
+const roomRef = (c = CODE) => NET.F.doc(NET.db, 'rooms', c);
+function netErr(e) { console.warn(e); toast('網路不穩，剛剛那下可能沒送出去，再按一次'); }
+function upd(p) {
+  if (!online()) { applyPatch(R, p); L.local = R; saveL(); render(); return Promise.resolve(); }
+  return NET.F.updateDoc(roomRef(), toFs(p)).catch(netErr);
+}
+async function txIf(check, make) {   // 條件還成立才改（避免兩支手機同時判定、罰兩次）
+  if (!online()) { if (check(R)) upd(make(R)); return; }
+  try { await NET.F.runTransaction(NET.db, async tx => { const d = await tx.get(roomRef()); const x = d.data(); if (!x || !check(x)) return; tx.update(roomRef(), toFs(make(x))); }); } catch (e) { netErr(e); }
+}
+function freshRoom(host, seats, p, mode) { return { host, ts: Date.now(), mode: mode || 'drink', ptr: 'bottle', reveal: false, seats, p, g: 'menu', turn: seats[0], s: {}, kp: null }; }
+
+// ===================== 連線（Firebase 匿名登入＋Firestore 即時同步）=====================
+async function net() {
+  if (NET) return NET;
+  const V = '10.12.2', b = `https://www.gstatic.com/firebasejs/${V}/`;
+  const [{ initializeApp }, A, F] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-auth.js'), import(b + 'firebase-firestore.js')]);
+  const app = initializeApp(FB);
+  const auth = TESTTAB ? A.initializeAuth(app, { persistence: A.inMemoryPersistence }) : A.getAuth(app);
+  if (auth.authStateReady) await auth.authStateReady();
+  if (!auth.currentUser) await A.signInAnonymously(auth);
+  NET = { A, F, auth, db: F.getFirestore(app), uid: auth.currentUser.uid };
+  return NET;
+}
+async function createRoom(name, mode) {
+  await net(); ME = NET.uid;
+  for (let k = 0; k < 12; k++) {
+    const code = String(1000 + ri(9000)), ref = roomRef(code);
+    const ok = await NET.F.runTransaction(NET.db, async tx => {
+      const d = await tx.get(ref);
+      if (d.exists() && Date.now() - (d.data().ts || 0) < ROOM_LIFE) return false;
+      tx.set(ref, freshRoom(ME, [ME], { [ME]: { n: name || '玩家1', away: false, c: 0 } }, mode)); return true;
+    });
+    if (ok) return code;
+  }
+  throw new Error('nocode');
+}
+async function joinRoom(code, name) {
+  await net(); ME = NET.uid;
+  const ref = roomRef(code);
+  await NET.F.runTransaction(NET.db, async tx => {
+    const d = await tx.get(ref);
+    if (!d.exists() || Date.now() - (d.data().ts || 0) > ROOM_LIFE * 4) throw new Error('noroom');
+    const x = d.data();
+    if (x.seats.includes(ME)) { const q = { ['p.' + ME + '.away']: false }; if (name) q['p.' + ME + '.n'] = name; tx.update(ref, q); return; }
+    if (x.seats.length >= MAXP) throw new Error('full');
+    const old = x.p[ME];
+    tx.update(ref, { seats: [...x.seats, ME], ['p.' + ME]: { n: name || (old && old.n) || ('玩家' + (x.seats.length + 1)), away: false, c: (old && old.c) || 0 } });
+  });
+}
+function enterOnline(code) {
+  CODE = code; L.last = { code, t: Date.now() }; saveL();
+  let first = true;
+  if (unsub) unsub();
+  unsub = NET.F.onSnapshot(roomRef(code), d => {
+    if (!d.exists()) { toast('房間已經關掉了'); exitRoom(); return; }
+    R = d.data();
+    if (!R.seats.includes(ME)) { toast('你已經離開這桌'); exitRoom(); return; }
+    if (first) { first = false; primeSeen(); }
+    render();
+  }, netErr);
+}
+async function leaveRoom() {
+  if (!online()) { exitRoom(); return; }
+  const me = ME;
+  try {
+    await NET.F.runTransaction(NET.db, async tx => {
+      const d = await tx.get(roomRef()); if (!d.exists()) return; const x = d.data();
+      const seats = x.seats.filter(u => u !== me); const q = { seats };
+      if (x.host === me && seats.length) q.host = seats[0];
+      if (x.turn === me && seats.length) q.turn = seats[0];
+      tx.update(roomRef(), q);
+    });
+  } catch (e) {}
+  L.last = null; saveL(); exitRoom();
+}
+function exitRoom() { if (unsub) { unsub(); unsub = null; } leaveGame(); lotStop(); CODE = null; R = null; showOnly('s-home'); homeUI(); }
+
+// ===================== 畫面切換 =====================
+let curScr = 's-age';
+function showOnly(id) { document.querySelectorAll('.scr').forEach(e => e.classList.toggle('hidden', e.id !== id)); curScr = id; window.scrollTo(0, 0); }
+const SCR = { menu: 's-menu', wok: 's-wok', spin: 's-spin', bomb: 's-bomb', card: 's-card', vote: 's-vote', lot: 's-lot' };
+let curG = null;
+function render() {
+  if (!R) return;
+  const g = SCR[R.g] ? R.g : 'menu';
+  if (curG !== g || curScr !== SCR[g]) { leaveGame(); curG = g; showOnly(SCR[g]); ENTER[g] && ENTER[g](); }
+  RENDER[g]();
+  kpCheck();
+  if (!$('o-rank').classList.contains('hidden')) drawRank();
+}
+function leaveGame() { if (curG && LEAVE[curG]) LEAVE[curG](); curG = null; }
+const ENTER = {}, RENDER = {}, LEAVE = {};
+const seen = {};   // 每個動作第一次在這支手機出現的時間（動畫從這時候開始算）
+const seenAt = id => { if (!(id in seen)) seen[id] = performance.now(); return seen[id]; };
+function primeSeen() {   // 剛加入（或重新連上）時，已經演完的動畫不要重播
+  if (R.kp) kpSeen = R.kp.id;
+  const s = R.s || {};
+  ['srid', 'crid', 'lrid'].forEach(k => { if (s[k]) seen[s[k]] = -1e9; });
+  if (s.boom && s.boom.id) seen[s.boom.id] = -1e9;
+}
+document.querySelectorAll('.bk').forEach(b => b.onclick = () => { SFX.tap(); upd({ g: 'menu' }); });
+document.querySelectorAll('.rkb').forEach(b => b.onclick = () => { SFX.tap(); openRank(); });
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { SFX.tap(); showOnly('s-' + b.dataset.go); if (b.dataset.go === 'home') homeUI(); });
+
+// ===================== 乾啦！ =====================
+let kpSeen = null, kpLock = 0, kpT = 0;
+function kpCheck() {
+  const k = R.kp; if (!k || k.id === kpSeen) return; kpSeen = k.id;
+  clearTimeout(kpT); kpT = setTimeout(() => showKp(k), k.delay || 0);
+}
+function showKp(k) {
+  if (!R) return;
+  const meHit = online() && k.who.includes(ME);
+  $('kpW').textContent = sober() ? '認罰啦！' : '乾啦！';
+  $('kpWho').textContent = k.who.map(nm).join('、') + (sober() ? '' : ' 喝！');
+  $('kpYou').classList.toggle('hidden', !meHit);
+  $('kpSub').textContent = k.sub || '';
+  const e = $('kp'); e.classList.add('hidden'); void e.offsetWidth; e.classList.remove('hidden');
+  SFX.kanpai(); vib(meHit ? [200, 60, 200, 60, 400] : online() ? 40 : [90, 50, 200]);
+  kpLock = Date.now() + 700;
+}
+$('kp').onclick = () => { if (Date.now() < kpLock) return; $('kp').classList.add('hidden'); SFX.tap(); };
+
+// ===================== 年齡／首頁 =====================
+$('ageY').onclick = () => { ac(); SFX.clink(); L.age = true; saveL(); showOnly('s-home'); homeUI(); };
+$('ageN').onclick = () => { $('ageMsg').style.display = 'block'; };
+function homeUI() {
+  const ok = L.last && Date.now() - L.last.t < ROOM_LIFE;
+  $('hResume').classList.toggle('hidden', !ok);
+  if (ok) $('hResume').innerHTML = `↩ 回到房間 ${esc(L.last.code)}<small>剛剛斷線或關掉畫面，點這裡回去</small>`;
+}
+$('hResume').onclick = async () => {
+  SFX.tap(); $('hResume').disabled = true;
+  try { await joinRoom(L.last.code, ''); enterOnline(L.last.code); }
+  catch (e) { toast(e.message === 'full' ? '這桌坐滿了' : '回不去了，房間可能已經關掉'); L.last = null; saveL(); homeUI(); }
+  $('hResume').disabled = false;
+};
+let setupMode = 'drink';
+function syncModeSeg() {
+  document.querySelectorAll('.modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === setupMode));
+  document.querySelectorAll('.modeNote').forEach(e => e.textContent = setupMode === 'sober' ? '懲罰改成喝水、做動作或真心話，不喝酒的人也能玩。' : '輸的人喝。量力而為，喝不下可以換喝水。');
+}
+document.querySelectorAll('.modeSeg button').forEach(b => b.onclick = () => { setupMode = b.dataset.m; L.mode = setupMode; saveL(); syncModeSeg(); SFX.tap(); });
+$('hHost').onclick = () => { SFX.tap(); setupMode = L.mode; syncModeSeg(); $('hoName').value = L.name || ''; $('hoErr').textContent = ''; showOnly('s-host'); };
+$('hJoin').onclick = () => { SFX.tap(); $('joName').value = L.name || ''; $('joCode').value = ''; $('joErr').textContent = ''; showOnly('s-join'); setTimeout(() => $('joCode').focus(), 50); };
+const cleanName = s => s.replace(/[<>]/g, '').trim().slice(0, 10);
+$('hoGo').onclick = async () => {
+  ac(); SFX.tap(); const b = $('hoGo'); b.disabled = true; b.textContent = '開房中……'; $('hoErr').textContent = '';
+  const name = cleanName($('hoName').value); L.name = name; saveL();
+  try { const code = await createRoom(name, setupMode); enterOnline(code); SFX.clink(); }
+  catch (e) { console.warn(e); $('hoErr').textContent = '開房失敗，請確認有網路再試一次'; }
+  b.disabled = false; b.textContent = '開房！';
+};
+$('joCode').oninput = () => { $('joCode').value = $('joCode').value.replace(/\D/g, '').slice(0, 4); };
+$('joGo').onclick = async () => {
+  ac(); SFX.tap(); const code = $('joCode').value; if (!/^\d{4}$/.test(code)) { $('joErr').textContent = '房號是 4 個數字'; SFX.wrong(); return; }
+  const b = $('joGo'); b.disabled = true; b.textContent = '加入中……'; $('joErr').textContent = '';
+  const name = cleanName($('joName').value); L.name = name; saveL();
+  try { await joinRoom(code, name); enterOnline(code); SFX.clink(); }
+  catch (e) { console.warn(e); $('joErr').textContent = e.message === 'full' ? '這桌坐滿了（最多 10 人）' : e.message === 'noroom' ? '找不到這個房號，再確認一下' : '加入失敗，請確認有網路再試一次'; SFX.wrong(); }
+  b.disabled = false; b.textContent = '上桌！';
+};
+// 一支手機
+$('hLocal').onclick = () => {
+  SFX.tap(); ac();
+  if (L.local && L.local.seats && L.local.seats.length >= 2) { R = L.local; CODE = null; ME = null; R.g = 'menu'; render(); return; }
+  goSetup();
+};
+function goSetup() { setupMode = (R && R.mode) || L.mode; syncModeSeg(); drawPlist(); leaveGame(); showOnly('s-setup'); }
+function drawPlist() {
+  const n = L.count; $('stN').textContent = n + ' 人';
+  while (L.names.length < n) L.names.push('');
+  $('plist').innerHTML = Array.from({ length: n }, (_, i) => `<div class="prow"><span>${i + 1}</span><input class="inp" maxlength="10" value="${esc(L.names[i] || '')}" placeholder="玩家${i + 1}" data-i="${i}"></div>`).join('');
+  $('plist').querySelectorAll('input').forEach(inp => inp.oninput = () => { L.names[+inp.dataset.i] = inp.value; });
+}
+$('stM').onclick = () => { if (L.count > 2) { L.count--; SFX.tap(); drawPlist(); } };
+$('stP').onclick = () => { if (L.count < MAXP) { L.count++; SFX.tap(); drawPlist(); } };
+$('toMenu').onclick = () => {
+  ac(); const seats = [], p = {}, old = (L.local && L.local.p) || {};
+  for (let i = 0; i < L.count; i++) { const u = 'p' + i; seats.push(u); const n = cleanName(L.names[i] || '') || ('玩家' + (i + 1)); p[u] = { n, away: false, c: old[u] && old[u].n === n ? old[u].c : 0 }; }
+  const keep = L.local || {};
+  R = freshRoom('local', seats, p, setupMode); R.ptr = keep.ptr || 'bottle'; R.reveal = !!keep.reveal;
+  CODE = null; ME = null; L.local = R; saveL(); SFX.clink(); render();
+};
+
+// ===================== 選單 =====================
+RENDER.menu = () => {
+  $('menuSub').textContent = active().length + ' 人在桌上・' + (sober() ? '不喝酒模式' : '喝酒模式');
+  $('spinIcon').textContent = PTR_ICON[R.ptr] || '🍾';
+  const chips = R.seats.map(u => `<button data-u="${u}" class="${R.p[u].away ? 'away' : ''} ${online() && u === ME ? 'me' : ''}">${R.p[u].away ? '🚽 ' : ''}${R.host === u && online() ? '👑 ' : ''}${esc(nm(u))}</button>`).join('');
+  $('mRoom').innerHTML = online()
+    ? `<div class="h">房號（叫朋友按「加入房間」輸入）</div><div class="c">${esc(CODE)}</div><div class="ppl">${chips}</div><div class="h" style="margin-top:6px">${R.seats.length}／${MAXP} 人・點名字可以切換離席 🚽</div>`
+    : `<div class="ppl">${chips}</div><div class="h" style="margin-top:6px">點名字可以切換離席 🚽・<a href="#" id="mEdit" style="color:var(--yel)">改人數／名字</a></div>`;
+  $('mRoom').querySelectorAll('[data-u]').forEach(b => b.onclick = () => { SFX.tap(); toggleAway(b.dataset.u); });
+  const me = $('mEdit'); if (me) me.onclick = e => { e.preventDefault(); goSetup(); };
+  $('wokD').textContent = online() ? '鍋子在大家手機之間飛！在誰手上燒焦，誰喝' : '回答完快傳！鍋子在誰手上燒焦，誰喝';
+  if (!$('mLeave').dataset.arm) $('mLeave').textContent = online() ? '🚪 離開房間' : '🏠 回首頁';
+};
+function toggleAway(u) {
+  const a = !R.p[u].away;
+  if (!a || active().length > 2) upd({ ['p.' + u + '.away']: a });
+  else toast('桌上至少要留 2 個人');
+}
+document.querySelectorAll('.tile').forEach(t => t.onclick = () => { SFX.tap(); ac(); startGame(t.dataset.g); });
+function startGame(g) {
+  if (active().length < 2) { toast(online() ? '至少要 2 個人上桌，叫朋友輸入房號加入' : '至少要 2 個人'); return; }
+  const s = { rid: newId() };
+  if (g === 'wok') Object.assign(s, { st: 'idle', holder: curU(), pi: ri(PROMPTS.length) });
+  if (g === 'spin') Object.assign(s, { st: 'idle', a0: -Math.PI / 2 + 0.3, delta: 0 });
+  if (g === 'bomb') Object.assign(s, newBomb());
+  if (g === 'card') Object.assign(s, { open: false, recent: [] });
+  if (g === 'vote') Object.assign(s, { st: 'idle', recent: [] });
+  if (g === 'lot') Object.assign(s, { st: 'setup' });
+  upd({ g, s });
+}
+$('mLeave').onclick = () => {
+  SFX.tap();
+  if (!online()) { L.local = R; saveL(); leaveGame(); R = null; showOnly('s-home'); homeUI(); return; }
+  if ($('mLeave').dataset.arm) { delete $('mLeave').dataset.arm; leaveRoom(); return; }
+  $('mLeave').dataset.arm = 1; $('mLeave').textContent = '再按一次確定離開'; setTimeout(() => { delete $('mLeave').dataset.arm; if (R && curG === 'menu') RENDER.menu(); }, 2500);
+};
+
+// ===================== 誰最慘＋離席 =====================
+function drawRank() {
+  const arr = R.seats.map(u => [u, R.p[u].c || 0]).sort((a, b) => b[1] - a[1]); const mx = Math.max(1, ...arr.map(a => a[1]));
+  $('rkList').innerHTML = arr.map(([u, c], i) => `<div class="rk ${R.p[u].away ? 'away' : ''}"><span>${i === 0 && c > 0 ? '👑' : (i + 1)}</span><span class="nm">${esc(nm(u))}${online() && u === ME ? '（你）' : ''}</span><span class="bar"><i style="width:${c / mx * 100}%"></i></span><span class="c">${c} 次</span><button class="aw ${R.p[u].away ? 'on' : ''}" data-u="${u}">${R.p[u].away ? '回來了' : '🚽 離席'}</button></div>`).join('') +
+    (arr[0] && arr[0][1] > 0 ? `<p class="note" style="color:var(--red);font-weight:900;font-size:18px">今晚最慘：${esc(nm(arr[0][0]))}</p>` : '<p class="note" style="color:var(--ink)">還沒有人被罰，快開始！</p>');
+  $('rkList').querySelectorAll('.aw').forEach(b => b.onclick = () => { SFX.tap(); toggleAway(b.dataset.u); });
+}
+function openRank() { drawRank(); $('rkReset').textContent = '次數全部歸零'; rkArm = false; $('o-rank').classList.remove('hidden'); }
+let rkArm = false;
+$('rkClose').onclick = () => { $('o-rank').classList.add('hidden'); SFX.tap(); };
+$('rkReset').onclick = () => { if (!rkArm) { rkArm = true; $('rkReset').textContent = '再按一次確定歸零'; return; } const q = {}; R.seats.forEach(u => q['p.' + u + '.c'] = 0); upd(q); rkArm = false; $('rkReset').textContent = '次數全部歸零'; };
+$('mRank').onclick = () => { SFX.tap(); openRank(); };
+
+// ===================== 設定 =====================
+function syncSet() {
+  if (!R) return;
+  const val = { snd: L.snd ? '1' : '0', vib: L.vib ? '1' : '0', mode: R.mode, ptr: R.ptr, reveal: R.reveal ? '1' : '0' };
+  document.querySelectorAll('#o-set .seg').forEach(sg => sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === val[sg.dataset.k])));
+  $('setNote').textContent = online() ? '音效、震動只改你這支手機；其他設定整桌一起改。' + (R.host === ME ? '你是房主 👑' : '') : '';
+  $('setHost').classList.toggle('hidden', !online() || R.host === ME);
+}
+document.querySelectorAll('#o-set .seg button').forEach(b => b.onclick = () => {
+  const k = b.parentNode.dataset.k, v = b.dataset.v; SFX.tap();
+  if (k === 'snd') { L.snd = v === '1'; saveL(); if (!L.snd) sizzle(false); else SFX.clink(); }
+  else if (k === 'vib') { L.vib = v === '1'; saveL(); if (L.vib) vib(60); }
+  else if (k === 'reveal') upd({ reveal: v === '1' });
+  else upd({ [k]: v });
+  setTimeout(syncSet, 30);
+});
+$('mSet').onclick = () => { SFX.tap(); syncSet(); $('o-set').classList.remove('hidden'); };
+$('setClose').onclick = () => { $('o-set').classList.add('hidden'); SFX.tap(); };
+$('setHost').onclick = () => { upd({ host: ME }); toast('你現在是房主 👑'); setTimeout(syncSet, 300); };
+
+// ===================== 選人浮層 =====================
+let pkCb = null;
+function pickPeople(title, cb) {
+  $('pkT').textContent = title; pkCb = cb;
+  $('pkList').innerHTML = active().map(u => `<button data-u="${u}">${esc(nm(u))}</button>`).join('');
+  $('pkList').querySelectorAll('button').forEach(b => b.onclick = () => { b.classList.toggle('on'); SFX.tap(); });
+  $('o-pick').classList.remove('hidden');
+}
+$('pkOk').onclick = () => {
+  const sel = [...$('pkList').querySelectorAll('button.on')].map(b => b.dataset.u);
+  if (!sel.length) { $('pkList').classList.remove('shake'); void $('pkList').offsetWidth; $('pkList').classList.add('shake'); return; }
+  $('o-pick').classList.add('hidden'); const f = pkCb; pkCb = null; f && f(sel);
+};
+const who1 = u => online() && u === ME ? '<b>你</b>' : `<b>${esc(nm(u))}</b>`;
+const turnLine = (u, verb) => `輪到 ${who1(u)} ${verb}`;
+
+// ===================== 玩法：炸彈數字 =====================
+const newBomb = () => ({ lo: 1, hi: 100, secret: 1 + ri(100), msg: '' });
+let BH = 0, bInp = '';
+const bombShown = {};
+ENTER.bomb = () => {
+  bInp = '';
+  $('bPad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}">${n}</button>`).join('') + '<button class="clr" data-n="c">清除</button><button data-n="0">0</button><button class="ok" data-n="ok">確定</button>';
+  $('bPad').querySelectorAll('button').forEach(b => b.onclick = () => bKey(b.dataset.n));
+  bHeart();
+};
+LEAVE.bomb = () => { clearTimeout(BH); $('flash').style.opacity = 0; };
+RENDER.bomb = () => {
+  const s = R.s, u = curU(), my = mine(u);
+  if (s.boom && !bombShown[s.boom.id]) { bombShown[s.boom.id] = 1; if (seenAt(s.boom.id) > 0) bombFx(); }
+  const showing = s.boom && performance.now() - seenAt(s.boom.id) < 1400;
+  $('bTurn').innerHTML = showing ? '' : turnLine(u, '猜');
+  $('bRange').innerHTML = showing ? `💥 ${s.boom.g} 💥` : s.lo === s.hi ? `只剩 ${s.lo}！` : `${s.lo}<small>～</small>${s.hi}`;
+  $('bMsg').textContent = showing ? `密碼就是 ${s.boom.g}！${nm(s.boom.who)} 爆了` : s.msg || '';
+  $('bPad').classList.toggle('hidden', !my); $('bDisp').classList.toggle('hidden', !my);
+  $('bWait').classList.toggle('hidden', my); $('bWait').textContent = `等 ${nm(u)} 輸入數字……`;
+  $('bDisp').textContent = bInp || ' ';
+  if (showing) setTimeout(() => R && curG === 'bomb' && RENDER.bomb(), 1450);
+};
+function bombFx() {
+  SFX.boom(); vib([300, 80, 300]);
+  document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake');
+  const f = $('flash'); f.style.transition = 'none'; f.style.opacity = 1; setTimeout(() => { f.style.transition = 'opacity .6s'; f.style.opacity = 0; }, 900);
+}
+function bTension() { const s = R.s; return s.hi ? 1 - (s.hi - s.lo) / 99 : 0; }
+function bHeart() {
+  clearTimeout(BH); if (curG !== 'bomb' || !R) return;
+  const t = bTension();
+  if (t > 0.35) { SFX.beat(0.4 + t * 0.6); const f = $('flash'); f.style.transition = 'none'; f.style.opacity = Math.min(1, (t - 0.3) * 1.4); requestAnimationFrame(() => { f.style.transition = 'opacity .5s'; f.style.opacity = 0; }); if (t > 0.85) vib(40); }
+  BH = setTimeout(bHeart, t > 0.35 ? 1300 - t * 850 : 600);
+}
+function bKey(k) {
+  const s = R.s, u = curU(); if (!mine(u)) return;
+  if (k === 'c') { bInp = ''; SFX.tap(); }
+  else if (k === 'ok') {
+    const g = parseInt(bInp, 10); bInp = '';
+    if (!(g >= s.lo && g <= s.hi)) { SFX.wrong(); RENDER.bomb(); $('bMsg').textContent = `要猜 ${s.lo} 到 ${s.hi} 之間喔`; return; }
+    if (g === s.secret) {
+      const id = newId(); seen[id] = performance.now(); bombShown[id] = 1; bombFx();
+      upd(Object.assign({ s: Object.assign({ rid: s.rid }, newBomb(), { msg: '新的一局，密碼換了！', boom: { id, g, who: u } }), turn: nextOf(u) }, penal([u], null, 1000)));
+      return;
+    }
+    SFX.tick();
+    upd(g < s.secret ? { 's.lo': g + 1, 's.msg': `${nm(u)} 猜 ${g}，太小了`, turn: nextOf(u) } : { 's.hi': g - 1, 's.msg': `${nm(u)} 猜 ${g}，太大了`, turn: nextOf(u) });
+    return;
+  } else { if (bInp.length < 3) bInp = (bInp + k).replace(/^0+/, ''); SFX.tap(); }
+  $('bDisp').textContent = bInp || ' ';
+}
+
+// ===================== 玩法：懲罰卡 =====================
+// hit：me 自己／left 左邊／right 右邊／rand 隨機一人／all 大家／zero 還沒被罰過的人／陣列＝多人
+//      pick 選人／choice 二選一（ok＝安全）／duel 兩人比輸贏／none 不用罰
+const CARDS = [
+  { hit: 'me', d: '{me} 喝一杯', n: '{me} 做 10 個深蹲', ds: '一杯！', ns: '10 個深蹲' },
+  { hit: 'left', d: '左邊的 {left} 喝一杯', n: '左邊的 {left} 喝一大口水', ds: '一杯！', ns: '喝一大口水' },
+  { hit: 'right', d: '右邊的 {right} 喝一杯', n: '右邊的 {right} 做 5 個深蹲', ds: '一杯！', ns: '5 個深蹲' },
+  { hit: 'pick', d: '{me} 指定一個人陪你喝', n: '{me} 指定一個人陪你做 5 個深蹲', pt: '誰陪 {me} 喝？', self: true, ds: '陪喝一杯', ns: '一起做 5 個深蹲' },
+  { hit: 'all', d: '這輪大家都喝！', n: '這輪大家一起喝一口水！', ds: '全桌乾杯！', ns: '全桌喝一口水' },
+  { hit: 'choice', d: '{me} 講一個自己的糗事，不講就喝兩杯', n: '{me} 講一個自己的糗事，不講就做 10 個深蹲', ok: '講了，安全', bad: '不講', ds: '兩杯！', ns: '10 個深蹲' },
+  { hit: ['me', 'right'], d: '{me} 跟右邊的 {right} 乾杯，一起喝', n: '{me} 跟右邊的 {right} 擊掌，一起喝一口水', ds: '一起乾！', ns: '一起喝一口水' },
+  { hit: 'pick', d: '{me} 當國王！指定一個人喝一杯', n: '{me} 當國王！指定一個人做 5 個深蹲', pt: '國王 {me} 指定誰？', ds: '國王賜酒！', ns: '國王賜深蹲 5 下' },
+  { hit: 'me', d: '{me} 喝半杯，意思一下', n: '{me} 喝一口水，意思一下', ds: '半杯就好', ns: '一口水' },
+  { hit: 'none', d: '{me} 安全！這張免喝', n: '{me} 安全！這張免罰', kind: '免死金牌' },
+  { hit: 'pick', d: '{me} 可以把這杯轉給任何一個人', n: '{me} 可以把 5 個深蹲轉給任何一個人', pt: '{me} 要轉給誰？', ds: '轉給你了！', ns: '5 個深蹲轉給你' },
+  { hit: 'choice', d: '{me} 用台語說「今天我最帥」，說不出來就喝', n: '{me} 用台語說「今天我最帥」，說不出來就學狗叫三聲', ok: '說了！', bad: '說不出來', ds: '一杯！', ns: '學狗叫三聲' },
+  { hit: 'pick', d: '今天最晚到的人喝一杯', n: '今天最晚到的人做 10 個深蹲', pt: '誰最晚到？', ds: '遲到罰一杯', ns: '遲到罰 10 個深蹲' },
+  { hit: 'pick', d: '手機未讀訊息最多的人喝一杯', n: '手機未讀訊息最多的人唱一句歌', pt: '誰未讀最多？（大家拿出手機）', ds: '已讀不回罰一杯', ns: '唱一句歌' },
+  { hit: 'duel', d: '{me} 跟 {rand} 猜拳，輸的喝', n: '{me} 跟 {rand} 猜拳，輸的做 5 個深蹲', ds: '猜輸了，喝！', ns: '5 個深蹲' },
+  { hit: 'choice', d: '{me} 說出在場每個人的全名，說錯就喝', n: '{me} 說出在場每個人的全名，說錯就做 10 下開合跳', ok: '全對！', bad: '說錯了', ds: '一杯！', ns: '10 下開合跳' },
+  { hit: 'zero', d: '今晚還沒被罰過的人，一起喝！', n: '今晚還沒被罰過的人，一起喝一口水！', ds: '換你們了！', ns: '一起喝一口水' },
+  { hit: 'choice', d: '{me} 模仿在場一個人，大家猜不到就喝', n: '{me} 模仿在場一個人，大家猜不到就做 5 個深蹲', ok: '猜到了', bad: '沒人猜到', ds: '一杯！', ns: '5 個深蹲' },
+  { hit: 'none', d: '{me} 跟 {rand} 交換位子', n: '{me} 跟 {rand} 交換位子', kind: '換位子' },
+  { hit: 'none', d: '{me} 接下來三輪說話不能說「我」，說了就喝', n: '{me} 接下來三輪說話不能說「我」，說了就做 5 個深蹲', kind: '規則卡' },
+  { hit: 'none', d: '{me} 當服務生，幫大家倒酒', n: '{me} 當服務生，幫大家倒水', kind: '服務卡' },
+  { hit: 'pick', d: '戴眼鏡的人都喝', n: '戴眼鏡的人都做 5 個深蹲', pt: '誰有戴眼鏡？', ds: '眼鏡族乾杯', ns: '眼鏡族 5 個深蹲' },
+  { hit: 'choice', d: '{me} 5 秒內說三道熱炒菜，說不出來就喝', n: '{me} 5 秒內說三道熱炒菜，說不出來就做 10 個深蹲', ok: '說出來了', bad: '卡住了', ds: '一杯！', ns: '10 個深蹲' },
+  { hit: 'none', d: '{me} 真心稱讚 {rand} 一句', n: '{me} 真心稱讚 {rand} 一句', kind: '溫馨卡' },
+  { hit: ['left', 'right'], d: '左邊的 {left} 和右邊的 {right} 一起喝', n: '左邊的 {left} 和右邊的 {right} 一起做 5 個深蹲', ds: '兩個一起！', ns: '一起 5 個深蹲' },
+  { hit: 'choice', d: '{me} 講一個冷笑話，有人笑就安全，沒人笑就喝', n: '{me} 講一個冷笑話，有人笑就安全，沒人笑就做 5 個深蹲', ok: '有人笑了', bad: '沒人笑', ds: '太冷了，喝！', ns: '5 個深蹲' },
+  { hit: 'pick', d: '大家同時指一個人，被指最多的喝', n: '大家同時指一個人，被指最多的唱一句歌', pt: '誰被指最多？', ds: '眾望所歸！', ns: '唱一句歌' },
+  { hit: 'rand', d: '{rand} 喝一杯，{me} 說聲謝謝', n: '{rand} 做 5 個深蹲，{me} 說聲謝謝', ds: '謝謝招待！', ns: '5 個深蹲' },
+  { hit: 'pick', d: '倒數 3 秒，最後一個舉杯的人喝', n: '倒數 3 秒，最後一個舉手的人做 5 個深蹲', pt: '誰最慢？', ds: '太慢了！', ns: '5 個深蹲' },
+  { hit: 'choice', d: '{me} 用三個字形容 {rand}，對方不滿意就喝', n: '{me} 用三個字形容 {rand}，對方不滿意就做 5 個深蹲', ok: '滿意', bad: '不滿意', ds: '一杯！', ns: '5 個深蹲' },
+  { hit: 'pick', d: '生日最接近今天的人喝一杯', n: '生日最接近今天的人唱一句生日快樂', pt: '誰生日最近？', ds: '提早慶生！', ns: '唱生日快樂' },
+  { hit: 'choice', d: '{me} 學熱炒店老闆喊一聲「來喔！三杯雞！」，不喊就喝', n: '{me} 學熱炒店老闆喊一聲「來喔！三杯雞！」，不喊就做 10 個深蹲', ok: '喊了！', bad: '不敢喊', ds: '一杯！', ns: '10 個深蹲' },
+  { hit: 'me', d: '{me} 喝一杯，然後幫 {rand} 想一個懲罰', n: '{me} 做 5 個深蹲，然後幫 {rand} 想一個懲罰', ds: '先乾再說', ns: '先 5 個深蹲' },
+  { hit: 'pick', d: '今晚講最多話的人喝一杯，大家決定', n: '今晚講最多話的人安靜一輪，大家決定', pt: '誰最吵？', ds: '話太多，喝！', ns: '安靜一輪' },
+  { hit: 'duel', d: '{me} 跟 {rand} 比誰先說出 3 種海鮮，慢的喝', n: '{me} 跟 {rand} 比誰先說出 3 種海鮮，慢的做 5 個深蹲', ds: '太慢了，喝！', ns: '5 個深蹲' },
+  { hit: 'choice', d: '{me} 回答一個大家問的真心話，不回答就喝兩杯', n: '{me} 回答一個大家問的真心話，不回答就做 10 個深蹲', ok: '回答了', bad: '不回答', ds: '兩杯！', ns: '10 個深蹲' },
+];
+let cOpenRid = null;
+ENTER.card = () => { cOpenRid = null; $('card').classList.remove('flip'); };
+RENDER.card = () => {
+  const s = R.s, u = curU();
+  if (!s.open) {
+    if (cOpenRid) { cOpenRid = null; $('card').classList.remove('flip'); }
+    $('cTurn').innerHTML = turnLine(u, '抽卡'); $('cActs').innerHTML = '';
+    $('cTap').textContent = mine(u) ? '點一下抽卡' : '等 ' + nm(u) + ' 抽';
+    $('cWait').classList.add('hidden'); return;
+  }
+  if (cOpenRid === s.crid) return;
+  cOpenRid = s.crid;
+  const c = CARDS[s.ci], x = s.ctx, me = x.me;
+  const fill = (str, html) => str.replace(/\{(\w+)\}/g, (_, k) => html ? '<b>' + esc(nm(x[k])) + '</b>' : nm(x[k]));
+  $('cTx').innerHTML = fill(sober() ? c.n : c.d, true);
+  $('cKind').textContent = c.kind || (c.hit === 'none' ? '指令卡' : '懲罰卡');
+  $('cTurn').innerHTML = who1(me) + ' 抽到了';
+  if (seenAt(s.crid) > 0) { SFX.flip(); vib(30); }
+  $('card').classList.add('flip'); $('cActs').innerHTML = '';
+  const sub = sober() ? c.ns : c.ds, done = extra => upd(Object.assign({ 's.open': false, turn: nextOf(me) }, extra || {}));
+  const btn = (label, cls, fn) => { const b = document.createElement('button'); b.className = 'big ' + cls; b.textContent = label; b.onclick = () => { SFX.tap(); fn(); }; $('cActs').appendChild(b); };
+  const my = mine(me);
+  $('cWait').classList.toggle('hidden', my); $('cWait').textContent = `等 ${nm(me)} 決定……`;
+  if (!my) return;
+  setTimeout(() => {
+    if (cOpenRid !== s.crid) return;
+    const h = c.hit;
+    if (h === 'none') btn('好，下一位', '', () => done());
+    else if (h === 'pick') btn('選人', 'red', () => pickPeople(fill(c.pt || '選誰？'), sel => done(penal(c.self ? [me, ...sel] : sel, sub))));
+    else if (h === 'choice') { btn(c.ok, '', () => done()); btn(c.bad, 'red', () => done(penal([me], sub))); }
+    else if (h === 'duel') { btn(nm(x.me) + ' 輸', 'red', () => done(penal([x.me], sub))); btn(nm(x.rand) + ' 輸', 'red', () => done(penal([x.rand], sub))); }
+    else {
+      let who;
+      if (h === 'all') who = active();
+      else if (h === 'zero') { who = active().filter(p => !R.p[p].c); if (!who.length) who = [me]; }
+      else who = [].concat(h).map(k => x[k]);
+      btn(sober() ? '認罰！' : '乾啦！', 'red', () => done(penal(who, sub)));
+    }
+  }, 450);
+};
+$('card').onclick = () => {
+  const s = R.s, u = curU(); if (s.open || !mine(u)) return;
+  const recent = (s.recent || []).slice(-14);
+  let ci; do ci = ri(CARDS.length); while (recent.includes(ci));
+  const others = active().filter(p => p !== u);
+  const ctx = { me: u, left: nextOf(u, 1), right: nextOf(u, -1), rand: pick1(others.length ? others : [u]) };
+  const crid = newId(); seen[crid] = performance.now();
+  upd({ 's.open': true, 's.ci': ci, 's.ctx': ctx, 's.crid': crid, 's.recent': [...recent, ci] });
+};
+
+// ===================== 玩法：轉瓶子 =====================
+const PTR_ICON = { bottle: '🍾', chop: '🥢', shrimp: '🦐', spoon: '🥄', gun: '🔫' };
+const PTR_NAME = { bottle: '轉瓶子', chop: '轉筷子', shrimp: '轉炸蝦', spoon: '轉湯匙', gun: '轉槍' };
+const cv = $('tbl'), g = cv.getContext('2d');
+let SP = { a: -Math.PI / 2 + 0.3, raf: 0, rid: null, w: 300, seats: [], done: true, hl: undefined };
+ENTER.spin = () => { sResize(); SP.rid = null; SP.done = true; SP.hl = undefined; SP.seats = active(); SP.a = (R.s.a0 || 0) + (R.s.delta || 0); };
+LEAVE.spin = () => cancelAnimationFrame(SP.raf);
+RENDER.spin = () => {
+  const s = R.s;
+  $('spinTitle').textContent = (PTR_ICON[R.ptr] || '🍾') + ' ' + (PTR_NAME[R.ptr] || '轉瓶子');
+  if (s.st === 'run' && s.srid !== SP.rid) {
+    SP.rid = s.srid; SP.seats = s.seats; cancelAnimationFrame(SP.raf);
+    const t0 = seenAt(s.srid);
+    if (t0 < 0) { SP.a = s.a0 + s.delta; SP.done = true; SP.hl = SP.seats.indexOf(s.who); $('sHint').textContent = '指到 ' + nm(s.who) + '！'; }
+    else { SP.done = false; spinAnim(s, t0); }
+  }
+  if (SP.done && s.st !== 'run') { SP.seats = active(); SP.hl = undefined; $('sHint').textContent = '點桌子或按「轉！」'; }
+  $('sGo').disabled = !SP.done;
+  if (SP.done) sDraw(SP.hl);
+};
+function sResize() { const w = Math.min(cv.parentNode.clientWidth, 420), d = window.devicePixelRatio || 1; cv.width = w * d; cv.height = w * d; cv.style.height = w + 'px'; g.setTransform(d, 0, 0, d, 0, 0); SP.w = w; }
+window.addEventListener('resize', () => { if (curG === 'spin') { sResize(); sDraw(SP.hl); } if (curG === 'wok') wResize(); });
+const seatA = (i, n) => -Math.PI / 2 + i * 2 * Math.PI / n;
+function sDraw(hl) {
+  const w = SP.w, c = w / 2, R0 = w * 0.40, seats = SP.seats, n = Math.max(1, seats.length); g.clearRect(0, 0, w, w);
+  for (let i = 0; i < n; i++) {
+    const a = seatA(i, n), x = c + Math.cos(a) * w * 0.455, y = c + Math.sin(a) * w * 0.455, r = w * 0.05;
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.arc(x + 3, y + 4, r, 0, 7); g.fill();
+    g.fillStyle = i === hl ? '#ffd21f' : '#d4161f'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    g.strokeStyle = i === hl ? '#fff' : '#ff5a5a'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r * 0.62, 0, 7); g.stroke();
+  }
+  g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.arc(c + 4, c + 7, R0, 0, 7); g.fill();
+  const tg = g.createRadialGradient(c - R0 * 0.3, c - R0 * 0.3, R0 * 0.1, c, c, R0); tg.addColorStop(0, '#fff8e8'); tg.addColorStop(1, '#e6d8b8');
+  g.fillStyle = tg; g.beginPath(); g.arc(c, c, R0, 0, 7); g.fill();
+  g.strokeStyle = '#b5121b'; g.lineWidth = w * 0.022; g.beginPath(); g.arc(c, c, R0 - w * 0.011, 0, 7); g.stroke();
+  g.fillStyle = 'rgba(160,210,220,.28)'; g.beginPath(); g.arc(c, c, R0 * 0.55, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 2; g.beginPath(); g.arc(c, c, R0 * 0.55, 0, 7); g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 3; g.beginPath(); g.arc(c, c, R0 * 0.47, -2.4, -1.7); g.stroke();
+  const fs = Math.max(13, Math.min(22, w * (n > 7 ? 0.042 : 0.052)));
+  g.font = `900 ${fs}px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let i = 0; i < n; i++) {
+    const a = seatA(i, n), x = c + Math.cos(a) * R0 * 0.78, y = c + Math.sin(a) * R0 * 0.78; let t = nm(seats[i]); if (t.length > 5) t = t.slice(0, 5) + '…';
+    g.lineWidth = 5; g.strokeStyle = i === hl ? '#c8141e' : '#fff8e8'; g.strokeText(t, x, y); g.fillStyle = i === hl ? '#fff' : '#2a1209'; g.fillText(t, x, y);
+  }
+  g.save(); g.translate(c, c); g.rotate(SP.a);
+  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 10; g.shadowOffsetX = 4; g.shadowOffsetY = 6;
+  (PTR_DRAW[R.ptr] || drawBottle)(R0 * 0.95); g.restore();
+}
+function rr(x, y, w, h, r, c = g) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
+function drawGun(L0) {
+  const u = L0 / 100; const metal = g.createLinearGradient(0, -12 * u, 0, 12 * u); metal.addColorStop(0, '#e9eef2'); metal.addColorStop(0.5, '#8d979f'); metal.addColorStop(1, '#4b545b');
+  g.fillStyle = metal;
+  rr(-6 * u, -5 * u, 64 * u, 9 * u, 2 * u); g.fill(); rr(52 * u, -8 * u, 4 * u, 3 * u, 1 * u); g.fill(); rr(-24 * u, -9 * u, 22 * u, 17 * u, 4 * u); g.fill();
+  g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(40,45,50,.6)'; g.lineWidth = 1.5 * u;
+  for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(-22 * u, (-4 + k * 5) * u); g.lineTo(-4 * u, (-4 + k * 5) * u); g.stroke(); }
+  g.fillStyle = metal; g.beginPath(); g.moveTo(-28 * u, -9 * u); g.lineTo(-24 * u, -9 * u); g.lineTo(-24 * u, 10 * u); g.lineTo(-32 * u, 10 * u); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(-30 * u, -9 * u); g.lineTo(-38 * u, -14 * u); g.lineTo(-36 * u, -8 * u); g.closePath(); g.fill();
+  g.strokeStyle = '#6b747b'; g.lineWidth = 2.5 * u; g.beginPath(); g.arc(-18 * u, 14 * u, 7 * u, 0, Math.PI); g.stroke();
+  const wood = g.createLinearGradient(-40 * u, 0, -26 * u, 0); wood.addColorStop(0, '#5a2f17'); wood.addColorStop(1, '#8a4b25');
+  g.fillStyle = wood; g.beginPath(); g.moveTo(-26 * u, 8 * u); g.lineTo(-34 * u, 8 * u); g.quadraticCurveTo(-46 * u, 22 * u, -44 * u, 34 * u); g.lineTo(-32 * u, 34 * u); g.quadraticCurveTo(-30 * u, 20 * u, -26 * u, 8 * u); g.fill();
+  g.fillStyle = '#d9b46a'; g.beginPath(); g.arc(0, 0, 3 * u, 0, 7); g.fill();
+}
+function drawBottle(L0) {   // 啤酒瓶平放，瓶口＝指針；標籤不放任何字
+  const u = L0 / 100; const gl = g.createLinearGradient(0, -14 * u, 0, 14 * u); gl.addColorStop(0, '#c58a3a'); gl.addColorStop(0.35, '#8a4e14'); gl.addColorStop(1, '#4a2606');
+  g.fillStyle = gl; g.beginPath();
+  g.moveTo(-50 * u, -13 * u); g.lineTo(10 * u, -13 * u); g.bezierCurveTo(26 * u, -13 * u, 30 * u, -5 * u, 42 * u, -5 * u); g.lineTo(58 * u, -5 * u); g.lineTo(58 * u, 5 * u); g.lineTo(42 * u, 5 * u);
+  g.bezierCurveTo(30 * u, 5 * u, 26 * u, 13 * u, 10 * u, 13 * u); g.lineTo(-50 * u, 13 * u); g.quadraticCurveTo(-56 * u, 0, -50 * u, -13 * u); g.fill();
+  g.shadowColor = 'transparent';
+  g.fillStyle = '#d6dadd'; rr(57 * u, -6 * u, 6 * u, 12 * u, 1.5 * u); g.fill();
+  g.fillStyle = '#f3e7c4'; rr(-38 * u, -12 * u, 34 * u, 24 * u, 2 * u); g.fill();
+  g.fillStyle = '#c8141e'; rr(-38 * u, -3 * u, 34 * u, 6 * u, 1 * u); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.35)'; rr(-46 * u, -10 * u, 50 * u, 3 * u, 1.5 * u); g.fill();
+}
+function drawChop(L0) {   // 一雙筷子，筷尖＝指針
+  const u = L0 / 100;
+  [-1, 1].forEach(sg => {
+    const wd = g.createLinearGradient(0, -4 * u, 0, 4 * u); wd.addColorStop(0, '#e8c48a'); wd.addColorStop(1, '#a8743c');
+    g.fillStyle = wd; g.beginPath(); g.moveTo(-58 * u, sg * 5 * u - 2.6 * u); g.lineTo(62 * u, sg * 1.2 * u - 0.9 * u); g.lineTo(62 * u, sg * 1.2 * u + 0.9 * u); g.lineTo(-58 * u, sg * 5 * u + 2.6 * u); g.closePath(); g.fill();
+    if (sg === -1) g.shadowColor = 'transparent';
+    g.fillStyle = '#c8141e'; g.beginPath(); g.moveTo(-58 * u, sg * 5 * u - 2.6 * u); g.lineTo(-40 * u, sg * 4.4 * u - 2.3 * u); g.lineTo(-40 * u, sg * 4.4 * u + 2.3 * u); g.lineTo(-58 * u, sg * 5 * u + 2.6 * u); g.fill();
+  });
+  g.fillStyle = '#d9b46a'; g.beginPath(); g.arc(0, 0, 2.5 * u, 0, 7); g.fill();
+}
+function drawShrimp(L0) {   // 炸蝦：尾巴在後，前端＝指針
+  const u = L0 / 100;
+  g.fillStyle = '#e2421f'; g.beginPath(); g.moveTo(-44 * u, 0); g.lineTo(-62 * u, -14 * u); g.quadraticCurveTo(-58 * u, 0, -62 * u, 14 * u); g.closePath(); g.fill();
+  const bt = g.createLinearGradient(0, -14 * u, 0, 14 * u); bt.addColorStop(0, '#ffd77a'); bt.addColorStop(0.5, '#e8a33a'); bt.addColorStop(1, '#a8621c');
+  g.fillStyle = bt; g.beginPath(); g.moveTo(-46 * u, -8 * u); g.quadraticCurveTo(0, -16 * u, 50 * u, -7 * u); g.quadraticCurveTo(64 * u, 0, 50 * u, 7 * u); g.quadraticCurveTo(0, 16 * u, -46 * u, 8 * u); g.closePath(); g.fill();
+  g.shadowColor = 'transparent';
+  g.fillStyle = 'rgba(255,240,190,.75)'; for (let k = 0; k < 22; k++) { const x = -40 + (k * 41 % 88), y = ((k * 17) % 18) - 9; g.beginPath(); g.arc(x * u, y * u * 0.8, (1.3 + (k % 3) * 0.6) * u, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(120,60,10,.35)'; for (let k = 0; k < 14; k++) { const x = -36 + (k * 29 % 80), y = ((k * 23) % 16) - 8; g.beginPath(); g.arc(x * u, y * u * 0.8, 1.2 * u, 0, 7); g.fill(); }
+}
+function drawSpoon(L0) {   // 中式湯匙：匙柄＝指針
+  const u = L0 / 100; const cer = g.createLinearGradient(0, -16 * u, 0, 16 * u); cer.addColorStop(0, '#ffffff'); cer.addColorStop(1, '#c9cfd4');
+  g.fillStyle = cer; g.beginPath(); g.ellipse(-28 * u, 0, 28 * u, 17 * u, 0, 0, 7); g.fill();
+  g.beginPath(); g.moveTo(-6 * u, -8 * u); g.quadraticCurveTo(25 * u, -5 * u, 58 * u, -4 * u); g.quadraticCurveTo(63 * u, 0, 58 * u, 4 * u); g.quadraticCurveTo(25 * u, 5 * u, -6 * u, 8 * u); g.fill();
+  g.shadowColor = 'transparent';
+  g.fillStyle = '#e3e7ea'; g.beginPath(); g.ellipse(-30 * u, 0, 21 * u, 11 * u, 0, 0, 7); g.fill();
+  g.strokeStyle = '#2f7fbf'; g.lineWidth = 1.6 * u; g.beginPath(); g.ellipse(-28 * u, 0, 25.5 * u, 15 * u, 0, 0, 7); g.stroke();
+  g.fillStyle = '#2f7fbf'; g.beginPath(); g.arc(44 * u, 0, 2.2 * u, 0, 7); g.fill();
+}
+const PTR_DRAW = { bottle: drawBottle, chop: drawChop, shrimp: drawShrimp, spoon: drawSpoon, gun: drawGun };
+function sGo() {
+  if (!SP.done || curG !== 'spin') return; ac();
+  const seats = active(), n = seats.length, k = ri(n), sec = 2 * Math.PI / n;
+  const a0 = (((R.s.a0 || 0) + (R.s.delta || 0)) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+  const target = seatA(k, n) + rnd(-0.38, 0.38) * sec;
+  let delta = ((target - a0) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); delta += 2 * Math.PI * Math.floor(rnd(4, 7));
+  const dur = Math.round(rnd(5200, 6800)), srid = newId(); seen[srid] = performance.now();
+  upd(Object.assign({ s: { rid: R.s.rid, st: 'run', a0, delta, dur, seats, who: seats[k], srid } }, penal([seats[k]], null, dur + 700)));
+}
+function spinAnim(s, t0) {
+  const n = s.seats.length, sec = 2 * Math.PI / n; let lastSeat = null, near = false;
+  $('sHint').textContent = '轉轉轉……';
+  const seatOf = a => { const x = ((a + Math.PI / 2 + sec / 2) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); return Math.floor(x / sec) % n; };
+  const step = now => {
+    const p = Math.min(1, Math.max(0, (now - t0) / s.dur)), e = 1 - Math.pow(1 - p, 4); SP.a = s.a0 + s.delta * e;
+    const st = seatOf(SP.a); if (st !== lastSeat) { if (lastSeat !== null) { SFX.tick(0.5 + 0.5 * (1 - p)); if (p > 0.6) vib(15); } lastSeat = st; }
+    if (p > 0.72 && !near) { near = true; $('sHint').textContent = '快停了……'; }
+    sDraw(p > 0.72 ? st : undefined);
+    if (p < 1) SP.raf = requestAnimationFrame(step);
+    else { SP.done = true; SP.hl = s.seats.indexOf(s.who); $('sHint').textContent = '指到 ' + nm(s.who) + '！'; sDraw(SP.hl); $('sGo').disabled = false; if (online() && s.who === ME) vib([200, 60, 200]); }
+  };
+  SP.raf = requestAnimationFrame(step);
+}
+$('sGo').onclick = sGo; cv.onclick = sGo;
+
+// ===================== 玩法：燙手熱鍋（本店招牌）=====================
+const PROMPTS = ['說一道熱炒菜名', '說一種海鮮', '說一種下酒菜', '說一個夜市小吃', '說一個台灣縣市', '說一個台灣景點', '說一種水果', '說一種青菜', '說一個台語詞',
+  '說一種飲料（不能是酒）', '說一個便利商店會賣的東西', '說一首 KTV 必點歌', '說一種早餐店的餐點', '說一個捷運站名', '說一種火鍋料', '說一種鹹酥雞的料',
+  '說在場一個人的優點', '說一種麵', '說一個國家', '說一種魚', '說一種調味料', '說一種滷味', '說一個想喝酒的理由', '說一部電影', '說一種動物',
+  '說一個顏色＋一樣東西（例如：紅色蘋果）', '說一種甜點', '說一個運動項目', '說一種廚房用具', '說一個會在熱炒店聽到的聲音'];
+const wc = $('wokc'), wg = wc.getContext('2d');
+let W = null;
+ENTER.wok = () => {
+  W = { last: 0, raf: 0, food: [], smoke: [], fire: [], rid: null, holder: null, hostT: 0, boomRid: R.s.st === 'boom' ? R.s.wrid : null, w: 300, h: 200, has: true, took: false };
+  for (let k = 0; k < 26; k++) W.food.push({ x: rnd(-0.6, 0.6), y: rnd(-0.45, 0.45), r: rnd(0.05, 0.1), c: pick1(['#4f9e3a', '#6dbb45', '#e44b2a', '#f08a3c', '#f6e7c6', '#c43b1b', '#3d7a2b']), ph: rnd(0, 7) });
+  wResize(); W.raf = requestAnimationFrame(wLoop);
+};
+LEAVE.wok = () => { if (!W) return; cancelAnimationFrame(W.raf); clearTimeout(W.hostT); sizzle(false); W = null; wc.classList.remove('in', 'out'); };
+function wResize() { if (!W) return; const w = Math.min(wc.parentNode.clientWidth, 400), h = w * 0.68, d = window.devicePixelRatio || 1; wc.width = w * d; wc.height = h * d; wc.style.height = h + 'px'; wg.setTransform(d, 0, 0, d, 0, 0); W.w = w; W.h = h; }
+function wHeat() { const s = R.s; if (s.st !== 'run') return 0; return Math.min(1, (performance.now() - seenAt(s.wrid)) / 1000 / s.dur); }
+RENDER.wok = () => {
+  if (!W) return;
+  const s = R.s, h = s.holder, my = mine(h), p = PROMPTS[s.pi % PROMPTS.length];
+  // 鍋子在手機之間飛（連線時）
+  if (W.holder !== null && W.holder !== h && s.st === 'run') {
+    if (online()) {
+      if (W.holder === ME) { wc.classList.remove('in'); wc.classList.add('out'); SFX.whoosh(); setTimeout(() => wc.classList.remove('out'), 460); }
+      else if (h === ME) { wc.classList.remove('out'); void wc.offsetWidth; wc.classList.add('in'); SFX.whoosh(); vib([60, 40, 60]); }
+    } else SFX.whoosh();
+  }
+  W.holder = h;
+  W.has = my || !online() || s.st !== 'run';
+  if (s.st === 'run' && s.wrid !== W.rid) { W.rid = s.wrid; W.took = false; }
+  // 房主負責計時：時間到就爆
+  clearTimeout(W.hostT);
+  if (s.st === 'run' && amHost()) { const left = s.dur * 1000 - (performance.now() - seenAt(s.wrid)); const wrid = s.wrid; W.hostT = setTimeout(() => wBoom(wrid), Math.max(0, left)); }
+  if (s.st === 'boom' && W.boomRid !== s.wrid) { W.boomRid = s.wrid; wBoomFx(mine(s.loser)); }
+  sizzle(s.st === 'run' && (my || !online()) && !document.hidden);
+  $('wPrompt').classList.remove('hidden');
+  if (s.st === 'idle') {
+    $('wTurn').innerHTML = '從 ' + who1(h) + ' 開始';
+    $('wPrompt').innerHTML = '<small>第一題</small>' + p; $('wGo').textContent = '開火！'; $('wGo').classList.toggle('hidden', !my); $('wToss').innerHTML = '';
+    $('wNote').classList.remove('hidden');
+    $('wNote').innerHTML = (online() ? '規則：鍋子在你手上就回答題目，答完按「丟」，鍋子會飛到別人的手機。' : '規則：輪到你就回答題目，答完按按鈕傳給下一個人。') + '<br>答不出來或重複別人說過的，大家可以判你喝。<br>鍋子不知道什麼時候會燒焦，在誰手上爆開誰喝！' + (my ? '' : '<br><b style="color:var(--yel)">等 ' + esc(nm(h)) + ' 開火……</b>');
+  } else if (s.st === 'run') {
+    $('wTurn').innerHTML = online() && my ? '<span class="hotme">🔥 鍋子在你手上！</span>' : `熱鍋在 <b>${esc(nm(h))}</b> 手上`;
+    $('wPrompt').innerHTML = '<small>題目（不能重複）</small>' + p; $('wPrompt').classList.toggle('hidden', online() && !my);
+    $('wGo').textContent = online() ? '答好了，丟給 ' + nm(nextOf(h)) + ' ➜' : '答好了，傳下去 ➜'; $('wGo').classList.toggle('hidden', !my);
+    $('wToss').innerHTML = online() && my ? active().filter(u => u !== h && u !== nextOf(h)).map(u => `<button data-u="${u}">丟給 ${esc(nm(u))}</button>`).join('') : '';
+    $('wToss').querySelectorAll('button').forEach(b => b.onclick = () => wPass(b.dataset.u));
+    $('wNote').classList.toggle('hidden', !(online() && !my)); $('wNote').innerHTML = online() && !my ? `<b style="color:var(--yel);font-size:18px">題目：${esc(p)}</b><br>鍋子隨時會丟到你這邊，先想好答案！` : '';
+  } else {
+    $('wTurn').innerHTML = '💥 ' + who1(s.loser) + ' 燙到了！';
+    $('wPrompt').innerHTML = '<small>下一鍋</small>從 ' + esc(nm(h)) + ' 開始';
+    $('wGo').textContent = '再開一鍋！'; $('wGo').classList.remove('hidden'); $('wToss').innerHTML = ''; $('wNote').classList.add('hidden');
+  }
+};
+$('wGo').onclick = () => {
+  ac(); const s = R.s;
+  if (s.st === 'idle' || s.st === 'boom') { const wrid = newId(); seen[wrid] = performance.now(); SFX.clink(); vib(40); upd({ 's.st': 'run', 's.wrid': wrid, 's.dur': Math.round(rnd(16, 38)), 's.pi': ri(PROMPTS.length) }); return; }
+  if (s.st === 'run') wPass(nextOf(s.holder));
+};
+function wPass(to) {
+  const s = R.s; if (s.st !== 'run' || !mine(s.holder)) return;
+  SFX.tick(); vib(25);
+  let pi; do pi = ri(PROMPTS.length); while (pi === s.pi);
+  upd({ 's.holder': to, 's.pi': pi });
+}
+function wBoom(wrid) {
+  txIf(x => x.g === 'wok' && x.s.st === 'run' && x.s.wrid === wrid, x => Object.assign({ 's.st': 'boom', 's.loser': x.s.holder, 's.holder': nextOf(x.s.holder), turn: nextOf(x.s.holder) },
+    penal([x.s.holder], sober() ? null : pick1(['燙到了，乾啦！', '鍋子燒焦，你喝！', '太慢了，喝！']), 1100)));
+}
+function wBoomFx(here) {
+  sizzle(false); SFX.boom(); vib(here ? [300, 80, 300] : 60);
+  for (let k = 0; k < (here ? 70 : 25); k++) { const a = rnd(0, 7), v = rnd(0.3, 1.2); W.fire.push({ x: 0, y: 0, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 0.4, life: rnd(0.6, 1.3), c: pick1(['#ffd21f', '#ff8a1f', '#ff3b1f', '#fff1a8']) }); }
+  if (here) { document.body.classList.remove('shake'); void document.body.offsetWidth; document.body.classList.add('shake'); }
+  W.food.forEach(f => f.ph = rnd(0, 7));
+}
+function wLoop(now) {
+  if (!W || !R) return;
+  const real = Math.min(0.25, (now - (W.last || now)) / 1000), dt = Math.min(0.05, real); W.last = now;
+  const s = R.s; let heat = 0;
+  if (s.st === 'run') {
+    heat = wHeat(); if (W.has) sizzleVol(heat);
+    if (W.has && Math.random() < dt * (2 + heat * 14)) W.smoke.push({ x: rnd(-0.5, 0.5), y: 0, v: rnd(0.25, 0.5), a: 0.5, r: rnd(0.08, 0.16) });
+    if (W.has && heat > 0.8 && Math.random() < dt * 6) vib(20);
+    if (!amHost() && !W.took && performance.now() - seenAt(s.wrid) > (s.dur + 8) * 1000) { W.took = true; upd({ host: ME }); }   // 房主手機睡著了，自動接手
+  }
+  W.smoke.forEach(q => { q.y -= q.v * dt; q.r += dt * 0.12; q.a -= dt * 0.35; }); W.smoke = W.smoke.filter(q => q.a > 0);
+  W.fire.forEach(f => { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 0.8 * dt; f.life -= dt; }); W.fire = W.fire.filter(f => f.life > 0);
+  wDraw(heat, now / 1000, s.st);
+  W.raf = requestAnimationFrame(wLoop);
+}
+function wDraw(heat, ts, st) {
+  const w = W.w, h = W.h, cx = w * 0.44, cy = h * 0.5, R1 = w * 0.3; wg.clearRect(0, 0, w, h);
+  if (!W.has) {   // 連線時鍋子不在你手上：只剩空爐子
+    for (let k = 0; k < 13; k++) {
+      const x = w / 2 + (k / 12 - 0.5) * R1 * 1.7, by = h * 0.78, fh = R1 * 0.3 * (0.7 + 0.3 * Math.sin(ts * 18 + k * 1.7));
+      const fg = wg.createLinearGradient(0, by, 0, by - fh); fg.addColorStop(0, 'rgba(80,140,255,.9)'); fg.addColorStop(0.3, 'rgba(255,190,40,.9)'); fg.addColorStop(1, 'rgba(255,70,20,0)');
+      wg.fillStyle = fg; wg.beginPath(); wg.moveTo(x - R1 * 0.07, by); wg.quadraticCurveTo(x - R1 * 0.06, by - fh * 0.5, x, by - fh); wg.quadraticCurveTo(x + R1 * 0.06, by - fh * 0.5, x + R1 * 0.07, by); wg.fill();
+    }
+    wg.fillStyle = '#3a3a3a'; rr(w / 2 - R1 * 1.05, h * 0.78, R1 * 2.1, h * 0.08, 6, wg); wg.fill();
+    wg.font = `900 ${Math.round(w * 0.058)}px "Noto Sans TC","Microsoft JhengHei",sans-serif`; wg.textAlign = 'center'; wg.textBaseline = 'middle'; wg.fillStyle = 'rgba(255,243,214,.85)';
+    wg.fillText('鍋子在 ' + nm(R.s.holder) + ' 那邊', w / 2, h * 0.3); wg.fillText('隨時會丟過來！', w / 2, h * 0.47);
+    return;
+  }
+  const sh = st === 'run' ? heat * heat * 6 : 0; wg.save(); wg.translate(rnd(-sh, sh), rnd(-sh, sh));
+  wg.fillStyle = '#4a4a4a'; rr(cx + R1 * 0.9, cy - R1 * 0.07, R1 * 0.3, R1 * 0.14, 4, wg); wg.fill();
+  const wd = wg.createLinearGradient(0, cy - R1 * 0.1, 0, cy + R1 * 0.1); wd.addColorStop(0, '#9a5a2c'); wd.addColorStop(1, '#5a3014');
+  wg.fillStyle = wd; rr(cx + R1 * 1.15, cy - R1 * 0.1, R1 * 0.75, R1 * 0.2, R1 * 0.1, wg); wg.fill();
+  wg.fillStyle = '#141414'; wg.beginPath(); wg.ellipse(cx, cy + R1 * 0.08, R1 * 1.02, R1 * 0.66, 0, 0, 7); wg.fill();
+  const fire = st === 'run' ? 0.55 + heat * 0.9 : 0.35;
+  for (let k = 0; k < 13; k++) {
+    const x = cx + (k / 12 - 0.5) * R1 * 1.7, by = cy + R1 * 0.8 - Math.abs(k / 12 - 0.5) * R1 * 0.45, fh = R1 * 0.42 * fire * (0.7 + 0.3 * Math.sin(ts * 18 + k * 1.7));
+    const fg = wg.createLinearGradient(0, by, 0, by - fh); fg.addColorStop(0, 'rgba(80,140,255,.9)'); fg.addColorStop(0.25, 'rgba(255,190,40,.95)'); fg.addColorStop(1, 'rgba(255,70,20,0)');
+    wg.fillStyle = fg; wg.beginPath(); wg.moveTo(x - R1 * 0.07, by); wg.quadraticCurveTo(x - R1 * 0.06, by - fh * 0.5, x, by - fh); wg.quadraticCurveTo(x + R1 * 0.06, by - fh * 0.5, x + R1 * 0.07, by); wg.fill();
+  }
+  const bg = wg.createRadialGradient(cx - R1 * 0.25, cy - R1 * 0.2, R1 * 0.05, cx, cy, R1);
+  bg.addColorStop(0, `rgb(${85 + heat * 160},${80 - heat * 30},${75 - heat * 50})`); bg.addColorStop(0.7, `rgb(${40 + heat * 110},${38 - heat * 10},${36 - heat * 20})`); bg.addColorStop(1, `rgb(${25 + heat * 60},22,22)`);
+  wg.fillStyle = bg; wg.beginPath(); wg.ellipse(cx, cy, R1, R1 * 0.58, 0, 0, 7); wg.fill();
+  wg.strokeStyle = '#9aa0a6'; wg.lineWidth = 3; wg.stroke();
+  wg.strokeStyle = 'rgba(255,255,255,.25)'; wg.lineWidth = 3; wg.beginPath(); wg.ellipse(cx, cy, R1 * 0.86, R1 * 0.48, 0, 3.6, 4.6); wg.stroke();
+  if (st !== 'boom' || !W.fire.length) W.food.forEach(f => {
+    const jump = st === 'run' ? Math.abs(Math.sin(ts * (4 + heat * 10) + f.ph)) * R1 * (0.05 + heat * 0.35) : Math.abs(Math.sin(ts * 2 + f.ph)) * R1 * 0.02;
+    wg.fillStyle = heat > 0.85 && Math.random() < heat - 0.8 ? '#2a1a10' : f.c; wg.beginPath(); wg.ellipse(cx + f.x * R1, cy + f.y * R1 * 0.55 - jump, f.r * R1, f.r * R1 * 0.6, f.ph, 0, 7); wg.fill();
+  });
+  wg.restore();
+  W.smoke.forEach(q => { wg.fillStyle = `rgba(${200 + heat * 40},${200 - heat * 60},${200 - heat * 80},${Math.max(0, q.a)})`; wg.beginPath(); wg.arc(cx + q.x * R1, cy - R1 * 0.2 + q.y * h, q.r * R1, 0, 7); wg.fill(); });
+  W.fire.forEach(f => { wg.fillStyle = f.c; wg.globalAlpha = Math.min(1, f.life); wg.beginPath(); wg.arc(cx + f.x * R1 * 1.6, cy + f.y * R1 * 1.6, 5 + f.life * 6, 0, 7); wg.fill(); wg.globalAlpha = 1; });
+  if (st === 'boom' && W.fire.length) { wg.fillStyle = 'rgba(255,120,30,.25)'; wg.fillRect(0, 0, w, h); }
+}
+
+// ===================== 玩法：誰最可能（匿名投票）=====================
+const VQ = ['喝醉打給前任', '在熱炒店睡著', '偷偷先去結帳', '第一個喊要續攤', '明天說「我再也不喝了」', '把手機忘在店裡', '跟老闆變成朋友', '點最多菜結果吃不完',
+  '喝兩杯就臉紅', '半夜傳訊息說「我好愛你們」', '遲到還帶宵夜來', '酒量最好卻裝不行', '在 KTV 霸佔麥克風', '突然開始講人生大道理', '偷拍大家的醜照',
+  '搭錯車回家', '最早結婚', '中樂透還請大家吃熱炒', '一喝酒就開始講台語', '說「最後一杯」說了五次', '不小心喝掉別人的酒', '跟隔壁桌聊起來',
+  '隔天什麼都不記得', '哭著唱情歌', '第一個跑廁所', '把蝦殼剝得最乾淨', '幫大家叫車', '說要減肥然後狂點炸物', '拍照一定要修圖', '下次聚會放鴿子'];
+const VOTE_SEC = 20;
+let vT = 0, vRid = null, vLocalOpen = null;
+ENTER.vote = () => { vRid = null; vLocalOpen = null; };
+LEAVE.vote = () => clearTimeout(vT);
+RENDER.vote = () => {
+  const s = R.s; clearTimeout(vT);
+  if (s.st === 'idle') {
+    $('vQ').innerHTML = '<small>誰最可能……</small><div>出一題，大家<br>偷偷投一個人</div>';
+    $('vBody').innerHTML = `<p class="note">${online() ? '每個人在自己手機上投，別人看不到你投誰。' : '一支手機輪流傳，投的時候別人不要偷看。'}<br>最多票的人${sober() ? '認罰' : '喝'}，平手的一起${sober() ? '罰' : '喝'}。${R.reveal ? '<br>（這桌設定：開票後公開誰投誰）' : ''}</p><button class="big red" id="vGo">出題！</button>`;
+    $('vGo').onclick = vStart; return;
+  }
+  $('vQ').innerHTML = `<small>誰最可能……</small><div>${esc(VQ[s.q])}？</div>`;
+  if (s.st === 'vote') {
+    const voters = s.voters, done = voters.filter(u => s.votes && s.votes[u]).length;
+    if (amHost()) {
+      if (done >= voters.length) { vTally(s.vrid); return; }
+      if (online()) { const left = VOTE_SEC * 1000 - (performance.now() - seenAt(s.vrid)); const vrid = s.vrid; vT = setTimeout(() => vTally(vrid), Math.max(0, left)); }
+    } else if (performance.now() - seenAt(s.vrid) > (VOTE_SEC + 8) * 1000) upd({ host: ME });
+    if (online()) {
+      const iv = voters.includes(ME), mv = s.votes && s.votes[ME];
+      const left = Math.max(0, Math.ceil(VOTE_SEC - (performance.now() - seenAt(s.vrid)) / 1000));
+      if (iv && !mv) {
+        if (!$('vBody').querySelector('.vgrid')) {
+          $('vBody').innerHTML = `<div class="vgrid">${voters.filter(u => u !== ME).map(u => `<button data-u="${u}">${esc(nm(u))}</button>`).join('')}</div><div class="vtime"></div>`;
+          $('vBody').querySelectorAll('[data-u]').forEach(b => b.onclick = () => { SFX.ding(); vib(30); upd({ ['s.votes.' + ME]: b.dataset.u }); });
+        }
+        $('vBody').querySelector('.vtime').textContent = `剩 ${left} 秒・已投 ${done}／${voters.length}`;
+      } else $('vBody').innerHTML = `<p class="wait">${mv ? '投好了！' : ''}等其他人投票……（${done}／${voters.length}）</p><div class="vtime">剩 ${left} 秒</div>`;
+      vT = setTimeout(() => R && curG === 'vote' && RENDER.vote(), 1000);
+    } else {
+      const vi = s.vi || 0, u = voters[vi], key = s.vrid + ':' + vi;
+      if (vLocalOpen === key) return;
+      $('vBody').innerHTML = `<p class="note" style="font-size:18px">把手機交給 <b style="color:var(--yel);font-size:28px">${esc(nm(u))}</b><br>其他人不要偷看！（${vi + 1}／${voters.length}）</p><button class="big red" id="vMe">我是 ${esc(nm(u))}，開始投</button>`;
+      $('vMe').onclick = () => {
+        vLocalOpen = key; SFX.tap();
+        $('vBody').innerHTML = `<div class="vgrid">${voters.filter(x => x !== u).map(x => `<button data-u="${x}">${esc(nm(x))}</button>`).join('')}</div>`;
+        $('vBody').querySelectorAll('[data-u]').forEach(z => z.onclick = () => { SFX.ding(); vLocalOpen = null; upd({ ['s.votes.' + u]: z.dataset.u, 's.vi': vi + 1 }); });
+      };
+    }
+    return;
+  }
+  // 開票
+  if (vRid === s.vrid) return;
+  const fresh = seenAt(s.vrid) > 0; vRid = s.vrid;
+  const cnt = {}; Object.values(s.votes || {}).forEach(t => cnt[t] = (cnt[t] || 0) + 1);
+  const arr = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]), mx = Math.max(1, ...Object.values(cnt));
+  $('vBody').innerHTML = `<div class="vres">${arr.length ? arr.map(u => `<div class="vr ${cnt[u] === cnt[arr[0]] ? 'top' : ''}"><span class="nm">${esc(nm(u))}</span><span class="bar"><i data-w="${cnt[u] / mx * 100}"></i></span><span class="c">${cnt[u]} 票</span></div>`).join('') : '<p class="note">沒有人投票……這題算了！</p>'}</div>` +
+    (R.reveal && arr.length ? `<div class="vwho">${Object.entries(s.votes).map(([a, b]) => esc(nm(a)) + ' → ' + esc(nm(b))).join('　')}</div>` : (arr.length ? '<div class="vwho">全匿名：只看得到票數</div>' : '')) +
+    '<button class="big red" id="vNext">下一題</button>';
+  const bars = $('vBody').querySelectorAll('.bar i');
+  if (fresh) { SFX.drumroll(1.0); setTimeout(() => { bars.forEach(i => i.style.width = i.dataset.w + '%'); SFX.ding(); }, 900); } else bars.forEach(i => i.style.width = i.dataset.w + '%');
+  $('vNext').onclick = vStart;
+};
+function vStart() {
+  SFX.tap(); ac(); const s = R.s, recent = (s.recent || []).slice(-20);
+  let q; do q = ri(VQ.length); while (recent.includes(q));
+  const vrid = newId(); seen[vrid] = performance.now();
+  upd({ s: { rid: s.rid, st: 'vote', q, votes: {}, voters: active(), vi: 0, vrid, recent: [...recent, q] } });
+}
+function vTally(vrid) {
+  txIf(x => x.g === 'vote' && x.s.st === 'vote' && x.s.vrid === vrid, x => {
+    const cnt = {}; Object.values(x.s.votes || {}).forEach(t => cnt[t] = (cnt[t] || 0) + 1);
+    const mx = Math.max(0, ...Object.values(cnt)), who = Object.keys(cnt).filter(u => cnt[u] === mx);
+    return Object.assign({ 's.st': 'res' }, mx > 0 ? penal(who, who.length > 1 ? '平手，一起' + (sober() ? '罰！' : '喝！') : '眾望所歸！', 2600) : {});
+  });
+}
+
+// ===================== 玩法：尾牙摸彩 =====================
+const POOLS = {
+  drink: { n: '🍺 喝酒', a: ['喝一口', '乾一杯', '和左邊的人交杯喝', '選一個人陪你喝', '喝半杯', '連喝兩口', '用左手喝一杯', '說一句祝酒詞再乾杯', '跟每個人碰一下杯'] },
+  sober: { n: '🥤 不喝酒', a: ['講一個糗事', '學三種動物叫', '跟服務生說「謝謝老闆」', '做 10 個深蹲', '用台語自我介紹', '喝一大杯水', '模仿老闆喊菜', '用娃娃音說話一輪', '跟每個人擊掌'] },
+  talent: { n: '🎤 才藝', a: ['唱一段副歌', '模仿在場一個人', '跳 10 秒舞', '講一個冷笑話', '用氣音唱生日快樂', '表演吃到超辣的樣子', '學一個明星說話', '表演 30 秒的默劇'] },
+  treat: { n: '💸 請客', a: ['今晚結帳', '請大家一盤菜', '下次聚會你來約', '請大家一人一瓶飲料', '幫大家拍合照', '負責叫車', '請大家吃甜點', '幫大家添飯倒水'] },
+  custom: { n: '✏️ 自訂', a: [] },
+  mix: { n: '🎲 混合', a: [] },
+};
+const TASKS = ['今晚結帳', '去點一盤菜', '唱一首歌', '去拿飲料', '幫大家倒酒', '拍今天的合照'];
+let lB = [];
+function poolItems(k) {
+  if (k === 'custom') return (L.custom || []).filter(Boolean);
+  if (k === 'mix') return [...(sober() ? [] : POOLS.drink.a), ...POOLS.sober.a, ...POOLS.talent.a, ...POOLS.treat.a];
+  if (k === 'drink' && sober()) return POOLS.sober.a;
+  return POOLS[k].a;
+}
+ENTER.lot = () => { lB = []; lotRid = null; if (!$('lTask').value) $('lTask').value = L.lot.task || '今晚結帳'; };
+LEAVE.lot = () => lotStop();
+function lotUI() {
+  const st = L.lot; if (st.pool === 'drink' && sober()) st.pool = 'mix';
+  $('lKind').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === st.kind));
+  $('lKindNote').textContent = { a: '從大家裡面抽出一個人，去做你指定的事。', b: '先選要被罰的人，再從懲罰箱抽他要做什麼。', c: '先抽出一個人，再抽出他的懲罰，兩段開獎最刺激！' }[st.kind];
+  $('lA').classList.toggle('hidden', st.kind !== 'a'); $('lB').classList.toggle('hidden', st.kind !== 'b'); $('lP').classList.toggle('hidden', st.kind === 'a');
+  $('lTaskChips').innerHTML = TASKS.map(t => `<button class="${$('lTask').value === t ? 'on' : ''}">${t}</button>`).join('');
+  $('lTaskChips').querySelectorAll('button').forEach(b => b.onclick = () => { $('lTask').value = b.textContent; L.lot.task = b.textContent; saveL(); SFX.tap(); lotUI(); });
+  lB = lB.filter(u => active().includes(u));
+  $('lWho').innerHTML = active().map(u => `<button data-u="${u}" class="${lB.includes(u) ? 'on' : ''}">${esc(nm(u))}</button>`).join('');
+  $('lWho').querySelectorAll('button').forEach(b => b.onclick = () => { lB = [b.dataset.u]; SFX.tap(); lotUI(); });
+  $('lPool').innerHTML = Object.keys(POOLS).filter(k => !(k === 'drink' && sober())).map(k => `<button data-k="${k}" class="${st.pool === k ? 'on' : ''}">${POOLS[k].n}</button>`).join('');
+  $('lPool').querySelectorAll('button').forEach(b => b.onclick = () => { st.pool = b.dataset.k; saveL(); SFX.tap(); lotUI(); });
+  $('lCustom').classList.toggle('hidden', st.pool !== 'custom'); if (document.activeElement !== $('lCustom')) $('lCustom').value = (L.custom || []).join('\n');
+}
+$('lKind').querySelectorAll('button').forEach(b => b.onclick = () => { L.lot.kind = b.dataset.v; saveL(); SFX.tap(); lotUI(); });
+$('lCustom').oninput = () => { L.custom = $('lCustom').value.split('\n').map(s => s.trim().slice(0, 24)).filter(Boolean).slice(0, 20); saveL(); };
+$('lTask').oninput = () => { L.lot.task = $('lTask').value; saveL(); };
+RENDER.lot = () => {
+  const s = R.s;
+  lotUI();
+  if (s.st === 'draw' && s.lrid && lotRid !== s.lrid) { lotRid = s.lrid; lotPlay(s, seenAt(s.lrid) < 0); }
+  if (s.st !== 'draw' && LF && LF.finished) lotStop();
+};
+$('lGo').onclick = () => {
+  ac(); const st = L.lot, a = active(); $('lErr').textContent = '';
+  let person = null, item = '', task = '';
+  if (st.kind === 'a') { task = $('lTask').value.trim().slice(0, 24) || '今晚結帳'; person = pick1(a); }
+  if (st.kind === 'b') { if (!lB.length) { $('lErr').textContent = '先選誰要被罰'; SFX.wrong(); return; } person = lB[0]; }
+  if (st.kind === 'c') person = pick1(a);
+  if (st.kind !== 'a') { const items = poolItems(st.pool); if (!items.length) { $('lErr').textContent = '自訂的懲罰箱是空的，先打幾條'; SFX.wrong(); return; } item = pick1(items); }
+  const lrid = newId(); seen[lrid] = performance.now();
+  upd({ s: { rid: R.s.rid, st: 'draw', kind: st.kind, person, item, task, names: a, lrid }, ['p.' + person + '.c']: INC(1) });
+};
+// 開獎動畫：摸彩箱（名字球在玻璃滾筒裡滾）→ 中獎球飛出來；籤筒搖一搖 → 抽出懲罰
+const lc = $('lfc'), lg = lc.getContext('2d');
+let LF = null, lotRid = null;
+function lotStop() { if (LF) cancelAnimationFrame(LF.raf); LF = null; $('lfx').classList.add('hidden'); }
+function lotPlay(s, skip) {
+  lotStop();
+  const d = window.devicePixelRatio || 1, W0 = innerWidth, H0 = innerHeight; lc.width = W0 * d; lc.height = H0 * d; lg.setTransform(d, 0, 0, d, 0, 0);
+  const T = s.kind === 'a' ? { b0: 0, b1: 4.6, i0: null, i1: null, end: 6.2 } : s.kind === 'b' ? { b0: null, b1: null, i0: 0.6, i1: 4.4, end: 5.4 } : { b0: 0, b1: 4.6, i0: 6.6, i1: 10.4, end: 11.4 };
+  const cols = ['#ffd21f', '#ff6b3d', '#ff3b5c', '#5ad1ff', '#7dff8a', '#c77dff', '#fff1a8', '#ff9ad5'];
+  const names = s.names && s.names.length ? s.names : active();
+  const balls = names.map((u, i) => ({ u, x: rnd(-0.5, 0.5), y: rnd(-0.5, 0.5), vx: rnd(-1, 1), vy: rnd(-1, 1), c: cols[i % cols.length] }));
+  LF = { s, T, t0: performance.now() - (skip ? 1e6 : 0), skip, raf: 0, balls, conf: [], flags: {}, W: W0, H: H0, finished: false };
+  $('lfx').classList.remove('hidden'); $('lfBan').classList.add('hidden'); $('lfOk').classList.add('hidden');
+  $('lfBig').className = ''; $('lfBig').textContent = '';
+  $('lfT').textContent = s.kind === 'b' ? nm(s.person) + ' 的懲罰是……' : '🧧 尾牙摸彩 🧧';
+  if (!skip) SFX.drumroll(T.b0 !== null ? T.b1 - T.b0 : T.i1 - T.i0);
+  LF.raf = requestAnimationFrame(lotLoop);
+}
+function confetti(n, y = 0.35) { if (LF.skip && LF.conf.length > 40) return; for (let k = 0; k < n; k++) LF.conf.push({ x: LF.W * rnd(0.3, 0.7), y: LF.H * (y + rnd(-0.06, 0.06)), vx: rnd(-650, 650), vy: rnd(-1100, -150), r: rnd(0, 7), vr: rnd(-12, 12), w: rnd(6, 12), h: rnd(10, 18), c: pick1(['#ffd21f', '#f7c948', '#ff3b3b', '#ffffff', '#ff8a1f', '#fff1a8']), life: rnd(2.5, 4.5) }); }
+function lotWin() { const F = LF; if (!F.skip) { SFX.fanfare(); vib(online() && F.s.person === ME ? [300, 80, 300, 80, 500] : [120, 60, 200]); } }
+function lotLoop(now) {
+  if (!LF) return;
+  const F = LF, s = F.s, T = F.T, t = (now - F.t0) / 1000, w = F.W, h = F.H, dt = 1 / 60;
+  lg.clearRect(0, 0, w, h);
+  const bg = lg.createRadialGradient(w / 2, h * 0.42, 10, w / 2, h * 0.42, h * 0.8); bg.addColorStop(0, '#5a0a10'); bg.addColorStop(1, '#0d0203'); lg.fillStyle = bg; lg.fillRect(0, 0, w, h);
+  // 聚光燈＋金色亮點
+  lg.save(); lg.globalCompositeOperation = 'lighter';
+  [[-0.1, 1], [1.1, -1]].forEach(([sx, dir]) => {
+    const a = Math.PI / 2 + dir * (0.35 + 0.25 * Math.sin(t * 1.3 + sx * 3)), len = h * 1.2, spread = 0.16;
+    const gr = lg.createLinearGradient(sx * w, 0, sx * w + Math.cos(a) * len, Math.sin(a) * len); gr.addColorStop(0, 'rgba(255,230,150,.35)'); gr.addColorStop(1, 'rgba(255,230,150,0)');
+    lg.fillStyle = gr; lg.beginPath(); lg.moveTo(sx * w, -10); lg.lineTo(sx * w + Math.cos(a - spread) * len, Math.sin(a - spread) * len); lg.lineTo(sx * w + Math.cos(a + spread) * len, Math.sin(a + spread) * len); lg.fill();
+  });
+  for (let k = 0; k < 30; k++) { const x = (k * 97 % 100) / 100 * w, y = (k * 53 % 100) / 100 * h, a = 0.3 + 0.3 * Math.sin(t * 3 + k); lg.fillStyle = `rgba(255,220,120,${a})`; lg.beginPath(); lg.arc(x, y, 1.5 + (k % 3), 0, 7); lg.fill(); }
+  lg.restore();
+  const cx = w / 2, cy = h * 0.44, Rd = Math.min(w, h) * 0.34;
+  // 第一段：摸彩箱
+  if (T.b0 !== null && (T.i0 === null || t < T.i0)) {
+    const p = Math.min(1, (t - T.b0) / (T.b1 - T.b0)), sp = t < T.b1 ? 0.8 + p * 3.2 : 0;
+    lg.save(); lg.translate(cx, cy);
+    const gl = lg.createRadialGradient(-Rd * 0.3, -Rd * 0.3, Rd * 0.1, 0, 0, Rd); gl.addColorStop(0, 'rgba(255,255,255,.22)'); gl.addColorStop(1, 'rgba(255,255,255,.05)');
+    lg.fillStyle = gl; lg.beginPath(); lg.arc(0, 0, Rd, 0, 7); lg.fill();
+    lg.strokeStyle = '#f7c948'; lg.lineWidth = 8; lg.stroke(); lg.strokeStyle = '#fff3b0'; lg.lineWidth = 2; lg.beginPath(); lg.arc(0, 0, Rd - 6, 0, 7); lg.stroke();
+    lg.rotate(t * sp * 0.6); lg.strokeStyle = 'rgba(247,201,72,.5)'; lg.lineWidth = 3; for (let k = 0; k < 6; k++) { lg.beginPath(); lg.moveTo(0, 0); lg.lineTo(Math.cos(k) * Rd, Math.sin(k) * Rd); lg.stroke(); }
+    lg.restore();
+    const br = Rd * Math.max(0.17, Math.min(0.26, 1.1 / Math.sqrt(F.balls.length + 4)));
+    F.balls.forEach(b => {
+      if (t < T.b1) {
+        b.x += b.vx * dt * sp; b.y += b.vy * dt * sp; b.vy += dt * 0.8;
+        const d0 = Math.hypot(b.x, b.y), lim = 1 - br / Rd; if (d0 > lim) { const nx = b.x / d0, ny = b.y / d0, dot = b.vx * nx + b.vy * ny; b.vx -= 2 * dot * nx; b.vy -= 2 * dot * ny; b.x = nx * lim; b.y = ny * lim; b.vx += rnd(-0.3, 0.3); b.vy -= rnd(0, 0.4); }
+      }
+      if (t >= T.b1 && b.u === s.person) return;
+      lotBall(cx + b.x * Rd, cy + b.y * Rd, br, b.c, nm(b.u), t >= T.b1 ? 0.45 : 1);
+    });
+    if (t >= T.b1) {
+      const q = Math.min(1, (t - T.b1) / 0.6), e = 1 - Math.pow(1 - q, 3), wb = F.balls.find(b => b.u === s.person) || F.balls[0];
+      lotBall(cx + wb.x * Rd * (1 - e), cy + wb.y * Rd * (1 - e) - e * Rd * 0.1, br * (1 + e * 2.2), '#ffd21f', '', 1);
+      if (!F.flags.p) { F.flags.p = 1; lotWin(); confetti(140); $('lfBig').textContent = '恭喜 ' + nm(s.person) + '！'; $('lfBig').className = 'pop'; }
+    }
+  }
+  // 第二段：籤筒
+  if (T.i0 !== null && t >= T.i0) {
+    if (!F.flags.i) { F.flags.i = 1; if (s.kind === 'c') { $('lfBig').textContent = '恭喜 ' + nm(s.person) + '！'; $('lfBig').className = 'up'; $('lfT').textContent = '要做什麼呢……'; if (!F.skip) SFX.drumroll(T.i1 - T.i0); } }
+    const p = Math.min(1, (t - T.i0) / (T.i1 - T.i0)), shake = t < T.i1 ? Math.sin(t * (18 + p * 30)) * (0.06 + p * 0.1) : 0;
+    const bw = Math.min(w * 0.36, 160), bh = bw * 1.35, by = h * 0.62;
+    lg.save(); lg.translate(cx, by); lg.rotate(shake);
+    const rise = t >= T.i1 ? Math.min(1, (t - T.i1) / 0.5) : 0;
+    for (let k = 0; k < 9; k++) { const sx = (k / 8 - 0.5) * bw * 0.7, up = k === 4 ? rise * bh * 0.55 : 0, hh = bh * (0.55 + (k * 37 % 10) / 40); lg.fillStyle = k === 4 && rise > 0 ? '#ffd21f' : '#e8c48a'; rr(sx - 5, -bh * 0.5 - hh * 0.5 - up, 10, hh, 3, lg); lg.fill(); lg.fillStyle = '#c8141e'; rr(sx - 5, -bh * 0.5 - hh * 0.5 - up, 10, 12, 3, lg); lg.fill(); }
+    const cg = lg.createLinearGradient(-bw / 2, 0, bw / 2, 0); cg.addColorStop(0, '#7a0a10'); cg.addColorStop(0.5, '#d5161f'); cg.addColorStop(1, '#7a0a10');
+    lg.fillStyle = cg; rr(-bw / 2, -bh * 0.5, bw, bh, 14, lg); lg.fill();
+    lg.fillStyle = '#f7c948'; rr(-bw / 2, -bh * 0.5, bw, 12, 6, lg); lg.fill(); rr(-bw / 2, bh * 0.5 - 12, bw, 12, 6, lg); lg.fill();
+    lg.font = `900 ${Math.round(bw * 0.34)}px "Noto Sans TC","Microsoft JhengHei",sans-serif`; lg.textAlign = 'center'; lg.textBaseline = 'middle'; lg.fillStyle = '#f7c948'; lg.fillText('籤', 0, 0);
+    lg.restore();
+    if (t < T.i1 && !F.skip && Math.random() < 0.25) SFX.stick();
+    if (t >= T.i1 && !F.flags.ir) { F.flags.ir = 1; lotWin(); confetti(160, 0.55); $('lfBan').innerHTML = `<small>${esc(nm(s.person))} 抽到</small>${esc(s.item)}`; $('lfBan').classList.remove('hidden'); $('lfT').textContent = '🎉 開獎！🎉'; }
+  }
+  if (s.kind === 'a' && t >= T.b1 + 0.8 && !F.flags.ta) { F.flags.ta = 1; $('lfBan').innerHTML = `<small>抽中的人要</small>${esc(s.task)}`; $('lfBan').classList.remove('hidden'); }
+  if (t >= T.end && !F.flags.end) { F.flags.end = 1; F.finished = true; $('lfOk').classList.remove('hidden'); }
+  // 彩帶
+  F.conf.forEach(c => { c.vy += 900 * dt; c.vx *= 0.99; c.x += c.vx * dt; c.y += c.vy * dt * 0.6; c.r += c.vr * dt; c.life -= dt; lg.save(); lg.translate(c.x, c.y); lg.rotate(c.r); lg.fillStyle = c.c; lg.globalAlpha = Math.max(0, Math.min(1, c.life)); lg.fillRect(-c.w / 2, -c.h / 2, c.w, c.h * Math.abs(Math.cos(c.r * 2))); lg.restore(); });
+  F.conf = F.conf.filter(c => c.life > 0 && c.y < h + 40);
+  if (F.finished && Math.random() < 0.08) confetti(6, -0.02);
+  F.raf = requestAnimationFrame(lotLoop);
+}
+function lotBall(x, y, r, c, label, a) {
+  const gr = lg.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r); gr.addColorStop(0, '#fff'); gr.addColorStop(0.25, c); gr.addColorStop(1, shade(c));
+  lg.globalAlpha = a; lg.fillStyle = gr; lg.beginPath(); lg.arc(x, y, r, 0, 7); lg.fill();
+  if (label) { const t = label.length > 4 ? label.slice(0, 4) : label; lg.font = `900 ${Math.round(r * (t.length > 2 ? 0.55 : 0.7))}px "Noto Sans TC","Microsoft JhengHei",sans-serif`; lg.textAlign = 'center'; lg.textBaseline = 'middle'; lg.lineWidth = 4; lg.strokeStyle = 'rgba(255,255,255,.85)'; lg.strokeText(t, x, y); lg.fillStyle = '#2a1209'; lg.fillText(t, x, y); }
+  lg.globalAlpha = 1;
+}
+function shade(c) { const n = parseInt(c.slice(1), 16); return `rgb(${(n >> 16) * 0.45 | 0},${((n >> 8) & 255) * 0.45 | 0},${(n & 255) * 0.45 | 0})`; }
+$('lfOk').onclick = () => { SFX.tap(); lotStop(); if (R && R.g === 'lot' && R.s.st === 'draw') upd({ 's.st': 'setup' }); };
+
+// ===================== 開始 =====================
+document.addEventListener('visibilitychange', () => { if (document.hidden) sizzle(false); else if (R) render(); });
+if (L.age) { showOnly('s-home'); homeUI(); } else showOnly('s-age');
+</script>
+<div class="tmg-privacy" style="font-size:11px;line-height:1.6;opacity:.7;text-align:center;margin:10px auto 0;max-width:520px">本站使用 Google Analytics 統計匿名瀏覽數據，不收集個人身分資料。排行榜只存你自己輸入的名字和成績。</div>
+</body>
+</html>
