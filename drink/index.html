@@ -67,6 +67,38 @@ button:disabled{opacity:.45}
 .tile .badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:14px;padding:4px 10px;border-radius:999px}
 .tile.lot{grid-column:1/3;background:linear-gradient(135deg,#8e0d14,#c8141e 45%,#8e0d14);color:#fff;border:3px solid var(--gold);box-shadow:0 5px 0 #5a070b,0 0 24px rgba(247,201,72,.35)}
 .tile.lot .n{color:var(--gold)}
+.tile.dicet{grid-column:1/3;background:linear-gradient(#fffaf0,#f1e2bd)}
+.tile.dicet.lock{opacity:.6}
+/* 吹牛骰子 */
+.dice{display:flex;gap:8px;justify-content:center;margin:8px 0;flex-wrap:wrap}
+.die{width:54px;height:54px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 -5px 0 #d8c79f,0 4px 10px rgba(0,0,0,.45);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;flex:none}
+.die span{display:block}
+.die i{display:block;width:10px;height:10px;border-radius:50%;background:#2a1209;place-self:center}
+.die.one i{background:#c8141e;width:17px;height:17px}
+.die.hit{box-shadow:inset 0 -5px 0 #d8c79f,0 0 0 4px var(--yel),0 0 18px rgba(255,210,31,.8)}
+.die.dim{opacity:.35}
+.die.sm{width:34px;height:34px;padding:5px;border-radius:8px;box-shadow:inset 0 -3px 0 #d8c79f}
+.die.sm i{width:6px;height:6px}.die.sm.one i{width:10px;height:10px}
+.die.sm.hit{box-shadow:inset 0 -3px 0 #d8c79f,0 0 0 3px var(--yel)}
+.die.roll{animation:droll .14s infinite}
+@keyframes droll{50%{transform:rotate(20deg) translateY(-8px)}}
+.dbid{width:100%;background:rgba(0,0,0,.35);border:2px solid rgba(255,243,214,.25);border-radius:16px;padding:12px;text-align:center;margin-top:6px}
+.dbid .w{font-size:16px;font-weight:800;opacity:.85}
+.dbid .b{display:flex;align-items:center;justify-content:center;gap:12px;font-size:44px;font-weight:900;color:var(--yel);margin-top:4px}
+.zhai{display:inline-block;background:var(--red);color:#fff;font-size:14px;font-weight:900;padding:3px 10px;border-radius:999px;margin-top:6px}
+.dpick{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.dpick button{width:58px;height:58px;border-radius:50%;font-size:32px;font-weight:900;background:var(--cream);color:var(--ink);box-shadow:0 4px 0 #b9a77e}
+.dpick b{font-size:40px;font-weight:900;min-width:110px;text-align:center}
+.dfaces{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dfaces button{background:none;padding:3px;border-radius:12px;border:3px solid transparent}
+.dfaces button.on{border-color:var(--yel)}
+.dfaces button:disabled{opacity:.25}
+.drow{display:flex;align-items:center;gap:8px;margin:6px 0;width:100%}
+.drow .nm{width:26%;font-weight:900;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drow .dice{margin:0;gap:4px;justify-content:flex-start}
+.dres{font-size:30px;font-weight:900;text-align:center;margin:8px 0 2px;color:#fff}
+.dres b{color:var(--yel)}
+.dlog{font-size:14px;opacity:.75;text-align:center;line-height:1.7;margin-top:8px}
 .row2{display:flex;gap:10px;width:100%;margin-top:14px}.row2 .pill{flex:1;text-align:center;padding:13px 6px}
 #warn{position:fixed;left:0;right:0;bottom:0;height:34px;display:flex;align-items:center;justify-content:center;background:#0d0705;color:#ffd9a8;font-size:13px;font-weight:800;letter-spacing:1px;z-index:60;border-top:1px solid #3a1d12}
 .turn{font-size:20px;font-weight:800;margin:4px 0;text-align:center}.turn b{font-size:34px;color:var(--yel);font-weight:900}
@@ -148,6 +180,7 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 .tg{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:900;margin:12px 0;gap:8px}
 .tg .seg{width:64%;margin:0;flex-wrap:wrap;gap:6px}.tg .seg button{font-size:15px;padding:9px 4px;color:var(--ink);border-color:#d8c79f;background:#fff;min-width:28%}
 .tg .seg button.on{background:var(--red);color:#fff;border-color:var(--red)}
+#netb{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:71;background:#1c0f0a;color:var(--yel);border:2px solid var(--yel);font-weight:900;font-size:15px;padding:7px 14px;border-radius:999px;animation:blink 1s infinite}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:70;background:#fff3d6;color:var(--ink);font-weight:900;font-size:16px;padding:10px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:90%;text-align:center}
 #kp{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;
   background:radial-gradient(circle at 50% 45%,#ffd21f 0,#f59b0b 30%,#c8141e 62%,#5a070b 100%)}
@@ -230,6 +263,7 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
   <div class="room" id="mRoom"></div>
   <div class="tiles">
     <button class="tile hot" data-g="wok"><span class="badge">本店招牌</span><div class="i">🔥</div><div class="n">燙手熱鍋</div><div class="d" id="wokD"></div></button>
+    <button class="tile dicet" data-g="dice"><span class="badge">熱炒經典</span><div class="i">🎲</div><div class="n">吹牛骰子</div><div class="d" id="diceD">骰子藏在自己手機裡，喊「開！」抓吹牛</div></button>
     <button class="tile" data-g="spin"><div class="i" id="spinIcon">🍾</div><div class="n">轉瓶子</div><div class="d">指到誰誰喝</div></button>
     <button class="tile" data-g="vote"><span class="badge" style="font-size:12px;padding:3px 8px">新</span><div class="i">🗳️</div><div class="n">誰最可能</div><div class="d">偷偷投票，最多票的喝</div></button>
     <button class="tile" data-g="bomb"><div class="i">💣</div><div class="n">炸彈數字</div><div class="d">猜中密碼的人爆炸</div></button>
@@ -282,6 +316,16 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
   <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🗳️ 誰最可能</div><button class="pill rkb">🍺</button></div>
   <div class="vq" id="vQ"></div>
   <div id="vBody" style="width:100%"></div>
+</div></div>
+
+<div id="s-dice" class="scr hidden"><div class="wrap">
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🎲 吹牛骰子</div><button class="pill rkb">🍺</button></div>
+  <div class="turn" id="dTurn"></div>
+  <div class="dbid" id="dBid"></div>
+  <div class="lab" id="dMineL" style="margin-top:12px">我的骰子（只有你看得到）</div>
+  <div class="dice" id="dMine"></div>
+  <div id="dCtl" style="width:100%"></div>
+  <div class="dlog" id="dLog"></div>
 </div></div>
 
 <div id="s-lot" class="scr hidden"><div class="wrap dk">
@@ -337,6 +381,7 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 <div id="kp" class="hidden"><div class="rays"></div><div class="mug">🍻</div><div class="w" id="kpW">乾啦！</div><div class="who" id="kpWho"></div><div class="you hidden" id="kpYou">就是你！</div><div class="sub" id="kpSub"></div><div class="cont">點一下繼續</div></div>
 <div id="flash"></div>
 <div id="toast" class="hidden"></div>
+<div id="netb" class="hidden">📶 重新連線中…</div>
 <div id="warn">禁止酒駕・未成年請勿飲酒・飲酒過量有害健康</div>
 
 <script>
@@ -491,8 +536,10 @@ function enterOnline(code) {
   CODE = code; L.last = { code, t: Date.now() }; saveL();
   let first = true;
   if (unsub) unsub();
-  unsub = NET.F.onSnapshot(roomRef(code), d => {
-    if (!d.exists()) { toast('房間已經關掉了'); exitRoom(); return; }
+  wake();
+  unsub = NET.F.onSnapshot(roomRef(code), { includeMetadataChanges: true }, d => {
+    netBanner(d.metadata.fromCache);
+    if (!d.exists()) { if (d.metadata.fromCache) return; toast('房間已經關掉了'); exitRoom(); return; }
     R = d.data();
     if (!R.seats.includes(ME)) { toast('你已經離開這桌'); exitRoom(); return; }
     if (first) { first = false; primeSeen(); }
@@ -513,12 +560,34 @@ async function leaveRoom() {
   } catch (e) {}
   L.last = null; saveL(); exitRoom();
 }
-function exitRoom() { if (unsub) { unsub(); unsub = null; } leaveGame(); lotStop(); CODE = null; R = null; showOnly('s-home'); homeUI(); }
+function exitRoom() { if (unsub) { unsub(); unsub = null; } leaveGame(); lotStop(); CODE = null; R = null; netBanner(false); unwake(); showOnly('s-home'); homeUI(); }
+// 2026-11-30 手機切到背景再回來，連線要等很久才接上 → 回來就馬上重連、顯示「重新連線中」、玩的時候螢幕不自動關
+let nbT = 0;
+function netBanner(off) {
+  clearTimeout(nbT);
+  if (off && online()) nbT = setTimeout(() => $('netb').classList.remove('hidden'), 700);
+  else $('netb').classList.add('hidden');
+}
+let WL = null;
+async function wake() { try { if (R && navigator.wakeLock && !document.hidden && !WL) { WL = await navigator.wakeLock.request('screen'); WL.addEventListener('release', () => { WL = null; }); } } catch (e) {} }
+function unwake() { try { WL && WL.release(); } catch (e) {} WL = null; }
+let reconnecting = false;
+async function reconnect() {
+  if (!online() || reconnecting) return; reconnecting = true;
+  $('netb').classList.remove('hidden');
+  try {
+    await NET.F.disableNetwork(NET.db); await NET.F.enableNetwork(NET.db);   // 強迫馬上重新連線，不等瀏覽器慢慢恢復
+    const d = await NET.F.getDocFromServer(roomRef());
+    if (d.exists() && online()) { R = d.data(); render(); }
+    $('netb').classList.add('hidden');
+  } catch (e) { console.warn(e); }
+  reconnecting = false;
+}
 
 // ===================== 畫面切換 =====================
 let curScr = 's-age';
 function showOnly(id) { document.querySelectorAll('.scr').forEach(e => e.classList.toggle('hidden', e.id !== id)); curScr = id; window.scrollTo(0, 0); }
-const SCR = { menu: 's-menu', wok: 's-wok', spin: 's-spin', bomb: 's-bomb', card: 's-card', vote: 's-vote', lot: 's-lot' };
+const SCR = { menu: 's-menu', wok: 's-wok', spin: 's-spin', bomb: 's-bomb', card: 's-card', vote: 's-vote', lot: 's-lot', dice: 's-dice' };
 let curG = null;
 function render() {
   if (!R) return;
@@ -526,6 +595,7 @@ function render() {
   if (curG !== g || curScr !== SCR[g]) { leaveGame(); curG = g; showOnly(SCR[g]); ENTER[g] && ENTER[g](); }
   RENDER[g]();
   kpCheck();
+  if (!WL) wake();
   if (!$('o-rank').classList.contains('hidden')) drawRank();
 }
 function leaveGame() { if (curG && LEAVE[curG]) LEAVE[curG](); curG = null; }
@@ -537,6 +607,7 @@ function primeSeen() {   // 剛加入（或重新連上）時，已經演完的�
   const s = R.s || {};
   ['srid', 'crid', 'lrid'].forEach(k => { if (s[k]) seen[s[k]] = -1e9; });
   if (s.boom && s.boom.id) seen[s.boom.id] = -1e9;
+  if (s.drid) { seen[s.drid] = -1e9; seen[s.drid + 'o'] = -1e9; }
 }
 document.querySelectorAll('.bk').forEach(b => b.onclick = () => { SFX.tap(); upd({ g: 'menu' }); });
 document.querySelectorAll('.rkb').forEach(b => b.onclick = () => { SFX.tap(); openRank(); });
@@ -633,6 +704,8 @@ RENDER.menu = () => {
     : `<div class="ppl">${chips}</div><div class="h" style="margin-top:6px">點名字可以切換離席 🚽・<a href="#" id="mEdit" style="color:var(--yel)">改人數／名字</a></div>`;
   $('mRoom').querySelectorAll('[data-u]').forEach(b => b.onclick = () => { SFX.tap(); toggleAway(b.dataset.u); });
   const me = $('mEdit'); if (me) me.onclick = e => { e.preventDefault(); goSetup(); };
+  document.querySelector('.tile.dicet').classList.toggle('lock', !online());
+  $('diceD').textContent = online() ? '骰子藏在自己手機裡，喊「開！」抓吹牛' : '要「開房間」才能玩（骰子藏在各自的手機裡）';
   $('wokD').textContent = online() ? '鍋子在大家手機之間飛！在誰手上燒焦，誰喝' : '回答完快傳！鍋子在誰手上燒焦，誰喝';
   if (!$('mLeave').dataset.arm) $('mLeave').textContent = online() ? '🚪 離開房間' : '🏠 回首頁';
 };
@@ -651,6 +724,7 @@ function startGame(g) {
   if (g === 'card') Object.assign(s, { open: false, recent: [] });
   if (g === 'vote') Object.assign(s, { st: 'idle', recent: [] });
   if (g === 'lot') Object.assign(s, { st: 'setup' });
+  if (g === 'dice') { if (!online()) { toast('吹牛骰子要「開房間」才能玩：骰子要藏在每個人自己的手機裡'); return; } Object.assign(s, newDice()); }
   upd({ g, s });
 }
 $('mLeave').onclick = () => {
@@ -1179,6 +1253,78 @@ function vTally(vrid) {
   });
 }
 
+// ===================== 玩法：吹牛骰子（只能開房玩）=====================
+// 規則：每人 5 顆；輪流喊「幾個幾」，要比上一個人多，或一樣多但點數更大（1 最大）；
+//   1 是萬用，有人喊過 1 之後這局 1 就不萬用（齋）；第一個人至少喊「人數個」；
+//   喊「開！」→ 大家的骰子一起翻開：數量有到 → 開的人喝；不到 → 喊的人喝；輸的人下一局先喊
+const PIPS = { 1: [5], 2: [3, 7], 3: [3, 5, 7], 4: [1, 3, 7, 9], 5: [1, 3, 5, 7, 9], 6: [1, 3, 4, 6, 7, 9] };
+const dieHTML = (v, cls = '') => `<div class="die ${v === 1 ? 'one' : ''} ${cls}">${Array.from({ length: 9 }, (_, i) => PIPS[v].includes(i + 1) ? '<i></i>' : '<span></span>').join('')}</div>`;
+const fRank = f => f === 1 ? 7 : f;
+function newDice() { const ps = active(), dice = {}; ps.forEach(u => dice[u] = Array.from({ length: 5 }, () => 1 + ri(6))); return { st: 'bid', ps, dice, bids: [], zhai: false, drid: newId() }; }
+const dMin = s => Math.max(2, s.ps.length);
+const dCur = s => s.ps.includes(R.turn) ? R.turn : s.ps[0];
+const dNext = (s, u) => s.ps[(s.ps.indexOf(u) + 1) % s.ps.length];
+function dValid(s, n, f) { const last = s.bids[s.bids.length - 1]; if (n > s.ps.length * 5) return false; if (!last) return n >= dMin(s); return n > last.n || (n === last.n && fRank(f) > fRank(last.f)); }
+function dCount(s, f, zhai) { return s.ps.reduce((a, u) => a + s.dice[u].filter(v => v === f || (!zhai && v === 1 && f !== 1)).length, 0); }
+let dRid = null, dPickKey = null, dPick = { n: 2, f: 2 }, dRolling = 0, dOpenRid = null;
+SFX.dice = () => { for (let k = 0; k < 9; k++) noise(k * 0.07 + rnd(0, 0.03), 0.05, 0.35, 'bandpass', rnd(1800, 3200), 0, 4); noise(0.68, 0.08, 0.5, 'lowpass', 600); };
+ENTER.dice = () => { dRid = null; dPickKey = null; dOpenRid = null; };
+LEAVE.dice = () => clearTimeout(dRolling);
+RENDER.dice = () => {
+  const s = R.s; if (!s.ps) return;
+  const inGame = s.ps.includes(ME), u = dCur(s), last = s.bids[s.bids.length - 1];
+  // 新的一局：搖骰子
+  let rolling = false;
+  if (s.drid !== dRid) { dRid = s.drid; if (seenAt(s.drid) > 0 && inGame) { SFX.dice(); vib([40, 30, 40, 30, 80]); clearTimeout(dRolling); dRolling = setTimeout(() => R && curG === 'dice' && RENDER.dice(), 900); } }
+  rolling = performance.now() - seenAt(s.drid) < 900 && seenAt(s.drid) > 0;
+  // 我的骰子
+  $('dMineL').classList.toggle('hidden', !inGame);
+  if (!inGame) $('dMine').innerHTML = '<p class="note">你這局沒上桌，下一局就能一起玩</p>';
+  else if (rolling) $('dMine').innerHTML = s.dice[ME].map(() => dieHTML(1 + ri(6), 'roll')).join('');
+  else if (s.st === 'open') $('dMine').innerHTML = s.dice[ME].map(v => dieHTML(v, (v === s.res.f || (!s.res.zhai && v === 1)) ? 'hit' : 'dim')).join('');
+  else $('dMine').innerHTML = s.dice[ME].map(v => dieHTML(v)).join('');
+  // 現在喊到哪
+  const zh = s.zhai ? '<div><span class="zhai">齋：有人喊過 1，這局 1 不能當萬用</span></div>' : '';
+  if (s.st === 'bid') {
+    $('dTurn').innerHTML = turnLine(u, '喊');
+    $('dBid').innerHTML = last ? `<div class="w">${esc(nm(last.u))} 喊</div><div class="b">${last.n} 個 ${dieHTML(last.f)}</div>${zh}` : `<div class="w">新的一局，${esc(nm(u))} 先喊</div><div class="b" style="font-size:24px">至少 ${dMin(s)} 個起跳・桌上共 ${s.ps.length * 5} 顆</div><div class="w" style="margin-top:6px">1 是萬用（喊過 1 就不算）</div>`;
+    if (mine(u) && inGame) {
+      const key = s.drid + ':' + s.bids.length;
+      if (dPickKey !== key) { dPickKey = key; dPick = last ? { n: last.f === 1 ? last.n + 1 : last.n, f: last.f === 1 ? 2 : last.f + 1 } : { n: dMin(s), f: 2 }; if (last && !dValid(s, dPick.n, dPick.f)) dPick = { n: last.n + 1, f: last.f }; }
+      dDrawCtl(s);
+    } else $('dCtl').innerHTML = inGame ? `<p class="wait">等 ${esc(nm(u))} 喊……</p>` : '';
+    $('dLog').innerHTML = s.bids.length > 1 ? '剛剛：' + s.bids.slice(-6, -1).map(b => `${esc(nm(b.u))} ${b.n} 個 ${b.f === 1 ? '一' : b.f}`).join('　→　') : '';
+    return;
+  }
+  // 開！
+  const r = s.res, fresh = dOpenRid !== s.drid; dOpenRid = s.drid;
+  $('dTurn').innerHTML = `${who1(r.opener)} 喊「開！」`;
+  $('dBid').innerHTML = `<div class="w">${esc(nm(r.bidder))} 喊的是</div><div class="b">${r.n} 個 ${dieHTML(r.f)}</div>` + (r.zhai ? '<div><span class="zhai">齋</span></div>' : '');
+  $('dCtl').innerHTML = `<div class="dres">一共 <b>${r.cnt}</b> 個！${r.cnt >= r.n ? '真的有' : '吹牛！'}</div><p class="note" style="font-size:24px;font-weight:900;color:var(--yel);opacity:1">${esc(nm(r.loser))} ${sober() ? '認罰' : '喝'}！</p>` +
+    s.ps.map(p => `<div class="drow"><span class="nm">${esc(nm(p))}${p === ME ? '（你）' : ''}</span><div class="dice">${s.dice[p].map(v => dieHTML(v, 'sm ' + ((v === r.f || (!r.zhai && v === 1 && r.f !== 1)) ? 'hit' : 'dim'))).join('')}</div></div>`).join('') +
+    '<button class="big red" id="dAgain">下一局（重新搖）</button>';
+  $('dAgain').onclick = () => { SFX.tap(); upd({ s: Object.assign({ rid: s.rid }, newDice()) }); };
+  $('dLog').innerHTML = '';
+  if (fresh && seenAt(s.drid + 'o') > 0) { SFX.boom(); vib(online() && r.loser === ME ? [300, 80, 300] : 60); }
+};
+function dDrawCtl(s) {
+  const ok = dValid(s, dPick.n, dPick.f), last = s.bids[s.bids.length - 1];
+  $('dCtl').innerHTML = `<div class="dpick"><button id="dM">－</button><b>${dPick.n} 個</b><button id="dP">＋</button></div>
+    <div class="dfaces">${[2, 3, 4, 5, 6, 1].map(f => `<button data-f="${f}" class="${dPick.f === f ? 'on' : ''}">${dieHTML(f, 'sm')}</button>`).join('')}</div>
+    <div class="acts"><button class="big red" id="dBidGo" ${ok ? '' : 'disabled'}>喊 ${dPick.n} 個 ${dPick.f === 1 ? '一' : dPick.f}！</button>${last ? '<button class="big" id="dOpen">開！</button>' : ''}</div>
+    ${ok ? '' : `<p class="note" style="color:#ff8a80;font-weight:900">${last ? '要比上一個人多，或一樣多但點數更大（1 最大）' : '第一個至少要喊 ' + dMin(s) + ' 個'}</p>`}`;
+  $('dM').onclick = () => { if (dPick.n > 1) { dPick.n--; SFX.tap(); dDrawCtl(s); } };
+  $('dP').onclick = () => { if (dPick.n < s.ps.length * 5) { dPick.n++; SFX.tap(); dDrawCtl(s); } };
+  $('dCtl').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { dPick.f = +b.dataset.f; SFX.tap(); dDrawCtl(s); });
+  $('dBidGo').onclick = () => { if (!dValid(s, dPick.n, dPick.f)) return; SFX.tick(); vib(25); upd({ 's.bids': [...s.bids, { u: ME, n: dPick.n, f: dPick.f }], 's.zhai': s.zhai || dPick.f === 1, turn: dNext(s, ME) }); };
+  const o = $('dOpen'); if (o) o.onclick = () => {
+    const cnt = dCount(s, last.f, s.zhai), loser = cnt >= last.n ? ME : last.u;
+    seen[s.drid + 'o'] = performance.now();
+    upd(Object.assign({ 's.st': 'open', 's.res': { cnt, n: last.n, f: last.f, zhai: s.zhai, bidder: last.u, opener: ME, loser }, turn: loser },
+      penal([loser], cnt >= last.n ? '開錯了，喝！' : '吹牛被抓，喝！', 2200)));
+  };
+}
+
 // ===================== 玩法：尾牙摸彩 =====================
 const POOLS = {
   drink: { n: '🍺 喝酒', a: ['喝一口', '乾一杯', '和左邊的人交杯喝', '選一個人陪你喝', '喝半杯', '連喝兩口', '用左手喝一杯', '說一句祝酒詞再乾杯', '跟每個人碰一下杯'] },
@@ -1324,7 +1470,15 @@ function shade(c) { const n = parseInt(c.slice(1), 16); return `rgb(${(n >> 16) 
 $('lfOk').onclick = () => { SFX.tap(); lotStop(); if (R && R.g === 'lot' && R.s.st === 'draw') upd({ 's.st': 'setup' }); };
 
 // ===================== 開始 =====================
-document.addEventListener('visibilitychange', () => { if (document.hidden) sizzle(false); else if (R) render(); });
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { sizzle(false); hiddenAt = Date.now(); return; }
+  if (!R) return;
+  render(); wake();
+  if (online() && Date.now() - hiddenAt > 1500) reconnect();
+});
+window.addEventListener('online', () => { if (online()) reconnect(); });
+window.addEventListener('pageshow', e => { if (e.persisted && online()) reconnect(); });
 if (L.age) { showOnly('s-home'); homeUI(); } else showOnly('s-age');
 </script>
 <div class="tmg-privacy" style="font-size:11px;line-height:1.6;opacity:.7;text-align:center;margin:10px auto 0;max-width:520px">本站使用 Google Analytics 統計匿名瀏覽數據，不收集個人身分資料。排行榜只存你自己輸入的名字和成績。</div>
