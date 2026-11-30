@@ -180,6 +180,11 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 .tg{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:900;margin:12px 0;gap:8px}
 .tg .seg{width:64%;margin:0;flex-wrap:wrap;gap:6px}.tg .seg button{font-size:15px;padding:9px 4px;color:var(--ink);border-color:#d8c79f;background:#fff;min-width:28%}
 .tg .seg button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.hlb{font-size:18px;font-weight:700;line-height:1.65}
+.hlb ol{margin:0;padding-left:1.4em}.hlb li{margin:6px 0}
+.hlb b{color:var(--red)}
+.hlb .ex{background:#f3e5c0;border-radius:12px;padding:10px 12px;margin-top:10px;font-size:16px}
+.top .hlp{padding:10px 12px}
 #netb{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:71;background:#1c0f0a;color:var(--yel);border:2px solid var(--yel);font-weight:900;font-size:15px;padding:7px 14px;border-radius:999px;animation:blink 1s infinite}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:70;background:#fff3d6;color:var(--ink);font-weight:900;font-size:16px;padding:10px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:90%;text-align:center}
 #kp{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;
@@ -370,6 +375,11 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
   <p class="note" id="setNote" style="color:var(--ink);font-size:14px"></p>
   <button class="big cream hidden" id="setHost" style="font-size:18px;padding:12px">👑 我來當房主</button>
   <button class="big red" id="setClose">好了</button>
+</div></div>
+
+<div id="o-help" class="ov hidden"><div class="box">
+  <h2 id="hlT"></h2><div id="hlB" class="hlb"></div>
+  <button class="big red" id="hlOk">懂了，開始！</button>
 </div></div>
 
 <div id="o-pick" class="ov hidden"><div class="box">
@@ -592,7 +602,7 @@ let curG = null;
 function render() {
   if (!R) return;
   const g = SCR[R.g] ? R.g : 'menu';
-  if (curG !== g || curScr !== SCR[g]) { leaveGame(); curG = g; showOnly(SCR[g]); ENTER[g] && ENTER[g](); }
+  if (curG !== g || curScr !== SCR[g]) { leaveGame(); curG = g; showOnly(SCR[g]); ENTER[g] && ENTER[g](); $('o-help').classList.add('hidden'); if (RULES[g] && !(L.helped && L.helped[g])) showHelp(g); }
   RENDER[g]();
   kpCheck();
   if (!WL) wake();
@@ -612,6 +622,25 @@ function primeSeen() {   // 剛加入（或重新連上）時，已經演完的�
 document.querySelectorAll('.bk').forEach(b => b.onclick = () => { SFX.tap(); upd({ g: 'menu' }); });
 document.querySelectorAll('.rkb').forEach(b => b.onclick = () => { SFX.tap(); openRank(); });
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { SFX.tap(); showOnly('s-' + b.dataset.go); if (b.dataset.go === 'home') homeUI(); });
+
+// ===================== 怎麼玩（每個遊戲右上 ❓；第一次進去自動跳出）=====================
+const DRINK = () => sober() ? '認罰（不喝酒模式）' : '喝';
+const RULES = {
+  wok: () => ['🔥 燙手熱鍋', `<ol><li>鍋子在誰手上，誰就要<b>回答題目</b>（例如「說一種海鮮」）。</li><li>答完按按鈕，鍋子${online() ? '<b>飛到下一個人的手機</b>（也可以選丟給特定的人）' : '<b>傳給下一個人</b>'}。</li><li>答不出來、或說了別人講過的，大家可以判他${DRINK()}。</li><li>鍋子越燒越燙，<b>不知道什麼時候會爆</b>，爆的時候在誰手上，誰${DRINK()}！</li></ol><div class="ex">訣竅：輪到你就快答快丟，別讓鍋子停在手上。</div>`],
+  dice: () => ['🎲 吹牛骰子', `<ol><li>每人 <b>5 顆骰子</b>，只有自己看得到。</li><li>輪流猜「<b>全桌加起來</b>有幾個幾」，例如「3 個 5」。</li><li>下一個人要喊<b>更多個</b>，或一樣多但<b>點數更大</b>（1 最大）。</li><li><b>1 是萬用</b>，可以當任何點數；但有人喊過 1 之後，這局 1 就不萬用（叫「齋」）。</li><li>覺得上一個人在吹牛，就按「<b>開！</b>」，大家的骰子一起翻開：<br>　數量有到 → 開的人${DRINK()}<br>　數量不到 → 喊的人${DRINK()}</li></ol><div class="ex">例：3 個人共 15 顆。你手上有兩個 5、一個 1，光你自己就有 3 個 5（1 當 5 用），再加上別人的，喊「4 個 5」通常很安全。</div>`],
+  spin: () => ['🍾 轉瓶子', `<ol><li>按「轉！」或點桌子，${online() ? '所有人的手機會一起轉' : '瓶子開始轉'}。</li><li>瓶口最後<b>指到誰，誰${DRINK()}</b>。</li></ol><div class="ex">設定裡可以把酒瓶換成筷子、炸蝦、湯匙。</div>`],
+  vote: () => ['🗳️ 誰最可能', `<ol><li>按「出題」，出現一題「<b>誰最可能……</b>」。</li><li>${online() ? '每個人在<b>自己手機上偷偷投</b>一個人，限時 20 秒' : '手機<b>輪流傳</b>，每個人偷偷投一個人，別人不要看'}。</li><li>開票後，<b>票最多的人${DRINK()}</b>；平手的一起。</li></ol><div class="ex">設定裡可以選「全匿名」或「公開誰投誰」。</div>`],
+  bomb: () => ['💣 炸彈數字', `<ol><li>系統偷偷選一個 <b>1～100</b> 的密碼。</li><li>輪流猜一個數字，會告訴你<b>太大還是太小</b>，範圍越縮越小。</li><li><b>猜中密碼的人爆炸，${DRINK()}！</b></li></ol><div class="ex">範圍越小，心跳聲越快，越緊張。</div>`],
+  card: () => ['🃏 懲罰卡', `<ol><li>輪到的人<b>點卡片</b>抽一張。</li><li>照卡片上寫的做，例如「左邊的人喝一杯」、「講糗事不講就喝」。</li><li>需要選人的卡，抽卡的人點名字選；做完按按鈕換下一個人。</li></ol>`],
+  lot: () => ['🧧 尾牙摸彩', `<ol><li>先選<b>抽什麼</b>：<br>　🙋 抽人：抽出一個人去做你指定的事（例如結帳）<br>　🎁 抽懲罰：選好一個人，抽他要做什麼<br>　🎊 雙抽：先抽人，再抽懲罰</li><li>選<b>懲罰箱</b>放什麼（喝酒、才藝、請客……也可以自己打）。</li><li>按「開始摸彩」，${online() ? '大家的手機一起開獎' : '華麗開獎'}！</li></ol>`],
+};
+function showHelp(g) {
+  const r = RULES[g]; if (!r) return; const [t, b] = r();
+  $('hlT').textContent = t; $('hlB').innerHTML = b; $('o-help').classList.remove('hidden');
+  L.helped = L.helped || {}; L.helped[g] = 1; saveL();
+}
+$('hlOk').onclick = () => { SFX.tap(); $('o-help').classList.add('hidden'); };
+document.querySelectorAll('.scr .top').forEach(t => { const rk = t.querySelector('.rkb'); if (!rk) return; const b = document.createElement('button'); b.className = 'pill hlp'; b.textContent = '❓'; b.setAttribute('aria-label', '怎麼玩'); b.onclick = () => { SFX.tap(); showHelp(curG); }; t.insertBefore(b, rk); });
 
 // ===================== 乾啦！ =====================
 let kpSeen = null, kpLock = 0, kpT = 0;
