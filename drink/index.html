@@ -236,6 +236,7 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
   <button class="big red" id="hHost">🏮 開房間<small>大家用自己的手機加入，最好玩</small></button>
   <button class="big cream" id="hJoin">🙋 加入房間<small>朋友已經開好房了，輸入房號</small></button>
   <button class="big ghost" id="hLocal">📱 一支手機玩<small>沒網路也能玩，手機傳來傳去</small></button>
+  <div class="tmg-privacy" style="font-size:11px;line-height:1.6;opacity:.7;text-align:center;margin:18px auto 0;max-width:520px">本站使用 Google Analytics 統計匿名瀏覽數據。開房間時，暱稱和遊戲紀錄會存到雲端，請不要用真名。一支手機玩的名字和設定只存在這支手機。</div>
 </div></div>
 
 <div id="s-host" class="scr hidden"><div class="wrap">
@@ -1639,6 +1640,5 @@ window.addEventListener('online', () => { if (online()) reconnect(); });
 window.addEventListener('pageshow', e => { if (e.persisted && online()) reconnect(); });
 showOnly('s-home'); homeUI();
 </script>
-<div class="tmg-privacy" style="font-size:11px;line-height:1.6;opacity:.7;text-align:center;margin:10px auto 0;max-width:520px">本站使用 Google Analytics 統計匿名瀏覽數據，不收集個人身分資料。排行榜只存你自己輸入的名字和成績。</div>
 </body>
 </html>
