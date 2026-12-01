@@ -6,8 +6,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1c0f0a">
-<title>乾啦！下一杯誰喝｜熱炒店喝酒派對遊戲</title>
-<meta name="description" content="聚餐用的喝酒派對遊戲：開房間大家用自己的手機一起玩。燙手熱鍋、轉瓶子、炸彈數字、懲罰卡、誰最可能、尾牙摸彩。">
+<title>乾啦！下一杯誰喝｜聚餐派對小遊戲</title>
+<meta name="description" content="聚餐用的派對小遊戲，喝飲料就能玩：開房間大家用自己的手機一起玩。吹牛骰子、燙手熱鍋、神準讀秒、轉瓶子、炸彈數字、懲罰卡、誰最可能、尾牙摸彩。">
 <style>
 :root{--red:#c8141e;--red2:#8e0d14;--yel:#ffd21f;--cream:#fff3d6;--ink:#2a1209;--bg:#1c0f0a;--gold:#f7c948}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -69,6 +69,23 @@ button:disabled{opacity:.45}
 .tile.lot .n{color:var(--gold)}
 .tile.dicet{grid-column:1/3;background:linear-gradient(#fffaf0,#f1e2bd)}
 .tile.dicet.lock{opacity:.6}
+@media(max-width:350px){.top{gap:4px}.top .t{font-size:18px}.top .pill{padding-left:9px;padding-right:9px;font-size:14px}}
+/* 神準讀秒 */
+.tile.timet{grid-column:1/3;background:linear-gradient(#e8fbff,#bfe9f5);box-shadow:0 5px 0 #6da9ba}
+.tgt{width:100%;background:var(--cream);color:var(--ink);border-radius:18px;padding:12px 10px 14px;text-align:center;box-shadow:0 5px 0 #b9a77e;margin-top:6px}
+.tgt small{display:block;font-size:16px;font-weight:900;color:var(--red);letter-spacing:3px}
+.tgt b{font-size:60px;line-height:1.1;font-variant-numeric:tabular-nums}.tgt b i{font-style:normal;font-size:26px;margin-left:6px}
+.tclk{font-size:74px;font-weight:900;text-align:center;margin:10px 0 4px;color:var(--yel);font-variant-numeric:tabular-nums;line-height:1.1}
+.tclk.hide{color:#fff;animation:blink 1.4s infinite}
+.tbtn{display:block;width:210px;height:210px;border-radius:50%;margin:10px auto 0;font-size:46px;font-weight:900;color:#fff;background:radial-gradient(circle at 40% 30%,#ff5a5a,#c8141e 65%,#8e0d14);box-shadow:0 10px 0 #5a070b,0 14px 26px rgba(0,0,0,.5);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tbtn:active{transform:translateY(6px);box-shadow:0 4px 0 #5a070b}
+.tbtn.go{color:var(--ink);background:radial-gradient(circle at 40% 30%,#fff0a0,#ffd21f 65%,#d9a800);box-shadow:0 10px 0 #a8840b,0 14px 26px rgba(0,0,0,.5)}
+.tlast{width:100%;text-align:center;font-size:19px;font-weight:900;border:2px solid rgba(255,210,31,.5);border-radius:14px;padding:8px 6px;margin-top:10px;line-height:1.5}
+.tlast b{color:var(--yel);font-size:24px}
+.tr{display:flex;align-items:center;gap:8px;width:100%;background:rgba(255,243,214,.1);border-radius:12px;padding:9px 12px;margin-top:8px;font-size:19px;font-weight:900}
+.tr .k{width:34px;flex:none;text-align:center}.tr .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr .v{text-align:right;line-height:1.25;font-variant-numeric:tabular-nums}.tr .v small{display:block;font-size:13px;opacity:.8}
+.tr.god{background:linear-gradient(90deg,#f7c948,#ffe36b);color:var(--ink)}.tr.bad{background:var(--red)}
 /* 吹牛骰子 */
 .dice{display:flex;gap:8px;justify-content:center;margin:8px 0;flex-wrap:wrap}
 .die{width:54px;height:54px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 -5px 0 #d8c79f,0 4px 10px rgba(0,0,0,.45);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:8px;flex:none}
@@ -213,17 +230,8 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 </head>
 <body>
 
-<div id="s-age" class="scr"><div class="wrap">
-  <div class="sign" style="margin-top:30px"><h1>乾啦！</h1><p>下一杯誰喝・熱炒店喝酒遊戲</p></div>
-  <div class="q">你滿 18 歲了嗎？</div>
-  <p class="note">這是喝酒派對遊戲，未滿 18 歲請勿進入。</p>
-  <button class="big" id="ageY">是，我滿 18 歲</button>
-  <button class="big ghost" id="ageN">否</button>
-  <p class="note" id="ageMsg" style="display:none;color:#ff8a80;font-weight:900;font-size:18px">未滿 18 歲不能進入喔，<br>長大再一起來喝！</p>
-</div></div>
-
-<div id="s-home" class="scr hidden"><div class="wrap">
-  <div class="sign" style="margin-top:10px"><h1>乾啦！</h1><p>下一杯誰喝・熱炒店喝酒遊戲</p></div>
+<div id="s-home" class="scr"><div class="wrap">
+  <div class="sign" style="margin-top:10px"><h1>乾啦！</h1><p>下一杯誰喝・聚餐派對遊戲</p></div>
   <button class="big" id="hResume">回到房間</button>
   <button class="big red" id="hHost">🏮 開房間<small>大家用自己的手機加入，最好玩</small></button>
   <button class="big cream" id="hJoin">🙋 加入房間<small>朋友已經開好房了，輸入房號</small></button>
@@ -232,10 +240,10 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 
 <div id="s-host" class="scr hidden"><div class="wrap">
   <div class="top"><button class="pill" data-go="home">← 返回</button><div class="t">🏮 開房間</div><span style="width:70px"></span></div>
-  <div class="lab">你的名字（可以不填）</div>
+  <div class="lab">你的名字（可以不填，請不要用真名）</div>
   <input class="inp" id="hoName" maxlength="10" placeholder="玩家1" style="margin-top:6px">
   <div class="lab">今晚怎麼玩？</div>
-  <div class="seg modeSeg"><button data-m="drink">🍺 喝酒模式</button><button data-m="sober">💧 不喝酒模式</button></div>
+  <div class="seg modeSeg"><button data-m="drink">🥤 飲料模式</button><button data-m="sober">🎭 不喝模式</button></div>
   <p class="note modeNote"></p>
   <div class="err" id="hoErr"></div>
   <button class="big red" id="hoGo">開房！</button>
@@ -245,7 +253,7 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
   <div class="top"><button class="pill" data-go="home">← 返回</button><div class="t">🙋 加入房間</div><span style="width:70px"></span></div>
   <div class="lab">房號（4 個數字）</div>
   <input class="inp code" id="joCode" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="0000" style="margin-top:6px">
-  <div class="lab">你的名字（可以不填）</div>
+  <div class="lab">你的名字（可以不填，請不要用真名）</div>
   <input class="inp" id="joName" maxlength="10" placeholder="不填就叫「玩家 N」" style="margin-top:6px">
   <div class="err" id="joErr"></div>
   <button class="big red" id="joGo">上桌！</button>
@@ -258,9 +266,9 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
   <div class="lab">名字（可以不填，照座位順序）</div>
   <div class="plist" id="plist"></div>
   <div class="lab">今晚怎麼玩？</div>
-  <div class="seg modeSeg"><button data-m="drink">🍺 喝酒模式</button><button data-m="sober">💧 不喝酒模式</button></div>
+  <div class="seg modeSeg"><button data-m="drink">🥤 飲料模式</button><button data-m="sober">🎭 不喝模式</button></div>
   <p class="note modeNote"></p>
-  <button class="big red" id="toMenu">開喝！</button>
+  <button class="big red" id="toMenu">開始玩！</button>
 </div></div>
 
 <div id="s-menu" class="scr hidden"><div class="wrap">
@@ -268,19 +276,26 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
   <div class="room" id="mRoom"></div>
   <div class="tiles">
     <button class="tile hot" data-g="wok"><span class="badge">本店招牌</span><div class="i">🔥</div><div class="n">燙手熱鍋</div><div class="d" id="wokD"></div></button>
-    <button class="tile dicet" data-g="dice"><span class="badge">熱炒經典</span><div class="i">🎲</div><div class="n">吹牛骰子</div><div class="d" id="diceD">骰子藏在自己手機裡，喊「開！」抓吹牛</div></button>
-    <button class="tile" data-g="spin"><div class="i" id="spinIcon">🍾</div><div class="n">轉瓶子</div><div class="d">指到誰誰喝</div></button>
-    <button class="tile" data-g="vote"><span class="badge" style="font-size:12px;padding:3px 8px">新</span><div class="i">🗳️</div><div class="n">誰最可能</div><div class="d">偷偷投票，最多票的喝</div></button>
+    <button class="tile dicet" data-g="dice"><span class="badge">聚餐經典</span><div class="i">🎲</div><div class="n">吹牛骰子</div><div class="d" id="diceD">骰子藏在自己手機裡，喊「開！」抓吹牛</div></button>
+    <button class="tile timet" data-g="time"><span class="badge">新</span><div class="i">⏱️</div><div class="n">神準讀秒</div><div class="d" id="timeD"></div></button>
+    <button class="tile" data-g="spin"><div class="i" id="spinIcon">🔄</div><div class="n">轉瓶子</div><div class="d" id="spinD">指到誰誰喝</div></button>
+    <button class="tile" data-g="vote"><span class="badge" style="font-size:12px;padding:3px 8px">新</span><div class="i">🗳️</div><div class="n">誰最可能</div><div class="d" id="voteD">偷偷投票，最多票的喝</div></button>
     <button class="tile" data-g="bomb"><div class="i">💣</div><div class="n">炸彈數字</div><div class="d">猜中密碼的人爆炸</div></button>
     <button class="tile" data-g="card"><div class="i">🃏</div><div class="n">懲罰卡</div><div class="d">抽到什麼做什麼</div></button>
-    <button class="tile lot" data-g="lot"><div class="i">🧧</div><div class="n">尾牙摸彩</div><div class="d">抽誰結帳、抽懲罰，華麗開獎</div></button>
+    <button class="tile lot" data-g="lot"><div class="i">🧧</div><div class="n">尾牙摸彩</div><div class="d">抽人、抽懲罰，華麗開獎</div></button>
   </div>
-  <div class="row2"><button class="pill" id="mRank">🍺 誰最慘／🚽 離席</button><button class="pill" id="mSet">⚙️ 設定</button></div>
+  <div class="row2"><button class="pill" id="mRank">🥤 誰最慘／🚽 離席</button><button class="pill" id="mSet">⚙️ 設定</button></div>
   <div class="row2"><button class="pill" id="mLeave">🚪 離開</button></div>
 </div></div>
 
+<div id="s-time" class="scr hidden"><div class="wrap">
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">⏱️ 神準讀秒</div><button class="pill rkb">🥤</button></div>
+  <div class="tgt" id="tTgt"></div>
+  <div id="tBody" style="width:100%"></div>
+</div></div>
+
 <div id="s-bomb" class="scr hidden"><div class="wrap">
-  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">💣 炸彈數字</div><button class="pill rkb">🍺</button></div>
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">💣 炸彈數字</div><button class="pill rkb">🥤</button></div>
   <div class="turn" id="bTurn"></div>
   <div class="range" id="bRange"></div>
   <div class="note" id="bMsg" style="min-height:1.6em;font-weight:900;font-size:17px"></div>
@@ -290,7 +305,7 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 </div></div>
 
 <div id="s-card" class="scr hidden"><div class="wrap">
-  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🃏 懲罰卡</div><button class="pill rkb">🍺</button></div>
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🃏 懲罰卡</div><button class="pill rkb">🥤</button></div>
   <div class="turn" id="cTurn"></div>
   <div class="deck"><div class="card" id="card">
     <div class="face back"><div class="lg">乾啦</div><div class="tap" id="cTap">點一下抽卡</div></div>
@@ -301,14 +316,14 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 </div></div>
 
 <div id="s-spin" class="scr hidden"><div class="wrap">
-  <div class="top"><button class="pill bk">☰ 選單</button><div class="t" id="spinTitle">🍾 轉瓶子</div><button class="pill rkb">🍺</button></div>
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t" id="spinTitle">🔄 轉瓶子</div><button class="pill rkb">🥤</button></div>
   <canvas id="tbl"></canvas>
   <div class="hint" id="sHint">點桌子開始轉</div>
   <button class="big red" id="sGo">轉！</button>
 </div></div>
 
 <div id="s-wok" class="scr hidden"><div class="wrap">
-  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🔥 燙手熱鍋</div><button class="pill rkb">🍺</button></div>
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🔥 燙手熱鍋</div><button class="pill rkb">🥤</button></div>
   <div class="turn" id="wTurn"></div>
   <canvas id="wokc"></canvas>
   <div class="prompt" id="wPrompt"></div>
@@ -318,13 +333,13 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 </div></div>
 
 <div id="s-vote" class="scr hidden"><div class="wrap">
-  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🗳️ 誰最可能</div><button class="pill rkb">🍺</button></div>
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🗳️ 誰最可能</div><button class="pill rkb">🥤</button></div>
   <div class="vq" id="vQ"></div>
   <div id="vBody" style="width:100%"></div>
 </div></div>
 
 <div id="s-dice" class="scr hidden"><div class="wrap">
-  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🎲 吹牛骰子</div><button class="pill rkb">🍺</button></div>
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🎲 吹牛骰子</div><button class="pill rkb">🥤</button></div>
   <div class="turn" id="dTurn"></div>
   <div class="dbid" id="dBid"></div>
   <div class="lab" id="dMineL" style="margin-top:12px">我的骰子（只有你看得到）</div>
@@ -334,7 +349,7 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 </div></div>
 
 <div id="s-lot" class="scr hidden"><div class="wrap dk">
-  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🧧 尾牙摸彩</div><button class="pill rkb">🍺</button></div>
+  <div class="top"><button class="pill bk">☰ 選單</button><div class="t">🧧 尾牙摸彩</div><button class="pill rkb">🥤</button></div>
   <div class="lab" style="margin-top:4px">抽什麼？</div>
   <div class="seg" id="lKind"><button data-v="a">🙋 抽人</button><button data-v="b">🎁 抽懲罰</button><button data-v="c">🎊 雙抽</button></div>
   <p class="note" id="lKindNote"></p>
@@ -359,9 +374,9 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 <div id="lfx" class="hidden"><canvas id="lfc"></canvas><div id="lfT"></div><div id="lfBig"></div><div id="lfBan" class="hidden"></div><button class="big hidden" id="lfOk">好！</button></div>
 
 <div id="o-rank" class="ov hidden"><div class="box">
-  <h2>🍺 今晚誰最慘</h2><div id="rkList"></div>
+  <h2>🥤 今晚誰最慘</h2><div id="rkList"></div>
   <p class="note" style="color:var(--ink);font-size:14px">去廁所、出去講電話就按 🚽，遊戲會先跳過他</p>
-  <button class="big red" id="rkClose">繼續喝</button>
+  <button class="big red" id="rkClose">繼續玩</button>
   <button class="big ghost" id="rkReset" style="color:var(--ink);border-color:#d8c79f;font-size:18px;padding:12px">次數全部歸零</button>
 </div></div>
 
@@ -369,8 +384,8 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
   <h2>⚙️ 設定</h2>
   <div class="tg">音效<div class="seg" data-k="snd"><button data-v="1">開</button><button data-v="0">關</button></div></div>
   <div class="tg">震動<div class="seg" data-k="vib"><button data-v="1">開</button><button data-v="0">關</button></div></div>
-  <div class="tg">模式<div class="seg" data-k="mode"><button data-v="drink">喝酒</button><button data-v="sober">不喝酒</button></div></div>
-  <div class="tg">轉盤<div class="seg" data-k="ptr"><button data-v="bottle">酒瓶</button><button data-v="chop">筷子</button><button data-v="shrimp">炸蝦</button><button data-v="spoon">湯匙</button><button data-v="gun">左輪</button></div></div>
+  <div class="tg">模式<div class="seg" data-k="mode"><button data-v="drink">飲料</button><button data-v="sober">不喝</button></div></div>
+  <div class="tg">轉盤<div class="seg" data-k="ptr"><button data-v="bottle">果汁瓶</button><button data-v="chop">筷子</button><button data-v="shrimp">炸蝦</button><button data-v="spoon">湯匙</button></div></div>
   <div class="tg">投票<div class="seg" data-k="reveal"><button data-v="0">全匿名</button><button data-v="1">公開誰投誰</button></div></div>
   <p class="note" id="setNote" style="color:var(--ink);font-size:14px"></p>
   <button class="big cream hidden" id="setHost" style="font-size:18px;padding:12px">👑 我來當房主</button>
@@ -388,18 +403,18 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
   <button class="big red" id="pkOk">就是他們！</button>
 </div></div>
 
-<div id="kp" class="hidden"><div class="rays"></div><div class="mug">🍻</div><div class="w" id="kpW">乾啦！</div><div class="who" id="kpWho"></div><div class="you hidden" id="kpYou">就是你！</div><div class="sub" id="kpSub"></div><div class="cont">點一下繼續</div></div>
+<div id="kp" class="hidden"><div class="rays"></div><div class="mug">🥤</div><div class="w" id="kpW">乾啦！</div><div class="who" id="kpWho"></div><div class="you hidden" id="kpYou">就是你！</div><div class="sub" id="kpSub"></div><div class="cont">點一下繼續</div></div>
 <div id="flash"></div>
 <div id="toast" class="hidden"></div>
 <div id="netb" class="hidden">📶 重新連線中…</div>
-<div id="warn">禁止酒駕・未成年請勿飲酒・飲酒過量有害健康</div>
+<div id="warn">請準備喜歡的飲料，不建議喝酒・每次一小口就好</div>
 
 <script>
 // ===================== 基本 =====================
 const FB = { apiKey: 'AIzaSyBOrba0wYsPUa366cQhirN3_IQcOgPpYFI', authDomain: 'talkmakesgames-5cc95.firebaseapp.com', projectId: 'talkmakesgames-5cc95', appId: '1:755157409151:web:3e3ebed5c6a055d986ce4a' };
 const LK = 'drink-v2', ROOM_LIFE = 6 * 3600e3, MAXP = 10;
 const TESTTAB = /[?&]tab=/.test(location.search);   // 測試用：同一台電腦開多個分頁當不同玩家
-let L = { snd: true, vib: true, age: false, name: '', last: null, local: null, custom: [], lot: { kind: 'c', pool: 'mix', task: '' }, mode: 'drink', count: 4, names: [] };
+let L = { snd: true, vib: true, name: '', last: null, local: null, custom: [], lot: { kind: 'c', pool: 'mix', task: '' }, mode: 'drink', count: 4, names: [] };
 try { const o = JSON.parse(localStorage.getItem(LK)); if (o && typeof o === 'object') L = Object.assign(L, o); } catch (e) {}
 if (TESTTAB) L.last = null;
 function saveL() { if (TESTTAB) return; try { localStorage.setItem(LK, JSON.stringify(L)); } catch (e) {} }
@@ -411,7 +426,7 @@ const pick1 = a => a[ri(a.length)];
 const newId = () => Math.random().toString(36).slice(2, 9);
 const clone = v => v === undefined ? null : JSON.parse(JSON.stringify(v));
 function toast(t, ms = 2600) { const e = $('toast'); e.textContent = t; e.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.add('hidden'), ms); }
-const SOBER_P = ['喝一大口水', '做 5 個深蹲', '回答一個真心話', '用台語大聲說「我認輸」', '學一種動物叫', '唱一句歌', '做 10 下開合跳'];
+const SOBER_P = ['比一個最帥的姿勢', '做 5 個深蹲', '回答一個真心話', '用台語大聲說「我認輸」', '學一種動物叫', '唱一句歌', '做 10 下開合跳'];
 
 // ===================== 聲音（全部即時合成）=====================
 let AC = null, NB = null;
@@ -476,7 +491,7 @@ function nextOf(u, k = 1) {
 }
 const sober = () => R && R.mode === 'sober';
 const INC = n => ({ __inc: n });
-function defaultSub() { return sober() ? pick1(SOBER_P) : pick1(['一杯乾掉！', '杯底不可飼金魚！', '喝啦！', '來，乾杯！']); }
+function defaultSub() { return sober() ? pick1(SOBER_P) : pick1(['喝一小口！', '拿起飲料，喝一口！', '換你喝一口！', '來，喝一口！']); }
 function penal(who, sub, delay = 0) {   // 「罰這些人」：被罰次數＋1，所有手機跳出乾啦畫面
   who = [...new Set(who)].filter(Boolean);
   const p = { kp: { id: newId(), who, sub: sub || defaultSub(), delay } };
@@ -595,9 +610,9 @@ async function reconnect() {
 }
 
 // ===================== 畫面切換 =====================
-let curScr = 's-age';
+let curScr = 's-home';
 function showOnly(id) { document.querySelectorAll('.scr').forEach(e => e.classList.toggle('hidden', e.id !== id)); curScr = id; window.scrollTo(0, 0); }
-const SCR = { menu: 's-menu', wok: 's-wok', spin: 's-spin', bomb: 's-bomb', card: 's-card', vote: 's-vote', lot: 's-lot', dice: 's-dice' };
+const SCR = { menu: 's-menu', wok: 's-wok', spin: 's-spin', bomb: 's-bomb', card: 's-card', vote: 's-vote', lot: 's-lot', dice: 's-dice', time: 's-time' };
 let curG = null;
 function render() {
   if (!R) return;
@@ -617,6 +632,7 @@ function primeSeen() {   // 剛加入（或重新連上）時，已經演完的�
   const s = R.s || {};
   ['srid', 'crid', 'lrid'].forEach(k => { if (s[k]) seen[s[k]] = -1e9; });
   if (s.boom && s.boom.id) seen[s.boom.id] = -1e9;
+  if (s.trid && s.st === 'res') seen[s.trid + 'r'] = -1e9;
   if (s.drid) { seen[s.drid] = -1e9; seen[s.drid + 'o'] = -1e9; }
 }
 document.querySelectorAll('.bk').forEach(b => b.onclick = () => { SFX.tap(); upd({ g: 'menu' }); });
@@ -624,15 +640,16 @@ document.querySelectorAll('.rkb').forEach(b => b.onclick = () => { SFX.tap(); op
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { SFX.tap(); showOnly('s-' + b.dataset.go); if (b.dataset.go === 'home') homeUI(); });
 
 // ===================== 怎麼玩（每個遊戲右上 ❓；第一次進去自動跳出）=====================
-const DRINK = () => sober() ? '認罰（不喝酒模式）' : '喝';
+const DRINK = () => sober() ? '認罰' : '喝';
 const RULES = {
   wok: () => ['🔥 燙手熱鍋', `<ol><li>鍋子在誰手上，誰就要<b>回答題目</b>（例如「說一種海鮮」）。</li><li>答完按按鈕，鍋子${online() ? '<b>飛到下一個人的手機</b>（也可以選丟給特定的人）' : '<b>傳給下一個人</b>'}。</li><li>答不出來、或說了別人講過的，大家可以判他${DRINK()}。</li><li>鍋子越燒越燙，<b>不知道什麼時候會爆</b>，爆的時候在誰手上，誰${DRINK()}！</li></ol><div class="ex">訣竅：輪到你就快答快丟，別讓鍋子停在手上。</div>`],
   dice: () => ['🎲 吹牛骰子', `<ol><li>每人 <b>5 顆骰子</b>，只有自己看得到。</li><li>輪流猜「<b>全桌加起來</b>有幾個幾」，例如「3 個 5」。</li><li>下一個人要喊<b>更多個</b>，或一樣多但<b>點數更大</b>（1 最大）。</li><li><b>1 是萬用</b>，可以當任何點數；但有人喊過 1 之後，這局 1 就不萬用（叫「齋」）。</li><li>覺得上一個人在吹牛，就按「<b>開！</b>」，大家的骰子一起翻開：<br>　數量有到 → 開的人${DRINK()}<br>　數量不到 → 喊的人${DRINK()}</li></ol><div class="ex">例：3 個人共 15 顆。你手上有兩個 5、一個 1，光你自己就有 3 個 5（1 當 5 用），再加上別人的，喊「4 個 5」通常很安全。</div>`],
-  spin: () => ['🍾 轉瓶子', `<ol><li>按「轉！」或點桌子，${online() ? '所有人的手機會一起轉' : '瓶子開始轉'}。</li><li>瓶口最後<b>指到誰，誰${DRINK()}</b>。</li></ol><div class="ex">設定裡可以把酒瓶換成筷子、炸蝦、湯匙。</div>`],
+  spin: () => ['🔄 轉瓶子', `<ol><li>按「轉！」或點桌子，${online() ? '所有人的手機會一起轉' : '瓶子開始轉'}。</li><li>瓶口最後<b>指到誰，誰${DRINK()}</b>。</li></ol><div class="ex">設定裡可以把果汁瓶換成筷子、炸蝦、湯匙。</div>`],
+  time: () => ['⏱️ 神準讀秒', `<ol><li>每一輪會出一個<b>隨機秒數</b>，例如「7.36 秒」，大家挑戰一樣的秒數。</li><li>${online() ? '輪到的人用<b>自己的手機</b>' : '手機<b>輪流傳</b>，輪到的人'}按「開始」，只看得到<b>第 1 秒</b>，後面要自己在心裡數。</li><li>覺得時間到了就按「<b>停！</b>」。</li><li>全部按完後，<b>差最多的人${DRINK()}</b>；差一樣多就一起。</li><li><b>差 0.05 秒以內＝神準！</b>可以指定一個人${sober() ? '做動作' : '喝一口'}。如果全部都神準，就都不用罰。</li></ol><div class="ex">旁邊的人可以亂數數來搗亂，但不能碰手機！超過目標 2 倍會自動停止。每一輪會換人先開始。</div>`],
   vote: () => ['🗳️ 誰最可能', `<ol><li>按「出題」，出現一題「<b>誰最可能……</b>」。</li><li>${online() ? '每個人在<b>自己手機上偷偷投</b>一個人，限時 20 秒' : '手機<b>輪流傳</b>，每個人偷偷投一個人，別人不要看'}。</li><li>開票後，<b>票最多的人${DRINK()}</b>；平手的一起。</li></ol><div class="ex">設定裡可以選「全匿名」或「公開誰投誰」。</div>`],
   bomb: () => ['💣 炸彈數字', `<ol><li>系統偷偷選一個 <b>1～100</b> 的密碼。</li><li>輪流猜一個數字，會告訴你<b>太大還是太小</b>，範圍越縮越小。</li><li><b>猜中密碼的人爆炸，${DRINK()}！</b></li></ol><div class="ex">範圍越小，心跳聲越快，越緊張。</div>`],
-  card: () => ['🃏 懲罰卡', `<ol><li>輪到的人<b>點卡片</b>抽一張。</li><li>照卡片上寫的做，例如「左邊的人喝一杯」、「講糗事不講就喝」。</li><li>需要選人的卡，抽卡的人點名字選；做完按按鈕換下一個人。</li></ol>`],
-  lot: () => ['🧧 尾牙摸彩', `<ol><li>先選<b>抽什麼</b>：<br>　🙋 抽人：抽出一個人去做你指定的事（例如結帳）<br>　🎁 抽懲罰：選好一個人，抽他要做什麼<br>　🎊 雙抽：先抽人，再抽懲罰</li><li>選<b>懲罰箱</b>放什麼（喝酒、才藝、請客……也可以自己打）。</li><li>按「開始摸彩」，${online() ? '大家的手機一起開獎' : '華麗開獎'}！</li></ol>`],
+  card: () => ['🃏 懲罰卡', `<ol><li>輪到的人<b>點卡片</b>抽一張。</li><li>照卡片上寫的做，例如${sober() ? '「左邊的人學一種動物叫」、「講糗事，不講就做 10 個深蹲」' : '「左邊的人喝一口」、「講糗事，不講就喝兩口」'}。</li><li>需要選人的卡，抽卡的人點名字選；做完按按鈕換下一個人。</li></ol>`],
+  lot: () => ['🧧 尾牙摸彩', `<ol><li>先選<b>抽什麼</b>：<br>　🙋 抽人：抽出一個人去做你指定的事（例如結帳）<br>　🎁 抽懲罰：選好一個人，抽他要做什麼<br>　🎊 雙抽：先抽人，再抽懲罰</li><li>選<b>懲罰箱</b>放什麼（${sober() ? '動作挑戰' : '喝飲料'}、才藝、請客……也可以自己打）。</li><li>按「開始摸彩」，${online() ? '大家的手機一起開獎' : '華麗開獎'}！</li></ol>`],
 };
 function showHelp(g) {
   const r = RULES[g]; if (!r) return; const [t, b] = r();
@@ -661,9 +678,7 @@ function showKp(k) {
 }
 $('kp').onclick = () => { if (Date.now() < kpLock) return; $('kp').classList.add('hidden'); SFX.tap(); };
 
-// ===================== 年齡／首頁 =====================
-$('ageY').onclick = () => { ac(); SFX.clink(); L.age = true; saveL(); showOnly('s-home'); homeUI(); };
-$('ageN').onclick = () => { $('ageMsg').style.display = 'block'; };
+// ===================== 首頁 =====================
 function homeUI() {
   const ok = L.last && Date.now() - L.last.t < ROOM_LIFE;
   $('hResume').classList.toggle('hidden', !ok);
@@ -678,7 +693,7 @@ $('hResume').onclick = async () => {
 let setupMode = 'drink';
 function syncModeSeg() {
   document.querySelectorAll('.modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === setupMode));
-  document.querySelectorAll('.modeNote').forEach(e => e.textContent = setupMode === 'sober' ? '懲罰改成喝水、做動作或真心話，不喝酒的人也能玩。' : '輸的人喝。量力而為，喝不下可以換喝水。');
+  document.querySelectorAll('.modeNote').forEach(e => e.textContent = setupMode === 'sober' ? '懲罰改成做動作、表演或真心話，不用喝東西。不想做可以跳過。' : '輸的人喝一小口飲料。不想喝或不想做，都可以跳過。');
 }
 document.querySelectorAll('.modeSeg button').forEach(b => b.onclick = () => { setupMode = b.dataset.m; L.mode = setupMode; saveL(); syncModeSeg(); SFX.tap(); });
 $('hHost').onclick = () => { SFX.tap(); setupMode = L.mode; syncModeSeg(); $('hoName').value = L.name || ''; $('hoErr').textContent = ''; showOnly('s-host'); };
@@ -725,8 +740,8 @@ $('toMenu').onclick = () => {
 
 // ===================== 選單 =====================
 RENDER.menu = () => {
-  $('menuSub').textContent = active().length + ' 人在桌上・' + (sober() ? '不喝酒模式' : '喝酒模式');
-  $('spinIcon').textContent = PTR_ICON[R.ptr] || '🍾';
+  $('menuSub').textContent = active().length + ' 人在桌上・' + (sober() ? '不喝模式' : '飲料模式');
+  $('spinIcon').textContent = PTR_ICON[R.ptr] || '🔄';
   const chips = R.seats.map(u => `<button data-u="${u}" class="${R.p[u].away ? 'away' : ''} ${online() && u === ME ? 'me' : ''}">${R.p[u].away ? '🚽 ' : ''}${R.host === u && online() ? '👑 ' : ''}${esc(nm(u))}</button>`).join('');
   $('mRoom').innerHTML = online()
     ? `<div class="h">房號（叫朋友按「加入房間」輸入）</div><div class="c">${esc(CODE)}</div><div class="ppl">${chips}</div><div class="h" style="margin-top:6px">${R.seats.length}／${MAXP} 人・點名字可以切換離席 🚽</div>`
@@ -735,7 +750,10 @@ RENDER.menu = () => {
   const me = $('mEdit'); if (me) me.onclick = e => { e.preventDefault(); goSetup(); };
   document.querySelector('.tile.dicet').classList.toggle('lock', !online());
   $('diceD').textContent = online() ? '骰子藏在自己手機裡，喊「開！」抓吹牛' : '要「開房間」才能玩（骰子藏在各自的手機裡）';
-  $('wokD').textContent = online() ? '鍋子在大家手機之間飛！在誰手上燒焦，誰喝' : '回答完快傳！鍋子在誰手上燒焦，誰喝';
+  const dk = sober() ? '認罰' : '喝';
+  $('wokD').textContent = (online() ? '鍋子在大家手機之間飛！在誰手上燒焦，誰' : '回答完快傳！鍋子在誰手上燒焦，誰') + dk;
+  $('spinD').textContent = '指到誰誰' + dk; $('voteD').textContent = '偷偷投票，最多票的' + dk;
+  $('timeD').textContent = '7.36 秒？憑感覺按停，差最多的' + dk;
   if (!$('mLeave').dataset.arm) $('mLeave').textContent = online() ? '🚪 離開房間' : '🏠 回首頁';
 };
 function toggleAway(u) {
@@ -753,6 +771,7 @@ function startGame(g) {
   if (g === 'card') Object.assign(s, { open: false, recent: [] });
   if (g === 'vote') Object.assign(s, { st: 'idle', recent: [] });
   if (g === 'lot') Object.assign(s, { st: 'setup' });
+  if (g === 'time') Object.assign(s, { st: 'idle' });
   if (g === 'dice') { if (!online()) { toast('吹牛骰子要「開房間」才能玩：骰子要藏在每個人自己的手機裡'); return; } Object.assign(s, newDice()); }
   upd({ g, s });
 }
@@ -779,7 +798,7 @@ $('mRank').onclick = () => { SFX.tap(); openRank(); };
 // ===================== 設定 =====================
 function syncSet() {
   if (!R) return;
-  const val = { snd: L.snd ? '1' : '0', vib: L.vib ? '1' : '0', mode: R.mode, ptr: R.ptr, reveal: R.reveal ? '1' : '0' };
+  const val = { snd: L.snd ? '1' : '0', vib: L.vib ? '1' : '0', mode: R.mode, ptr: PTR_DRAW[R.ptr] ? R.ptr : 'bottle', reveal: R.reveal ? '1' : '0' };
   document.querySelectorAll('#o-set .seg').forEach(sg => sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === val[sg.dataset.k])));
   $('setNote').textContent = online() ? '音效、震動只改你這支手機；其他設定整桌一起改。' + (R.host === ME ? '你是房主 👑' : '') : '';
   $('setHost').classList.toggle('hidden', !online() || R.host === ME);
@@ -811,6 +830,125 @@ $('pkOk').onclick = () => {
 };
 const who1 = u => online() && u === ME ? '<b>你</b>' : `<b>${esc(nm(u))}</b>`;
 const turnLine = (u, verb) => `輪到 ${who1(u)} ${verb}`;
+
+// ===================== 玩法：神準讀秒 =====================
+// s：st idle／play／res、tgt 目標（百分之一秒）、order 順序、got {誰: 按停的時間}、run 誰正在數、last 剛按完的人、used 用過「神準指定」的人
+// 時間在按的人自己的手機上算，所以不受網路影響；離席或離開的人會跳過
+const T_GOD = 5, T_SHOW = 1000, T_OVER = -1;      // 差 5 個百分之一秒以內算神準；只顯示第 1 秒；-1＝超過 2 倍自動停止
+const tSec = v => (v / 100).toFixed(2);
+const tDiff = (s, u) => s.got[u] === T_OVER ? Infinity : Math.abs(s.got[u] - s.tgt);
+const tWait = (x = R) => x.s.order.filter(u => !(u in (x.s.got || {})) && x.seats.includes(u) && x.p[u] && !x.p[u].away);      // 還沒按的人
+const tNow = ts => { const n = performance.now(); return ts > 0 && Math.abs(n - ts) < 1000 ? ts : n; };      // 用真正按下去的時間；手機給的時間怪怪的就用現在
+let TM = null, tRaf = 0, tOver = 0, tEnd = 0, tKey = '';
+function tStopClock() { cancelAnimationFrame(tRaf); clearTimeout(tOver); TM = null; }
+ENTER.time = () => { tKey = ''; };
+LEAVE.time = () => { tStopClock(); clearTimeout(tEnd); tKey = ''; };
+function tTarget(n, old) {      // 6 人以下 3.01～9.99 秒，7 人以上 3.01～6.99 秒；最後一位不會是 0
+  const [a, b] = n <= 6 ? [300, 999] : [300, 699]; let t;
+  do t = a + ri(b - a + 1); while (t % 10 === 0 || t === old);
+  return t;
+}
+function tStart() {
+  SFX.ding(); ac(); const a = active(); if (a.length < 2) { toast('至少要 2 個人在桌上'); return; }
+  const i = a.indexOf(curU()), order = [...a.slice(i), ...a.slice(0, i)];
+  const old = R.s.trid, st = R.s.st, next = { turn: order[0], s: { rid: R.s.rid, st: 'play', trid: newId(), tgt: tTarget(order.length, R.s.tgt), order, got: {}, run: null, last: null, used: {} } };
+  if (st === 'play') return;
+  txIf(x => x.g === 'time' && x.s.st === st && x.s.trid === old, () => next);      // 兩支手機同時按，只算第一個
+}
+function tBegin(u, ts) {
+  if (TM || tWait()[0] !== u || !mine(u)) return;
+  SFX.tick(); vib(30);
+  const s = R.s; TM = { u, trid: s.trid, tgt: s.tgt, t0: ts };
+  $('tBody').innerHTML = `<div class="turn">${who1(u)} 數秒中</div><div class="tclk" id="tClk">0.00</div><button class="tbtn" id="tStop">停！</button>`;
+  $('tStop').onpointerdown = e => { e.preventDefault(); tHalt(tNow(e.timeStamp)); };
+  const tick = () => {
+    if (!TM || !$('tClk')) return; const t = performance.now() - TM.t0, c = $('tClk');
+    if (t < T_SHOW) { c.textContent = (Math.max(0, t) / 1000).toFixed(2); tRaf = requestAnimationFrame(tick); }
+    else { c.textContent = '?.??'; c.classList.add('hide'); }
+  };
+  tRaf = requestAnimationFrame(tick);
+  clearTimeout(tOver); tOver = setTimeout(() => tHalt(null), Math.max(0, TM.tgt * 20 - (performance.now() - ts)));
+  upd({ 's.run': { u, trid: TM.trid } });
+}
+function tHalt(ts) {      // ts＝按下去的時間；null＝超過目標的 2 倍
+  if (!TM) return;
+  if (ts !== null && ts - TM.t0 < 500) return;      // 防止按「開始」時連點到「停」
+  const { u, trid, tgt, t0 } = TM, e = ts === null || ts - t0 >= tgt * 20 ? T_OVER : Math.round((ts - t0) / 10);
+  tStopClock();
+  if (R.g !== 'time' || R.s.trid !== trid || R.s.st !== 'play' || tWait()[0] !== u) { tKey = ''; render(); return; }
+  if (e === T_OVER) { SFX.wrong(); vib([120, 60, 120]); }
+  else if (Math.abs(e - tgt) <= T_GOD) { SFX.fanfare(); vib([60, 40, 60, 40, 200]); }
+  else { SFX.flip(); vib(60); }
+  upd({ ['s.got.' + u]: e, 's.run': null, 's.last': { u, e } });
+}
+function tCancel(msg) { if (!TM) return; const { u, trid } = TM; tStopClock(); tKey = ''; if (msg) toast(msg); if (R && R.g === 'time' && R.s.trid === trid && R.s.run && R.s.run.u === u) upd({ 's.run': null }); else render(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden && TM) tCancel('剛剛離開畫面，這次不算，請重新開始'); });
+function tFinish(trid) {
+  txIf(x => x.g === 'time' && x.s.trid === trid && x.s.st === 'play' && !tWait(x).length, x => {
+    const s = x.s, ps = s.order.filter(u => u in s.got && x.seats.includes(u));
+    const p = { 's.st': 'res', 's.run': null, turn: nextOf(s.order[0]) };
+    if (ps.length < 2) return p;      // 只剩一個人，沒辦法比
+    const mx = Math.max(...ps.map(u => tDiff(s, u)));
+    if (mx <= T_GOD) return p;        // 全部神準，都不用罰
+    const who = ps.filter(u => tDiff(s, u) === mx);
+    return Object.assign(p, penal(who, sober() ? null : mx === Infinity ? '超過時間啦，喝一口！' : `差 ${tSec(mx)} 秒，喝一口！`, 2600));
+  });
+}
+const tShow = (s, u) => s.got[u] === T_OVER ? '超過時間' : tSec(s.got[u]) + ' 秒';
+const tGap = (s, u) => s.got[u] === T_OVER ? '自動停止' : s.got[u] === s.tgt ? '完全一樣！' : `${s.got[u] > s.tgt ? '慢' : '快'}了 ${tSec(tDiff(s, u))} 秒`;
+RENDER.time = () => {
+  const s = R.s; clearTimeout(tEnd);
+  if (TM) {      // 我正在數：別人的動作不能影響我的畫面；除非換題、離席或結束
+    if (s.trid === TM.trid && s.st === 'play' && tWait()[0] === TM.u) return;
+    tStopClock(); tKey = '';
+  }
+  if (s.st === 'idle') {
+    if (tKey === 'idle' + R.mode + online()) return; tKey = 'idle' + R.mode + online();
+    $('tTgt').innerHTML = '<small>目標秒數</small><b>?.??<i>秒</i></b>';
+    $('tBody').innerHTML = `<p class="note">每一輪隨機出一個秒數，只看得到第 1 秒，<br>後面憑感覺按停！<br>差最多的人${DRINK()}，差 0.05 秒以內就是<b style="color:var(--yel)">神準</b>！<br>旁邊的人可以亂數數，但不能碰手機。</p><button class="big red" id="tGo">出秒數！</button>`;
+    $('tGo').onclick = tStart; return;
+  }
+  $('tTgt').innerHTML = `<small>目標秒數</small><b>${tSec(s.tgt)}<i>秒</i></b>`;
+  const last = s.last ? `<div class="tlast">${esc(nm(s.last.u))}：<b>${tShow(s, s.last.u)}</b><br>${tDiff(s, s.last.u) <= T_GOD ? '🎯 神準！' : ''}${tGap(s, s.last.u)}</div>` : '';
+  if (s.st === 'play') {
+    const w = tWait(), u = w[0], done = Object.keys(s.got).length;
+    if (!u) {      // 大家都按完了：房主先結算；房主沒反應，其他人的手機接手
+      if (tKey !== 'end' + s.trid) { tKey = 'end' + s.trid; $('tBody').innerHTML = last + '<p class="wait">全部按完，公布結果……</p>'; }
+      const trid = s.trid; tEnd = setTimeout(() => { tFinish(trid); tEnd = setTimeout(() => R && curG === 'time' && RENDER.time(), 3000); }, amHost() ? 900 : 4500); return;
+    }
+    const running = online() && u !== ME && s.run && s.run.u === u && s.run.trid === s.trid;
+    const key = [s.trid, u, running ? 1 : 0, done, w.length, nm(u)].join('|');
+    if (tKey === key) return; tKey = key;
+    const left = `<div class="vtime">已完成 ${done} 人・還有 ${w.length} 人</div>`;
+    if (!mine(u)) { $('tBody').innerHTML = last + (running ? `<div class="turn">${who1(u)} 數秒中</div><div class="tclk hide">?.??</div><p class="note">快亂數數來搗亂！</p>` : `<p class="wait">等 ${esc(nm(u))} 開始……</p>`) + left; return; }
+    $('tBody').innerHTML = last + `<div class="turn">${turnLine(u, '挑戰')}</div><button class="tbtn go" id="tBeg">開始</button>${left}`;
+    $('tBeg').onpointerdown = e => { e.preventDefault(); tBegin(u, tNow(e.timeStamp)); };
+    return;
+  }
+  // 結果
+  const ps = s.order.filter(u => u in s.got && R.p[u]).sort((a, b) => tDiff(s, a) - tDiff(s, b) || 0), used = s.used || {};
+  const here = ps.filter(u => R.seats.includes(u)), mx = here.length > 1 ? Math.max(...here.map(u => tDiff(s, u))) : -1, all = mx >= 0 && mx <= T_GOD;
+  const gods = all || here.length < 2 ? [] : here.filter(u => tDiff(s, u) <= T_GOD && !used[u] && !R.p[u].away), g = gods.find(mine);
+  const key = ['res', s.trid, g || '', gods.join(), active().join(), ps.map(nm).join()].join('|');
+  const fresh = !(s.trid + 'r' in seen); seenAt(s.trid + 'r');
+  if (tKey === key) return; tKey = key;
+  let rk = 0;
+  const rows = ps.map((u, i) => {
+    const d = tDiff(s, u); if (!i || d !== tDiff(s, ps[i - 1])) rk = i + 1;
+    const god = d <= T_GOD, bad = !all && mx >= 0 && d === mx && here.includes(u);
+    return `<div class="tr ${god ? 'god' : bad ? 'bad' : ''}"><span class="k">${god ? '🎯' : bad ? (sober() ? '🎭' : '🥤') : rk}</span><span class="nm">${esc(nm(u))}${online() && u === ME ? '（你）' : ''}</span><span class="v">${tShow(s, u)}<small>${god ? '神準！' : ''}${tGap(s, u)}</small></span></div>`;
+  }).join('');
+  const act = sober() ? '做動作' : '喝一口';
+  $('tBody').innerHTML = rows + (here.length < 2 ? '<p class="note">人數不夠，這輪不算</p>' : all ? '<p class="note" style="font-size:20px;font-weight:900;color:var(--yel)">全部都神準，這輪都不用罰！</p>' : '') +
+    (g ? `<p class="note" style="font-size:19px;font-weight:900;color:var(--yel)">🎯 ${esc(nm(g))} 神準！指定一個人${act}</p><div class="vgrid">${active().filter(u => u !== g).map(u => `<button data-u="${u}">${esc(nm(u))}</button>`).join('')}</div>`
+      : gods.length ? `<p class="wait">等 ${gods.map(u => esc(nm(u))).join('、')} 指定一個人……</p>` : '') +
+    `<button class="big red" id="tNext">下一輪（換 ${esc(nm(curU()))} 先）</button>`;
+  $('tBody').querySelectorAll('[data-u]').forEach(b => b.onclick = () => { if ((R.s.used || {})[g] || R.s.trid !== s.trid) return; SFX.ding(); upd(Object.assign({ ['s.used.' + g]: true }, penal([b.dataset.u], sober() ? null : `${nm(g)} 神準，指定你喝一口！`))); });
+  $('tNext').onclick = tStart;
+  if (fresh) SFX.drumroll(1.0);
+  const lock = 3000 - (performance.now() - seenAt(s.trid + 'r'));      // 等「乾啦！」跳出來才能按，免得下一個人數到一半被擋住
+  if (lock > 0) { const bs = $('tBody').querySelectorAll('button'); bs.forEach(b => b.disabled = true); setTimeout(() => bs.forEach(b => b.disabled = false), lock); }
+};
 
 // ===================== 玩法：炸彈數字 =====================
 const newBomb = () => ({ lo: 1, hi: 100, secret: 1 + ri(100), msg: '' });
@@ -869,42 +1007,42 @@ function bKey(k) {
 // hit：me 自己／left 左邊／right 右邊／rand 隨機一人／all 大家／zero 還沒被罰過的人／陣列＝多人
 //      pick 選人／choice 二選一（ok＝安全）／duel 兩人比輸贏／none 不用罰
 const CARDS = [
-  { hit: 'me', d: '{me} 喝一杯', n: '{me} 做 10 個深蹲', ds: '一杯！', ns: '10 個深蹲' },
-  { hit: 'left', d: '左邊的 {left} 喝一杯', n: '左邊的 {left} 喝一大口水', ds: '一杯！', ns: '喝一大口水' },
-  { hit: 'right', d: '右邊的 {right} 喝一杯', n: '右邊的 {right} 做 5 個深蹲', ds: '一杯！', ns: '5 個深蹲' },
-  { hit: 'pick', d: '{me} 指定一個人陪你喝', n: '{me} 指定一個人陪你做 5 個深蹲', pt: '誰陪 {me} 喝？', self: true, ds: '陪喝一杯', ns: '一起做 5 個深蹲' },
-  { hit: 'all', d: '這輪大家都喝！', n: '這輪大家一起喝一口水！', ds: '全桌乾杯！', ns: '全桌喝一口水' },
-  { hit: 'choice', d: '{me} 講一個自己的糗事，不講就喝兩杯', n: '{me} 講一個自己的糗事，不講就做 10 個深蹲', ok: '講了，安全', bad: '不講', ds: '兩杯！', ns: '10 個深蹲' },
-  { hit: ['me', 'right'], d: '{me} 跟右邊的 {right} 乾杯，一起喝', n: '{me} 跟右邊的 {right} 擊掌，一起喝一口水', ds: '一起乾！', ns: '一起喝一口水' },
-  { hit: 'pick', d: '{me} 當國王！指定一個人喝一杯', n: '{me} 當國王！指定一個人做 5 個深蹲', pt: '國王 {me} 指定誰？', ds: '國王賜酒！', ns: '國王賜深蹲 5 下' },
-  { hit: 'me', d: '{me} 喝半杯，意思一下', n: '{me} 喝一口水，意思一下', ds: '半杯就好', ns: '一口水' },
+  { hit: 'me', d: '{me} 喝一口', n: '{me} 做 10 個深蹲', ds: '一口！', ns: '10 個深蹲' },
+  { hit: 'left', d: '左邊的 {left} 喝一口', n: '左邊的 {left} 學一種動物叫', ds: '一口！', ns: '學動物叫' },
+  { hit: 'right', d: '右邊的 {right} 喝一口', n: '右邊的 {right} 做 5 個深蹲', ds: '一口！', ns: '5 個深蹲' },
+  { hit: 'pick', d: '{me} 指定一個人陪你喝', n: '{me} 指定一個人陪你做 5 個深蹲', pt: '誰陪 {me} 一起？', self: true, ds: '陪喝一口', ns: '一起做 5 個深蹲' },
+  { hit: 'all', d: '這輪大家都喝一口！', n: '這輪大家一起拍手三下！', ds: '全桌一起喝一口！', ns: '全桌拍手三下' },
+  { hit: 'choice', d: '{me} 講一個自己的糗事，不講就喝兩口', n: '{me} 講一個自己的糗事，不講就做 10 個深蹲', ok: '講了，安全', bad: '不講', ds: '兩口！', ns: '10 個深蹲' },
+  { hit: ['me', 'right'], d: '{me} 跟右邊的 {right} 一起喝一口', n: '{me} 跟右邊的 {right} 擊掌，一起比個讚', ds: '一起喝！', ns: '一起比個讚' },
+  { hit: 'pick', d: '{me} 當國王！指定一個人喝一口', n: '{me} 當國王！指定一個人做 5 個深蹲', pt: '國王 {me} 指定誰？', ds: '國王請你喝一口！', ns: '國王賜深蹲 5 下' },
+  { hit: 'me', d: '{me} 喝一小口，意思一下', n: '{me} 揮揮手，意思一下', ds: '一小口就好', ns: '揮揮手' },
   { hit: 'none', d: '{me} 安全！這張免喝', n: '{me} 安全！這張免罰', kind: '免死金牌' },
-  { hit: 'pick', d: '{me} 可以把這杯轉給任何一個人', n: '{me} 可以把 5 個深蹲轉給任何一個人', pt: '{me} 要轉給誰？', ds: '轉給你了！', ns: '5 個深蹲轉給你' },
-  { hit: 'choice', d: '{me} 用台語說「今天我最帥」，說不出來就喝', n: '{me} 用台語說「今天我最帥」，說不出來就學狗叫三聲', ok: '說了！', bad: '說不出來', ds: '一杯！', ns: '學狗叫三聲' },
-  { hit: 'pick', d: '今天最晚到的人喝一杯', n: '今天最晚到的人做 10 個深蹲', pt: '誰最晚到？', ds: '遲到罰一杯', ns: '遲到罰 10 個深蹲' },
-  { hit: 'pick', d: '手機未讀訊息最多的人喝一杯', n: '手機未讀訊息最多的人唱一句歌', pt: '誰未讀最多？（大家拿出手機）', ds: '已讀不回罰一杯', ns: '唱一句歌' },
+  { hit: 'pick', d: '{me} 可以把這一口轉給任何一個人', n: '{me} 可以把 5 個深蹲轉給任何一個人', pt: '{me} 要轉給誰？', ds: '轉給你了！', ns: '5 個深蹲轉給你' },
+  { hit: 'choice', d: '{me} 用台語說「今天我最帥」，說不出來就喝', n: '{me} 用台語說「今天我最帥」，說不出來就學狗叫三聲', ok: '說了！', bad: '說不出來', ds: '一口！', ns: '學狗叫三聲' },
+  { hit: 'pick', d: '今天最晚到的人喝一口', n: '今天最晚到的人做 10 個深蹲', pt: '誰最晚到？', ds: '遲到罰一口', ns: '遲到罰 10 個深蹲' },
+  { hit: 'pick', d: '手機未讀訊息最多的人喝一口', n: '手機未讀訊息最多的人唱一句歌', pt: '誰未讀最多？（大家拿出手機）', ds: '已讀不回罰一口', ns: '唱一句歌' },
   { hit: 'duel', d: '{me} 跟 {rand} 猜拳，輸的喝', n: '{me} 跟 {rand} 猜拳，輸的做 5 個深蹲', ds: '猜輸了，喝！', ns: '5 個深蹲' },
-  { hit: 'choice', d: '{me} 說出在場每個人的全名，說錯就喝', n: '{me} 說出在場每個人的全名，說錯就做 10 下開合跳', ok: '全對！', bad: '說錯了', ds: '一杯！', ns: '10 下開合跳' },
-  { hit: 'zero', d: '今晚還沒被罰過的人，一起喝！', n: '今晚還沒被罰過的人，一起喝一口水！', ds: '換你們了！', ns: '一起喝一口水' },
-  { hit: 'choice', d: '{me} 模仿在場一個人，大家猜不到就喝', n: '{me} 模仿在場一個人，大家猜不到就做 5 個深蹲', ok: '猜到了', bad: '沒人猜到', ds: '一杯！', ns: '5 個深蹲' },
+  { hit: 'choice', d: '{me} 說出在場每個人的全名，說錯就喝', n: '{me} 說出在場每個人的全名，說錯就做 10 下開合跳', ok: '全對！', bad: '說錯了', ds: '一口！', ns: '10 下開合跳' },
+  { hit: 'zero', d: '今晚還沒被罰過的人，一起喝！', n: '今晚還沒被罰過的人，一起比個愛心！', ds: '換你們了！', ns: '一起比愛心' },
+  { hit: 'choice', d: '{me} 模仿在場一個人，大家猜不到就喝', n: '{me} 模仿在場一個人，大家猜不到就做 5 個深蹲', ok: '猜到了', bad: '沒人猜到', ds: '一口！', ns: '5 個深蹲' },
   { hit: 'none', d: '{me} 跟 {rand} 交換位子', n: '{me} 跟 {rand} 交換位子', kind: '換位子' },
   { hit: 'none', d: '{me} 接下來三輪說話不能說「我」，說了就喝', n: '{me} 接下來三輪說話不能說「我」，說了就做 5 個深蹲', kind: '規則卡' },
-  { hit: 'none', d: '{me} 當服務生，幫大家倒酒', n: '{me} 當服務生，幫大家倒水', kind: '服務卡' },
-  { hit: 'pick', d: '戴眼鏡的人都喝', n: '戴眼鏡的人都做 5 個深蹲', pt: '誰有戴眼鏡？', ds: '眼鏡族乾杯', ns: '眼鏡族 5 個深蹲' },
-  { hit: 'choice', d: '{me} 5 秒內說三道熱炒菜，說不出來就喝', n: '{me} 5 秒內說三道熱炒菜，說不出來就做 10 個深蹲', ok: '說出來了', bad: '卡住了', ds: '一杯！', ns: '10 個深蹲' },
+  { hit: 'none', d: '{me} 當服務生，幫大家倒飲料', n: '{me} 當服務生，幫大家倒水', kind: '服務卡' },
+  { hit: 'pick', d: '戴眼鏡的人都喝', n: '戴眼鏡的人都做 5 個深蹲', pt: '誰有戴眼鏡？', ds: '眼鏡族喝一口', ns: '眼鏡族 5 個深蹲' },
+  { hit: 'choice', d: '{me} 5 秒內說三道熱炒菜，說不出來就喝', n: '{me} 5 秒內說三道熱炒菜，說不出來就做 10 個深蹲', ok: '說出來了', bad: '卡住了', ds: '一口！', ns: '10 個深蹲' },
   { hit: 'none', d: '{me} 真心稱讚 {rand} 一句', n: '{me} 真心稱讚 {rand} 一句', kind: '溫馨卡' },
   { hit: ['left', 'right'], d: '左邊的 {left} 和右邊的 {right} 一起喝', n: '左邊的 {left} 和右邊的 {right} 一起做 5 個深蹲', ds: '兩個一起！', ns: '一起 5 個深蹲' },
   { hit: 'choice', d: '{me} 講一個冷笑話，有人笑就安全，沒人笑就喝', n: '{me} 講一個冷笑話，有人笑就安全，沒人笑就做 5 個深蹲', ok: '有人笑了', bad: '沒人笑', ds: '太冷了，喝！', ns: '5 個深蹲' },
   { hit: 'pick', d: '大家同時指一個人，被指最多的喝', n: '大家同時指一個人，被指最多的唱一句歌', pt: '誰被指最多？', ds: '眾望所歸！', ns: '唱一句歌' },
-  { hit: 'rand', d: '{rand} 喝一杯，{me} 說聲謝謝', n: '{rand} 做 5 個深蹲，{me} 說聲謝謝', ds: '謝謝招待！', ns: '5 個深蹲' },
+  { hit: 'rand', d: '{rand} 喝一口，{me} 說聲謝謝', n: '{rand} 做 5 個深蹲，{me} 說聲謝謝', ds: '謝謝招待！', ns: '5 個深蹲' },
   { hit: 'pick', d: '倒數 3 秒，最後一個舉杯的人喝', n: '倒數 3 秒，最後一個舉手的人做 5 個深蹲', pt: '誰最慢？', ds: '太慢了！', ns: '5 個深蹲' },
-  { hit: 'choice', d: '{me} 用三個字形容 {rand}，對方不滿意就喝', n: '{me} 用三個字形容 {rand}，對方不滿意就做 5 個深蹲', ok: '滿意', bad: '不滿意', ds: '一杯！', ns: '5 個深蹲' },
-  { hit: 'pick', d: '生日最接近今天的人喝一杯', n: '生日最接近今天的人唱一句生日快樂', pt: '誰生日最近？', ds: '提早慶生！', ns: '唱生日快樂' },
-  { hit: 'choice', d: '{me} 學熱炒店老闆喊一聲「來喔！三杯雞！」，不喊就喝', n: '{me} 學熱炒店老闆喊一聲「來喔！三杯雞！」，不喊就做 10 個深蹲', ok: '喊了！', bad: '不敢喊', ds: '一杯！', ns: '10 個深蹲' },
-  { hit: 'me', d: '{me} 喝一杯，然後幫 {rand} 想一個懲罰', n: '{me} 做 5 個深蹲，然後幫 {rand} 想一個懲罰', ds: '先乾再說', ns: '先 5 個深蹲' },
-  { hit: 'pick', d: '今晚講最多話的人喝一杯，大家決定', n: '今晚講最多話的人安靜一輪，大家決定', pt: '誰最吵？', ds: '話太多，喝！', ns: '安靜一輪' },
+  { hit: 'choice', d: '{me} 用三個字形容 {rand}，對方不滿意就喝', n: '{me} 用三個字形容 {rand}，對方不滿意就做 5 個深蹲', ok: '滿意', bad: '不滿意', ds: '一口！', ns: '5 個深蹲' },
+  { hit: 'pick', d: '生日最接近今天的人喝一口', n: '生日最接近今天的人唱一句生日快樂', pt: '誰生日最近？', ds: '提早慶生！', ns: '唱生日快樂' },
+  { hit: 'choice', d: '{me} 學熱炒店老闆喊一聲「來喔！三杯雞！」，不喊就喝', n: '{me} 學熱炒店老闆喊一聲「來喔！三杯雞！」，不喊就做 10 個深蹲', ok: '喊了！', bad: '不敢喊', ds: '一口！', ns: '10 個深蹲' },
+  { hit: 'me', d: '{me} 喝一口，然後幫 {rand} 想一個懲罰', n: '{me} 做 5 個深蹲，然後幫 {rand} 想一個懲罰', ds: '先喝一口再說', ns: '先 5 個深蹲' },
+  { hit: 'pick', d: '今晚講最多話的人喝一口，大家決定', n: '今晚講最多話的人安靜一輪，大家決定', pt: '誰最吵？', ds: '話太多，喝！', ns: '安靜一輪' },
   { hit: 'duel', d: '{me} 跟 {rand} 比誰先說出 3 種海鮮，慢的喝', n: '{me} 跟 {rand} 比誰先說出 3 種海鮮，慢的做 5 個深蹲', ds: '太慢了，喝！', ns: '5 個深蹲' },
-  { hit: 'choice', d: '{me} 回答一個大家問的真心話，不回答就喝兩杯', n: '{me} 回答一個大家問的真心話，不回答就做 10 個深蹲', ok: '回答了', bad: '不回答', ds: '兩杯！', ns: '10 個深蹲' },
+  { hit: 'choice', d: '{me} 回答一個大家問的真心話，不回答就喝兩口', n: '{me} 回答一個大家問的真心話，不回答就做 10 個深蹲', ok: '回答了', bad: '不回答', ds: '兩口！', ns: '10 個深蹲' },
 ];
 let cOpenRid = null;
 ENTER.card = () => { cOpenRid = null; $('card').classList.remove('flip'); };
@@ -957,15 +1095,15 @@ $('card').onclick = () => {
 };
 
 // ===================== 玩法：轉瓶子 =====================
-const PTR_ICON = { bottle: '🍾', chop: '🥢', shrimp: '🦐', spoon: '🥄', gun: '🔫' };
-const PTR_NAME = { bottle: '轉瓶子', chop: '轉筷子', shrimp: '轉炸蝦', spoon: '轉湯匙', gun: '轉槍' };
+const PTR_ICON = { bottle: '🔄', chop: '🥢', shrimp: '🦐', spoon: '🥄' };
+const PTR_NAME = { bottle: '轉瓶子', chop: '轉筷子', shrimp: '轉炸蝦', spoon: '轉湯匙' };
 const cv = $('tbl'), g = cv.getContext('2d');
 let SP = { a: -Math.PI / 2 + 0.3, raf: 0, rid: null, w: 300, seats: [], done: true, hl: undefined };
 ENTER.spin = () => { sResize(); SP.rid = null; SP.done = true; SP.hl = undefined; SP.seats = active(); SP.a = (R.s.a0 || 0) + (R.s.delta || 0); };
 LEAVE.spin = () => cancelAnimationFrame(SP.raf);
 RENDER.spin = () => {
   const s = R.s;
-  $('spinTitle').textContent = (PTR_ICON[R.ptr] || '🍾') + ' ' + (PTR_NAME[R.ptr] || '轉瓶子');
+  $('spinTitle').textContent = (PTR_ICON[R.ptr] || '🔄') + ' ' + (PTR_NAME[R.ptr] || '轉瓶子');
   if (s.st === 'run' && s.srid !== SP.rid) {
     SP.rid = s.srid; SP.seats = s.seats; cancelAnimationFrame(SP.raf);
     const t0 = seenAt(s.srid);
@@ -1005,29 +1143,20 @@ function sDraw(hl) {
   (PTR_DRAW[R.ptr] || drawBottle)(R0 * 0.95); g.restore();
 }
 function rr(x, y, w, h, r, c = g) { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h); }
-function drawGun(L0) {
-  const u = L0 / 100; const metal = g.createLinearGradient(0, -12 * u, 0, 12 * u); metal.addColorStop(0, '#e9eef2'); metal.addColorStop(0.5, '#8d979f'); metal.addColorStop(1, '#4b545b');
-  g.fillStyle = metal;
-  rr(-6 * u, -5 * u, 64 * u, 9 * u, 2 * u); g.fill(); rr(52 * u, -8 * u, 4 * u, 3 * u, 1 * u); g.fill(); rr(-24 * u, -9 * u, 22 * u, 17 * u, 4 * u); g.fill();
-  g.shadowColor = 'transparent'; g.strokeStyle = 'rgba(40,45,50,.6)'; g.lineWidth = 1.5 * u;
-  for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(-22 * u, (-4 + k * 5) * u); g.lineTo(-4 * u, (-4 + k * 5) * u); g.stroke(); }
-  g.fillStyle = metal; g.beginPath(); g.moveTo(-28 * u, -9 * u); g.lineTo(-24 * u, -9 * u); g.lineTo(-24 * u, 10 * u); g.lineTo(-32 * u, 10 * u); g.closePath(); g.fill();
-  g.beginPath(); g.moveTo(-30 * u, -9 * u); g.lineTo(-38 * u, -14 * u); g.lineTo(-36 * u, -8 * u); g.closePath(); g.fill();
-  g.strokeStyle = '#6b747b'; g.lineWidth = 2.5 * u; g.beginPath(); g.arc(-18 * u, 14 * u, 7 * u, 0, Math.PI); g.stroke();
-  const wood = g.createLinearGradient(-40 * u, 0, -26 * u, 0); wood.addColorStop(0, '#5a2f17'); wood.addColorStop(1, '#8a4b25');
-  g.fillStyle = wood; g.beginPath(); g.moveTo(-26 * u, 8 * u); g.lineTo(-34 * u, 8 * u); g.quadraticCurveTo(-46 * u, 22 * u, -44 * u, 34 * u); g.lineTo(-32 * u, 34 * u); g.quadraticCurveTo(-30 * u, 20 * u, -26 * u, 8 * u); g.fill();
-  g.fillStyle = '#d9b46a'; g.beginPath(); g.arc(0, 0, 3 * u, 0, 7); g.fill();
-}
-function drawBottle(L0) {   // 啤酒瓶平放，瓶口＝指針；標籤不放任何字
-  const u = L0 / 100; const gl = g.createLinearGradient(0, -14 * u, 0, 14 * u); gl.addColorStop(0, '#c58a3a'); gl.addColorStop(0.35, '#8a4e14'); gl.addColorStop(1, '#4a2606');
-  g.fillStyle = gl; g.beginPath();
-  g.moveTo(-50 * u, -13 * u); g.lineTo(10 * u, -13 * u); g.bezierCurveTo(26 * u, -13 * u, 30 * u, -5 * u, 42 * u, -5 * u); g.lineTo(58 * u, -5 * u); g.lineTo(58 * u, 5 * u); g.lineTo(42 * u, 5 * u);
-  g.bezierCurveTo(30 * u, 5 * u, 26 * u, 13 * u, 10 * u, 13 * u); g.lineTo(-50 * u, 13 * u); g.quadraticCurveTo(-56 * u, 0, -50 * u, -13 * u); g.fill();
-  g.shadowColor = 'transparent';
-  g.fillStyle = '#d6dadd'; rr(57 * u, -6 * u, 6 * u, 12 * u, 1.5 * u); g.fill();
-  g.fillStyle = '#f3e7c4'; rr(-38 * u, -12 * u, 34 * u, 24 * u, 2 * u); g.fill();
-  g.fillStyle = '#c8141e'; rr(-38 * u, -3 * u, 34 * u, 6 * u, 1 * u); g.fill();
-  g.fillStyle = 'rgba(255,255,255,.35)'; rr(-46 * u, -10 * u, 50 * u, 3 * u, 1.5 * u); g.fill();
+function drawBottle(L0) {   // 柳橙汁瓶平放，瓶口＝指針；沒有品牌，標籤不放任何字
+  const u = L0 / 100;
+  const body = k => { g.beginPath(); g.moveTo(-50 * u, -13 * k * u); g.lineTo(10 * u, -13 * k * u); g.bezierCurveTo(26 * u, -13 * k * u, 30 * u, -6 * k * u, 42 * u, -6 * k * u); g.lineTo(54 * u, -6 * k * u); g.lineTo(54 * u, 6 * k * u); g.lineTo(42 * u, 6 * k * u);
+    g.bezierCurveTo(30 * u, 6 * k * u, 26 * u, 13 * k * u, 10 * u, 13 * k * u); g.lineTo(-50 * u, 13 * k * u); g.quadraticCurveTo(-56 * u, 0, -50 * u, -13 * k * u); };
+  g.fillStyle = '#eef7fa'; body(1); g.fill();                                   // 透明瓶身
+  g.shadowColor = 'transparent'; g.strokeStyle = '#9fb9c4'; g.lineWidth = 1.2 * u; g.stroke();
+  const ju = g.createLinearGradient(0, -12 * u, 0, 12 * u); ju.addColorStop(0, '#ffc531'); ju.addColorStop(0.5, '#ff9f0f'); ju.addColorStop(1, '#f07c00');
+  g.save(); body(1); g.clip(); g.fillStyle = ju; rr(-49 * u, -10.5 * u, 63 * u, 21 * u, 6 * u); g.fill();      // 柳橙汁
+  g.beginPath(); g.moveTo(10 * u, -10.5 * u); g.bezierCurveTo(24 * u, -10 * u, 28 * u, -4 * u, 38 * u, -4 * u); g.lineTo(38 * u, 4 * u); g.bezierCurveTo(28 * u, 4 * u, 24 * u, 10 * u, 10 * u, 10.5 * u); g.fill(); g.restore();
+  g.fillStyle = '#ffffff'; rr(53 * u, -8 * u, 11 * u, 16 * u, 2 * u); g.fill(); g.strokeStyle = '#b4c3ca'; g.lineWidth = 1 * u; g.stroke();   // 白瓶蓋
+  g.fillStyle = '#fffaf0'; rr(-36 * u, -12.4 * u, 28 * u, 24.8 * u, 2 * u); g.fill();      // 空白標籤，只畫一顆柳橙
+  g.fillStyle = '#ff9a1a'; g.beginPath(); g.arc(-22 * u, 1 * u, 7.5 * u, 0, 7); g.fill();
+  g.fillStyle = '#4fa83a'; g.beginPath(); g.ellipse(-18 * u, -7.5 * u, 4.2 * u, 2 * u, -0.5, 0, 7); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.55)'; rr(-46 * u, -10 * u, 54 * u, 2.4 * u, 1.2 * u); g.fill();
 }
 function drawChop(L0) {   // 一雙筷子，筷尖＝指針
   const u = L0 / 100;
@@ -1057,7 +1186,7 @@ function drawSpoon(L0) {   // 中式湯匙：匙柄＝指針
   g.strokeStyle = '#2f7fbf'; g.lineWidth = 1.6 * u; g.beginPath(); g.ellipse(-28 * u, 0, 25.5 * u, 15 * u, 0, 0, 7); g.stroke();
   g.fillStyle = '#2f7fbf'; g.beginPath(); g.arc(44 * u, 0, 2.2 * u, 0, 7); g.fill();
 }
-const PTR_DRAW = { bottle: drawBottle, chop: drawChop, shrimp: drawShrimp, spoon: drawSpoon, gun: drawGun };
+const PTR_DRAW = { bottle: drawBottle, chop: drawChop, shrimp: drawShrimp, spoon: drawSpoon };
 function sGo() {
   if (!SP.done || curG !== 'spin') return; ac();
   const seats = active(), n = seats.length, k = ri(n), sec = 2 * Math.PI / n;
@@ -1084,9 +1213,9 @@ function spinAnim(s, t0) {
 $('sGo').onclick = sGo; cv.onclick = sGo;
 
 // ===================== 玩法：燙手熱鍋（本店招牌）=====================
-const PROMPTS = ['說一道熱炒菜名', '說一種海鮮', '說一種下酒菜', '說一個夜市小吃', '說一個台灣縣市', '說一個台灣景點', '說一種水果', '說一種青菜', '說一個台語詞',
-  '說一種飲料（不能是酒）', '說一個便利商店會賣的東西', '說一首 KTV 必點歌', '說一種早餐店的餐點', '說一個捷運站名', '說一種火鍋料', '說一種鹹酥雞的料',
-  '說在場一個人的優點', '說一種麵', '說一個國家', '說一種魚', '說一種調味料', '說一種滷味', '說一個想喝酒的理由', '說一部電影', '說一種動物',
+const PROMPTS = ['說一道熱炒菜名', '說一種海鮮', '說一種下飯菜', '說一個夜市小吃', '說一個台灣縣市', '說一個台灣景點', '說一種水果', '說一種青菜', '說一個台語詞',
+  '說一種飲料店會賣的飲料', '說一個便利商店會賣的東西', '說一首 KTV 必點歌', '說一種早餐店的餐點', '說一個捷運站名', '說一種火鍋料', '說一種鹹酥雞的料',
+  '說在場一個人的優點', '說一種麵', '說一個國家', '說一種魚', '說一種調味料', '說一種滷味', '說一個想聚餐的理由', '說一部電影', '說一種動物',
   '說一個顏色＋一樣東西（例如：紅色蘋果）', '說一種甜點', '說一個運動項目', '說一種廚房用具', '說一個會在熱炒店聽到的聲音'];
 const wc = $('wokc'), wg = wc.getContext('2d');
 let W = null;
@@ -1121,7 +1250,7 @@ RENDER.wok = () => {
     $('wTurn').innerHTML = '從 ' + who1(h) + ' 開始';
     $('wPrompt').innerHTML = '<small>第一題</small>' + p; $('wGo').textContent = '開火！'; $('wGo').classList.toggle('hidden', !my); $('wToss').innerHTML = '';
     $('wNote').classList.remove('hidden');
-    $('wNote').innerHTML = (online() ? '規則：鍋子在你手上就回答題目，答完按「丟」，鍋子會飛到別人的手機。' : '規則：輪到你就回答題目，答完按按鈕傳給下一個人。') + '<br>答不出來或重複別人說過的，大家可以判你喝。<br>鍋子不知道什麼時候會燒焦，在誰手上爆開誰喝！' + (my ? '' : '<br><b style="color:var(--yel)">等 ' + esc(nm(h)) + ' 開火……</b>');
+    $('wNote').innerHTML = (online() ? '規則：鍋子在你手上就回答題目，答完按「丟」，鍋子會飛到別人的手機。' : '規則：輪到你就回答題目，答完按按鈕傳給下一個人。') + '<br>答不出來或重複別人說過的，大家可以判你' + DRINK() + '。<br>鍋子不知道什麼時候會燒焦，在誰手上爆開誰' + DRINK() + '！' + (my ? '' : '<br><b style="color:var(--yel)">等 ' + esc(nm(h)) + ' 開火……</b>');
   } else if (s.st === 'run') {
     $('wTurn').innerHTML = online() && my ? '<span class="hotme">🔥 鍋子在你手上！</span>' : `熱鍋在 <b>${esc(nm(h))}</b> 手上`;
     $('wPrompt').innerHTML = '<small>題目（不能重複）</small>' + p; $('wPrompt').classList.toggle('hidden', online() && !my);
@@ -1211,10 +1340,10 @@ function wDraw(heat, ts, st) {
 }
 
 // ===================== 玩法：誰最可能（匿名投票）=====================
-const VQ = ['喝醉打給前任', '在熱炒店睡著', '偷偷先去結帳', '第一個喊要續攤', '明天說「我再也不喝了」', '把手機忘在店裡', '跟老闆變成朋友', '點最多菜結果吃不完',
-  '喝兩杯就臉紅', '半夜傳訊息說「我好愛你們」', '遲到還帶宵夜來', '酒量最好卻裝不行', '在 KTV 霸佔麥克風', '突然開始講人生大道理', '偷拍大家的醜照',
-  '搭錯車回家', '最早結婚', '中樂透還請大家吃熱炒', '一喝酒就開始講台語', '說「最後一杯」說了五次', '不小心喝掉別人的酒', '跟隔壁桌聊起來',
-  '隔天什麼都不記得', '哭著唱情歌', '第一個跑廁所', '把蝦殼剝得最乾淨', '幫大家叫車', '說要減肥然後狂點炸物', '拍照一定要修圖', '下次聚會放鴿子'];
+const VQ = ['不小心按到視訊通話', '吃到一半睡著', '偷偷先去結帳', '第一個喊要續攤', '說「我快到了」其實還沒出門', '把手機忘在店裡', '跟老闆變成朋友', '點最多菜結果吃不完',
+  '被稱讚就臉紅', '半夜傳訊息說「我好愛你們」', '遲到還帶宵夜來', '明明很餓卻說不餓', '在 KTV 霸佔麥克風', '突然開始講人生大道理', '自拍二十張才滿意',
+  '搭錯車回家', '最早結婚', '中樂透還請大家吃熱炒', '一開始唱歌就停不下來', '說「最後一口」說了五次', '不小心喝到別人的飲料', '跟隔壁桌聊起來',
+  '剛說過的話馬上忘記', '哭著唱情歌', '第一個跑廁所', '把蝦殼剝得最乾淨', '幫大家叫車', '說要減肥然後狂點炸物', '拍照一定要修圖', '下次聚會放鴿子'];
 const VOTE_SEC = 20;
 let vT = 0, vRid = null, vLocalOpen = null;
 ENTER.vote = () => { vRid = null; vLocalOpen = null; };
@@ -1350,28 +1479,28 @@ function dDrawCtl(s) {
     const cnt = dCount(s, last.f, s.zhai), loser = cnt >= last.n ? ME : last.u;
     seen[s.drid + 'o'] = performance.now();
     upd(Object.assign({ 's.st': 'open', 's.res': { cnt, n: last.n, f: last.f, zhai: s.zhai, bidder: last.u, opener: ME, loser }, turn: loser },
-      penal([loser], cnt >= last.n ? '開錯了，喝！' : '吹牛被抓，喝！', 2200)));
+      penal([loser], sober() ? null : cnt >= last.n ? '開錯了，喝！' : '吹牛被抓，喝！', 2200)));
   };
 }
 
 // ===================== 玩法：尾牙摸彩 =====================
 const POOLS = {
-  drink: { n: '🍺 喝酒', a: ['喝一口', '乾一杯', '和左邊的人交杯喝', '選一個人陪你喝', '喝半杯', '連喝兩口', '用左手喝一杯', '說一句祝酒詞再乾杯', '跟每個人碰一下杯'] },
-  sober: { n: '🥤 不喝酒', a: ['講一個糗事', '學三種動物叫', '跟服務生說「謝謝老闆」', '做 10 個深蹲', '用台語自我介紹', '喝一大杯水', '模仿老闆喊菜', '用娃娃音說話一輪', '跟每個人擊掌'] },
+  drink: { n: '🥤 喝飲料', a: ['喝一口', '用左手喝一口', '選一個人陪你喝一口', '閉眼喝一口', '說「好喝！」再喝一口', '說一句祝福再喝一口', '跟左邊的人一起喝一口', '用最優雅的姿勢喝一口', '學廣告明星喝一口'] },
+  sober: { n: '🎭 動作挑戰', a: ['講一個糗事', '學三種動物叫', '跟服務生說「謝謝老闆」', '做 10 個深蹲', '用台語自我介紹', '比一個最帥的姿勢', '模仿老闆喊菜', '用娃娃音說話一輪', '跟每個人擊掌'] },
   talent: { n: '🎤 才藝', a: ['唱一段副歌', '模仿在場一個人', '跳 10 秒舞', '講一個冷笑話', '用氣音唱生日快樂', '表演吃到超辣的樣子', '學一個明星說話', '表演 30 秒的默劇'] },
   treat: { n: '💸 請客', a: ['今晚結帳', '請大家一盤菜', '下次聚會你來約', '請大家一人一瓶飲料', '幫大家拍合照', '負責叫車', '請大家吃甜點', '幫大家添飯倒水'] },
   custom: { n: '✏️ 自訂', a: [] },
   mix: { n: '🎲 混合', a: [] },
 };
-const TASKS = ['今晚結帳', '去點一盤菜', '唱一首歌', '去拿飲料', '幫大家倒酒', '拍今天的合照'];
+const TASKS = ['今晚結帳', '去點一盤菜', '唱一首歌', '去拿飲料', '幫大家倒飲料', '拍今天的合照'];
 let lB = [];
 function poolItems(k) {
   if (k === 'custom') return (L.custom || []).filter(Boolean);
-  if (k === 'mix') return [...(sober() ? [] : POOLS.drink.a), ...POOLS.sober.a, ...POOLS.talent.a, ...POOLS.treat.a];
+  if (k === 'mix') return [...(sober() ? [] : POOLS.drink.a), ...POOLS.sober.a, ...POOLS.talent.a];   // 請客類不放進混合，避免突然抽到要付錢
   if (k === 'drink' && sober()) return POOLS.sober.a;
   return POOLS[k].a;
 }
-ENTER.lot = () => { lB = []; lotRid = null; if (!$('lTask').value) $('lTask').value = L.lot.task || '今晚結帳'; };
+ENTER.lot = () => { lB = []; lotRid = null; if (!$('lTask').value) $('lTask').value = L.lot.task || '唱一首歌'; };
 LEAVE.lot = () => lotStop();
 function lotUI() {
   const st = L.lot; if (st.pool === 'drink' && sober()) st.pool = 'mix';
@@ -1399,7 +1528,7 @@ RENDER.lot = () => {
 $('lGo').onclick = () => {
   ac(); const st = L.lot, a = active(); $('lErr').textContent = '';
   let person = null, item = '', task = '';
-  if (st.kind === 'a') { task = $('lTask').value.trim().slice(0, 24) || '今晚結帳'; person = pick1(a); }
+  if (st.kind === 'a') { task = $('lTask').value.trim().slice(0, 24) || '唱一首歌'; person = pick1(a); }
   if (st.kind === 'b') { if (!lB.length) { $('lErr').textContent = '先選誰要被罰'; SFX.wrong(); return; } person = lB[0]; }
   if (st.kind === 'c') person = pick1(a);
   if (st.kind !== 'a') { const items = poolItems(st.pool); if (!items.length) { $('lErr').textContent = '自訂的懲罰箱是空的，先打幾條'; SFX.wrong(); return; } item = pick1(items); }
@@ -1508,7 +1637,7 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('online', () => { if (online()) reconnect(); });
 window.addEventListener('pageshow', e => { if (e.persisted && online()) reconnect(); });
-if (L.age) { showOnly('s-home'); homeUI(); } else showOnly('s-age');
+showOnly('s-home'); homeUI();
 </script>
 <div class="tmg-privacy" style="font-size:11px;line-height:1.6;opacity:.7;text-align:center;margin:10px auto 0;max-width:520px">本站使用 Google Analytics 統計匿名瀏覽數據，不收集個人身分資料。排行榜只存你自己輸入的名字和成績。</div>
 </body>
