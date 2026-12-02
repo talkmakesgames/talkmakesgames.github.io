@@ -82,6 +82,9 @@ button{font-size:19px;font-weight:700;padding:14px 36px;border-radius:12px;borde
 #again{width:100%;max-width:380px;padding:12px 10px}
 .cta{margin-top:12px;font-size:14px;line-height:1.5;color:#bff;background:rgba(31,224,224,.08);border:1px solid rgba(31,224,224,.35);border-radius:10px;padding:8px 12px;width:100%;max-width:380px;box-sizing:border-box}
 #bYT{background:#ff0033;color:#fff;width:100%;max-width:380px;padding:12px 10px;font-size:16px}
+.dif{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
+.dif button{margin:0;padding:9px 13px;font-size:16px;background:rgba(0,0,0,.35);color:#fff;border:2px solid rgba(255,255,255,.35)}
+.dif button.on{background:#1fe0e0;color:#062022;border-color:#1fe0e0}
 .vsb{background:rgba(255,230,128,.12);border:2px solid #ffe680;color:#ffe680;border-radius:12px;padding:8px 14px;font-size:16px;font-weight:900;margin:0 0 6px}
 #toast{position:fixed;left:50%;bottom:18%;transform:translateX(-50%);background:rgba(0,0,0,.88);padding:8px 16px;border-radius:18px;font-size:14px;z-index:9;display:none}
 .vsx{font-size:44px;font-weight:900;font-style:italic;color:#fff;margin:6px 0;text-shadow:0 0 12px rgba(255,255,255,.5)}
@@ -117,6 +120,7 @@ button{font-size:19px;font-weight:700;padding:14px 36px;border-radius:12px;borde
     <div><span>3</span>把 <b style="color:#ff3b4a">母核</b> 消滅！</div>
   </div>
   <p class="sub">懶得動手？把下方「自動」打開，讓 AI 幫你打</p>
+  <div id="dif" class="dif"><button data-d="easy">🙂 簡單</button><button data-d="normal">😤 普通</button><button data-d="hard">🔥 困難</button></div>
   <p id="lv" class="sub"></p>
   <button id="go">開始</button>
   <button id="bLb" class="ghost" style="font-size:15px;padding:8px 22px;margin-top:12px">🏆 排行榜</button>
@@ -134,6 +138,7 @@ button{font-size:19px;font-weight:700;padding:14px 36px;border-radius:12px;borde
   <button id="bLine">分享到 LINE 挑戰朋友</button>
   <div class="shr"><button class="ghost" id="bCopy">複製挑戰連結</button><button class="ghost" id="bShare">分享圖片</button></div>
   <button id="again">再來一局</button>
+  <button class="ghost" id="bDiff" style="font-size:15px;padding:8px 22px">換難度</button>
   <div class="cta">這場戰爭的故事，在《零號廢域》裡。<br>開發中，留言 +1 搶先試玩</div>
   <button id="bYT">▶ 到 YouTube 留言 +1（@talkmakesgames）</button>
 </div>
@@ -160,10 +165,16 @@ button{font-size:19px;font-weight:700;padding:14px 36px;border-radius:12px;borde
       title: '最快完賽', bosses: [['勤薯', 29], ['花椰長', 32], ['小片', 36]] },
     comeback: { low: false, max: 8000, show: v => Math.round(v) + ' 分',   // 王者回歸：剩餘秒數×100＋洋芋片×50，只有搶回沙發才能上榜
       title: '搶回沙發最高分', bosses: [['勤薯', 2200], ['花椰長', 1700], ['小片', 1200]] },
-    // 方舟前線（11/30）：一支手機只有一格、只留最好成績（one）。v＝守住%×1000＋(999−秒數)；消滅初算 100%
+    // 方舟前線：一支手機只有一格、只留最好成績（one）；消滅初算 100%
+    // 12/2 起加難度：v＝1000＋難度(0簡單 1普通 2困難)×33229＋守住%×329＋(328−秒數)，最大 100686；比這個大的是 12/2 以前的舊算法（守住%×1000＋999−秒數）
     frontline: { low: false, one: true, max: 100999,
-      show: v => { const p = Math.floor(v / 1000), t = 999 - Math.round(v % 1000); return p >= 100 ? '消滅初・' + t + ' 秒' : p + '%・' + t + ' 秒'; },
-      title: '守住最多（一樣比秒數）', bosses: [['零', 100940], ['老兵', 75880], ['新兵', 55880]] },
+      show: v => {
+        let p, t, d;
+        if (v > 100686) { p = Math.floor(v / 1000); t = 999 - Math.round(v % 1000); d = '舊版'; }
+        else { const x = Math.round(v) - 1000, k = Math.floor(x / 33229), r = x % 33229; p = Math.floor(r / 329); t = 328 - r % 329; d = ['簡單', '普通', '困難'][k] || ''; }
+        return (p >= 100 ? '消滅初・' + t + ' 秒' : p + '%・' + t + ' 秒') + '・' + d;
+      },
+      title: '困難排最前，同難度比守住多少', bosses: [['零', 100626], ['老兵', 59112], ['新兵', 19303]] },
   };
 
   // 不雅字（比對時忽略大小寫和空白）
@@ -361,6 +372,14 @@ const CFG = {
   TAP_E: 0.6,            // 每按一下充能 +1.5 點（滿格 100 點）
   TAP_MAX: 0             // 不限制點擊次數
 };
+// ===== 難度（開局前自己選；2026-12-02 取代「第 1 局簡單、第 2 局起變難」）=====
+const DIFFS = {
+  easy:   { name: '簡單', wave: 0.06, rEnemy: 0.6, autoE: 0,   tip: '初比較弱；開「自動」不用點也有機會贏' },
+  normal: { name: '普通', wave: 0.10, rEnemy: 0.5, autoE: 0,   tip: '要狂點充能，看到預警開防火牆' },
+  hard:   { name: '困難', wave: 0.18, rEnemy: 0.5, autoE: 0,   tip: '同化浪潮很兇，要抓準防火牆時機' }
+};
+const DIFF_KEYS = ['easy', 'normal', 'hard'];
+let diff = 'easy'; try { const d = localStorage.getItem('afl-diff'); if (DIFFS[d]) diff = d; } catch (e) {}
 const N=0, P=1, R=2;
 const C=CFG.COLS, RW=CFG.ROWS, TOTAL=C*RW;
 let round=1; try{ round=parseInt(localStorage.getItem('afl-round'))||1; }catch(e){}
@@ -738,7 +757,7 @@ function update(dt){
   for(const e of embers){ e.t+=dt; e.x+=e.vx*dt; e.y+=e.vy*dt; } embers=embers.filter(e=>e.t<e.dur);
   for(const bm of beams) bm.t+=dt; beams=beams.filter(bm=>bm.t<bm.dur);
   if(fwT>0){ fwT-=dt; if(fwT<=0 && wave>0){ banner={text:'防火牆失效！', col:'#ff6a76', t:1.0}; blip(200,0.3,0.2,'sawtooth'); buzz(60); } if(Math.random()<0.6){ const i=(Math.random()*TOTAL)|0; if(grid[i]===P && adj(i,R)) bit((i%C+.5)*cs,(((i/C)|0)+.5)*cs,0,-cs*1.2,'170,205,255',0.5,cs*0.55); } }
-  for(const s of [P,R]){ if(stun[s]>0) stun[s]-=dt; energy[s]=Math.min(cap(s),energy[s]+dt); } // 兩邊自然充能完全一樣
+  for(const s of [P,R]){ if(stun[s]>0) stun[s]-=dt; energy[s]=Math.min(cap(s),energy[s]+dt*(s===P&&watch?1+DIFFS[diff].autoE:1)); } // 兩邊自然充能一樣；簡單模式開自動時，零會自己多充一點
   for(const [i,c] of [...caps]){
     if(grid[i]===c.side){caps.delete(i);continue;}
     if(!adj(i,c.side)){ caps.delete(i); if(!Q[c.side].includes(i))Q[c.side].push(i); continue; }
@@ -1091,12 +1110,13 @@ function end(result){
   document.getElementById('end').classList.remove('hidden');
   makeCard(result, p, t, Math.round(count(R)/TOTAL*100));
   if (window.TMGLB) { const lp = result==='annihilate' ? 100 : p, lt = Math.max(0, Math.min(999, t));
-    TMGLB.mount(document.getElementById('lb'), { game: 'frontline', v: lp >= 1 ? lp*1000 + (999-lt) : null, why: '守住不到 1%，不能上榜' }); }
+    // v＝1000＋難度×33229＋守住%×329＋(328−秒數)：困難排在普通前面、普通排在簡單前面（範圍 1000～100686，符合 Firestore 規則）
+    TMGLB.mount(document.getElementById('lb'), { game: 'frontline', v: lp >= 1 ? 1000 + DIFF_KEYS.indexOf(diff)*33229 + lp*329 + (328-Math.min(328,lt)) : null, why: '守住不到 1%，不能上榜' }); }
 }
 
 function begin(w){
   tutorial = round<=2; coachShown={}; coachT=0; document.getElementById('coach').classList.add('hidden');
-  CFG.WAVE_P = round<=1 ? 0.10 : 0.18; // 第一局初比較弱，讓新玩家先爽到
+  CFG.WAVE_P = DIFFS[diff].wave; CFG.R_ENEMY = DIFFS[diff].rEnemy; // 難度由開始畫面選
   watch=!!w; selSkill=null; if(typeof syncAutoT==='function') syncAutoT(); popups=[]; capTimes=[]; lastCapT=-9;
   reset(); resize();
   document.getElementById('start').classList.add('hidden');
@@ -1123,7 +1143,13 @@ function syncTg(){ sndBtn.textContent='音效：'+(sndOn?'開':'關'); sndBtn.cl
 sndBtn.onclick=()=>{ sndOn=!sndOn; try{localStorage.setItem('afl-snd',sndOn?'1':'0');}catch(e){} syncTg(); };
 vibBtn.onclick=()=>{ vibOn=!vibOn; try{localStorage.setItem('afl-vib',vibOn?'1':'0');}catch(e){} syncTg(); };
 syncTg();
-document.getElementById('lv').textContent='';
+function setDiff(d){ if(!DIFFS[d]) return; diff=d; try{localStorage.setItem('afl-diff',d);}catch(e){}
+  document.querySelectorAll('#dif button').forEach(b=>b.classList.toggle('on',b.dataset.d===d));
+  document.getElementById('lv').textContent=DIFFS[d].tip;
+  document.getElementById('bDiff').textContent='換難度（現在：'+DIFFS[d].name+'）'; }
+document.querySelectorAll('#dif button').forEach(b=>b.onclick=()=>setDiff(b.dataset.d));
+document.getElementById('bDiff').onclick=()=>{ document.getElementById('end').classList.add('hidden'); document.getElementById('start').classList.remove('hidden'); };
+setDiff(diff);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) lastTs=performance.now(); });
 reset(); resize(); draw(0);
 
@@ -1137,9 +1163,12 @@ const FACTION = {
 const QS = new URLSearchParams(location.search);
 const VS = QS.has('vs') ? Math.max(0, Math.min(100, parseInt(QS.get('vs')) || 0)) : null;
 const VSK = QS.has('k') ? Math.max(1, Math.min(9999, parseInt(QS.get('k')) || 0)) : null;
+const VSD = DIFFS[QS.get('d')] ? QS.get('d') : null;   // 對手玩的難度：打開連結就先選一樣的
+if (VSD) setDiff(VSD);
 if (VS !== null || VSK) {
   const b = document.getElementById('vsB'); b.classList.remove('hidden');
-  b.textContent = VSK ? `有人只用 ${VSK} 秒就消滅了「初」，你能更快嗎？` : `有人替零佔領了 ${VS}% 的廢域，你超過他再說`;
+  const dn = VSD ? `在${DIFFS[VSD].name}模式` : '';
+  b.textContent = VSK ? `有人${dn}只用 ${VSK} 秒就消滅了「初」，你能更快嗎？` : `有人${dn}替零佔領了 ${VS}% 的廢域，你超過他再說`;
 }
 let ME = null, cardLine = '', cardBlob = null;
 function pickOne(a){ return a[Math.floor(Math.random()*a.length)]; }
@@ -1164,7 +1193,7 @@ function compareText(){
   return `差 ${VS - ME.p}%！對手佔領 ${VS}%，再來一次？`;
 }
 function makeCard(result, p, t, r){
-  ME = { ann: result === 'annihilate', p, t, auto: watch };
+  ME = { ann: result === 'annihilate', p, t, auto: watch, d: diff };
   cardLine = lineFor(result, p, t, r);
   FACTION.report(result, p, t, watch);
   const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d');
@@ -1188,7 +1217,8 @@ function makeCard(result, p, t, r){
   g.fillStyle = '#bff'; g.font = '700 36px ' + F;
   g.fillText(`零 ${p}%　初 ${r}%`, rx, 640);
   g.fillText(`用時 ${t} 秒`, rx, 694);
-  if (watch) { g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '700 30px ' + F; g.fillText('（自動戰鬥）', rx, 750); }
+  g.fillStyle = diff === 'hard' ? '#ff8a6a' : diff === 'normal' ? '#ffe680' : '#9fe8a0'; g.font = '900 34px ' + F; g.fillText(DIFFS[diff].name + '模式', rx, 752);
+  if (watch) { g.fillStyle = 'rgba(255,255,255,.6)'; g.font = '700 30px ' + F; g.fillText('（自動戰鬥）', rx, 800); }
   // 一句話（太長分兩行）
   g.fillStyle = '#fff'; g.font = '900 44px ' + F;
   let lines = [cardLine];
@@ -1200,8 +1230,8 @@ function makeCard(result, p, t, r){
   c.toBlob(b => cardBlob = b, 'image/png');
   const cmp = document.getElementById('cmp'), ct = compareText(); cmp.textContent = ct; cmp.classList.toggle('hidden', !ct);
 }
-function shareUrl(){ const u = new URL(location.href); u.search = ''; u.hash = ''; u.searchParams.set('vs', ME.p); if (ME.ann) u.searchParams.set('k', ME.t); return u.toString(); }
-function shareText(){ return ME.ann ? `我用 ${ME.t} 秒消滅了母核「初」，你能更快嗎？👉` : `我替零佔領了 ${ME.p}% 的廢域，你超過我再說 👉`; }
+function shareUrl(){ const u = new URL(location.href); u.search = ''; u.hash = ''; u.searchParams.set('vs', ME.p); if (ME.ann) u.searchParams.set('k', ME.t); u.searchParams.set('d', ME.d); return u.toString(); }
+function shareText(){ const dn = DIFFS[ME.d].name; return ME.ann ? `我在${dn}模式用 ${ME.t} 秒消滅了母核「初」，你能更快嗎？👉` : `我在${dn}模式替零佔領了 ${ME.p}% 的廢域，你超過我再說 👉`; }
 function toast(m){ const el = document.getElementById('toast'); el.textContent = m; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 1800); }
 document.getElementById('bLine').onclick = () => window.open('https://line.me/R/share?text=' + encodeURIComponent(shareText() + '\n' + shareUrl()), '_blank');
 document.getElementById('bCopy').onclick = async () => { try { await navigator.clipboard.writeText(shareText() + '\n' + shareUrl()); toast('已複製挑戰連結'); } catch (e) { prompt('複製這個連結', shareUrl()); } };
