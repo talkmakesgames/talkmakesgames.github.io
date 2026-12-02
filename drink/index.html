@@ -8,6 +8,14 @@
 <meta name="theme-color" content="#1c0f0a">
 <title>乾啦！下一杯誰喝｜聚餐派對小遊戲</title>
 <meta name="description" content="聚餐用的派對小遊戲，喝飲料就能玩：開房間大家用自己的手機一起玩。吹牛骰子、燙手熱鍋、神準讀秒、轉瓶子、炸彈數字、懲罰卡、誰最可能、尾牙摸彩。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="乾啦！下一杯誰喝｜聚餐派對小遊戲">
+<meta property="og:description" content="聚餐不要再各滑各的手機！掃 QR 大家一起玩，輸的人喝一口飲料。免下載，打開就玩。">
+<meta property="og:image" content="https://talkmakesgames.github.io/drink/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://talkmakesgames.github.io/drink/">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--red:#c8141e;--red2:#8e0d14;--yel:#ffd21f;--cream:#fff3d6;--ink:#2a1209;--bg:#1c0f0a;--gold:#f7c948}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -55,6 +63,11 @@ button:disabled{opacity:.45}
 .room{width:100%;margin-top:12px;background:rgba(0,0,0,.35);border:2px dashed rgba(255,210,31,.5);border-radius:16px;padding:10px;text-align:center}
 .room .c{font-size:44px;font-weight:900;letter-spacing:10px;color:var(--yel);line-height:1.1}
 .room .h{font-size:14px;font-weight:800;opacity:.8}
+.qrrow{display:flex;gap:14px;align-items:center;justify-content:center;margin:6px 0 2px}
+.qrrow canvas{width:116px;height:116px;border-radius:8px;background:#fff;image-rendering:pixelated;cursor:pointer;flex:none}
+.qrrow .qi{display:flex;flex-direction:column;align-items:center;gap:6px}
+.qrrow .pill{font-size:14px;padding:7px 12px}
+#qrBig{width:min(76vw,330px);height:min(76vw,330px);image-rendering:pixelated;display:block;margin:4px auto}
 .ppl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .ppl button{font-size:16px;font-weight:900;padding:7px 12px;border-radius:999px;background:var(--cream);color:var(--ink)}
 .ppl button.away{background:rgba(255,255,255,.15);color:rgba(255,243,214,.55);text-decoration:line-through}
@@ -231,6 +244,7 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
 <body>
 
 <div id="s-home" class="scr"><div class="wrap">
+  <div style="align-self:flex-start;margin:2px 0 0"><a class="tmg-back" href="../index.html" style="display:inline-block;font:800 14px/1 -apple-system,'Microsoft JhengHei',sans-serif;color:#3a1e0f;background:#ffd84d;border:2px solid #3a1e0f;border-radius:999px;padding:7px 12px;text-decoration:none;">← 動嘴做遊戲</a></div>
   <div class="sign" style="margin-top:10px"><h1>乾啦！</h1><p>下一杯誰喝・聚餐派對遊戲</p></div>
   <button class="big" id="hResume">回到房間</button>
   <button class="big red" id="hHost">🏮 開房間<small>大家用自己的手機加入，最好玩</small></button>
@@ -391,6 +405,13 @@ textarea.inp{font-size:17px;min-height:130px;resize:vertical}
   <p class="note" id="setNote" style="color:var(--ink);font-size:14px"></p>
   <button class="big cream hidden" id="setHost" style="font-size:18px;padding:12px">👑 我來當房主</button>
   <button class="big red" id="setClose">好了</button>
+</div></div>
+
+<div id="o-qr" class="ov hidden"><div class="box" style="text-align:center">
+  <h2>掃這裡加入 🙋</h2><canvas id="qrBig" aria-label="加入房間的二維碼"></canvas>
+  <p style="margin:6px 0 0;font-weight:800">房號 <b id="qrCode" style="font-size:28px;letter-spacing:5px;color:var(--red)"></b></p>
+  <p style="margin:2px 0 12px;font-size:14px;opacity:.7">打開手機相機對準 QR，點跳出來的連結就上桌</p>
+  <button class="big red" id="qrOk">好了</button>
 </div></div>
 
 <div id="o-help" class="ov hidden"><div class="box">
@@ -680,6 +701,104 @@ function showKp(k) {
 $('kp').onclick = () => { if (Date.now() < kpLock) return; $('kp').classList.add('hidden'); SFX.tap(); };
 
 // ===================== 首頁 =====================
+// ===================== 二維碼（在手機裡自己產生，不經過外部網站）=====================
+// 位元組模式、錯誤更正 M、版本 1～6；寫法參考 QR Code 標準（ISO/IEC 18004）
+const QR = (() => {
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const mul = (a, b) => (a && b ? EXP[LOG[a] + LOG[b]] : 0);
+  const ECC = [0, 10, 16, 26, 18, 24, 16], BLK = [0, 1, 1, 1, 2, 2, 4];   // 錯誤更正 M：每塊更正碼數、塊數
+  const rawMods = v => { let r = (16 * v + 128) * v + 64; if (v >= 2) { const n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; } return r; };
+  const dataCw = v => Math.floor(rawMods(v) / 8) - ECC[v] * BLK[v];
+  function rsDiv(n) { const r = new Array(n).fill(0); r[n - 1] = 1; let root = 1; for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) { r[j] = mul(r[j], root); if (j + 1 < n) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+  function rsRem(data, div) { const r = new Array(div.length).fill(0); for (const b of data) { const f = b ^ r.shift(); r.push(0); div.forEach((c, i) => { r[i] ^= mul(c, f); }); } return r; }
+  function make(text, forceMask) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    let v = 1; while (v <= 6 && bytes.length + 2 > dataCw(v)) v++;
+    if (v > 6) throw new Error('qr too long');
+    const cap = dataCw(v) * 8, bits = [];
+    const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+    put(4, 4); put(bytes.length, 8); bytes.forEach(b => put(b, 8));
+    put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
+    for (let p = 0xec; bits.length < cap; p ^= 0xec ^ 0x11) put(p, 8);
+    const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+    // 分塊加上錯誤更正碼，再交錯排列
+    const nb = BLK[v], el = ECC[v], raw = Math.floor(rawMods(v) / 8), nShort = nb - raw % nb, sLen = Math.floor(raw / nb), div = rsDiv(el), blocks = [];
+    for (let i = 0, k = 0; i < nb; i++) { const d = data.slice(k, k + sLen - el + (i < nShort ? 0 : 1)); k += d.length; const e = rsRem(d, div); if (i < nShort) d.push(0); blocks.push(d.concat(e)); }
+    const cw = []; for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== sLen - el || j >= nShort) cw.push(b[i]); });
+    // 畫固定圖案
+    const size = v * 4 + 17, M = [], F = [];
+    for (let y = 0; y < size; y++) { M.push(new Array(size).fill(false)); F.push(new Array(size).fill(false)); }
+    const set = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
+    for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    for (const [cx, cy] of [[3, 3], [size - 4, 3], [3, size - 4]]) for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4); }
+    if (v >= 2) {
+      const n = Math.floor(v / 7) + 2, step = Math.ceil((v * 4 + 4) / (n * 2 - 2)) * 2, pos = [6];
+      for (let p = size - 7; pos.length < n; p -= step) pos.splice(1, 0, p);
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { if ((i === 0 && j === 0) || (i === 0 && j === n - 1) || (i === n - 1 && j === 0)) continue; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(pos[i] + dx, pos[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }
+    }
+    const fmt = mask => {
+      const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      const b = ((d << 10) | r) ^ 0x5412, g = i => ((b >>> i) & 1) === 1;
+      for (let i = 0; i <= 5; i++) set(8, i, g(i));
+      set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8));
+      for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
+      for (let i = 0; i < 8; i++) set(size - 1 - i, 8, g(i));
+      for (let i = 8; i < 15; i++) set(8, size - 15 + i, g(i));
+      set(8, size - 8, true);
+    };
+    fmt(0);
+    // 放資料（之字形）
+    for (let right = size - 1, i = 0; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
+        const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+        if (!F[y][x] && i < cw.length * 8) { M[y][x] = ((cw[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
+      }
+    }
+    const MASKS = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0,
+      (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0, (x, y) => (x * y) % 2 + (x * y) % 3 === 0,
+      (x, y) => ((x * y) % 2 + (x * y) % 3) % 2 === 0, (x, y) => ((x + y) % 2 + (x * y) % 3) % 2 === 0];
+    const apply = k => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && MASKS[k](x, y)) M[y][x] = !M[y][x]; };
+    const penalty = () => {   // 簡化版：連續同色、2×2 方塊、黑白比例
+      let s = 0, dark = 0;
+      for (let a = 0; a < size; a++) for (const row of [true, false]) {
+        let run = 1;
+        for (let b = 1; b <= size; b++) {
+          const same = b < size && (row ? M[a][b] === M[a][b - 1] : M[b][a] === M[b - 1][a]);
+          if (same) run++; else { if (run >= 5) s += run - 2; run = 1; }
+        }
+      }
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) { if (M[y][x]) dark++; if (x < size - 1 && y < size - 1 && M[y][x] === M[y][x + 1] && M[y][x] === M[y + 1][x] && M[y][x] === M[y + 1][x + 1]) s += 3; }
+      return s + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+    };
+    let best = forceMask;
+    if (best === undefined) {
+      let bp = Infinity;
+      for (let k = 0; k < 8; k++) { apply(k); fmt(k); const p = penalty(); if (p < bp) { bp = p; best = k; } apply(k); }
+    }
+    apply(best); fmt(best);
+    return { size, M, version: v, mask: best };
+  }
+  function draw(cv, text, px) {   // 畫在 canvas 上，四周留 4 格白邊
+    const q = make(text), n = q.size + 8, s = Math.max(1, Math.floor(px / n)), ctx = cv.getContext('2d');
+    cv.width = cv.height = n * s; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, n * s, n * s); ctx.fillStyle = '#000';
+    for (let y = 0; y < q.size; y++) for (let x = 0; x < q.size; x++) if (q.M[y][x]) ctx.fillRect((x + 4) * s, (y + 4) * s, s, s);
+    return q;
+  }
+  return { make, draw };
+})();
+
+const joinUrl = () => location.origin + location.pathname + '?room=' + CODE;
+function openQr() { SFX.tap(); QR.draw($('qrBig'), joinUrl(), 660); $('qrCode').textContent = CODE; $('o-qr').classList.remove('hidden'); }
+$('qrOk').onclick = () => { SFX.tap(); $('o-qr').classList.add('hidden'); };
+$('o-qr').onclick = e => { if (e.target.id === 'o-qr') $('o-qr').classList.add('hidden'); };
+async function shareJoin() {   // 手機：跳出分享選單（LINE 等）；電腦：複製連結
+  SFX.tap(); const url = joinUrl(), text = `來玩乾啦！房號 ${CODE}，點連結直接上桌 🥤`;
+  if (navigator.share) { try { await navigator.share({ title: '乾啦！下一杯誰喝', text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(text + String.fromCharCode(10) + url); toast('已複製連結，貼給朋友就好'); } catch (e) { prompt('複製這個連結傳給朋友', url); }
+}
 function homeUI() {
   const ok = L.last && Date.now() - L.last.t < ROOM_LIFE;
   $('hResume').classList.toggle('hidden', !ok);
@@ -745,10 +864,11 @@ RENDER.menu = () => {
   $('spinIcon').textContent = PTR_ICON[R.ptr] || '🔄';
   const chips = R.seats.map(u => `<button data-u="${u}" class="${R.p[u].away ? 'away' : ''} ${online() && u === ME ? 'me' : ''}">${R.p[u].away ? '🚽 ' : ''}${R.host === u && online() ? '👑 ' : ''}${esc(nm(u))}</button>`).join('');
   $('mRoom').innerHTML = online()
-    ? `<div class="h">房號（叫朋友按「加入房間」輸入）</div><div class="c">${esc(CODE)}</div><div class="ppl">${chips}</div><div class="h" style="margin-top:6px">${R.seats.length}／${MAXP} 人・點名字可以切換離席 🚽</div>`
+    ? `<div class="h">朋友打開手機相機掃 QR 就能加入</div><div class="qrrow"><canvas id="mQr" aria-label="加入房間的二維碼"></canvas><div class="qi"><div class="h">房號</div><div class="c">${esc(CODE)}</div><button class="pill" id="mShare">📤 傳連結</button></div></div><div class="ppl">${chips}</div><div class="h" style="margin-top:6px">${R.seats.length}／${MAXP} 人・點名字可以切換離席 🚽</div>`
     : `<div class="ppl">${chips}</div><div class="h" style="margin-top:6px">點名字可以切換離席 🚽・<a href="#" id="mEdit" style="color:var(--yel)">改人數／名字</a></div>`;
   $('mRoom').querySelectorAll('[data-u]').forEach(b => b.onclick = () => { SFX.tap(); toggleAway(b.dataset.u); });
   const me = $('mEdit'); if (me) me.onclick = e => { e.preventDefault(); goSetup(); };
+  const qc = $('mQr'); if (qc) { QR.draw(qc, joinUrl(), 348); qc.onclick = openQr; $('mShare').onclick = shareJoin; }
   document.querySelector('.tile.dicet').classList.toggle('lock', !online());
   $('diceD').textContent = online() ? '骰子藏在自己手機裡，喊「開！」抓吹牛' : '要「開房間」才能玩（骰子藏在各自的手機裡）';
   const dk = sober() ? '認罰' : '喝';
@@ -1639,6 +1759,14 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('online', () => { if (online()) reconnect(); });
 window.addEventListener('pageshow', e => { if (e.persisted && online()) reconnect(); });
 showOnly('s-home'); homeUI();
+(() => {   // 掃 QR 或點邀請連結進來：直接打開「加入房間」，房號已經填好
+  const m = location.search.match(/[?&]room=(\d{4})(?!\d)/); if (!m) return;
+  const rest = location.search.replace(/[?&]room=\d{4}/, '').replace(/^&/, '?');
+  try { history.replaceState(null, '', location.pathname + rest + location.hash); } catch (e) {}
+  if (L.last && L.last.code === m[1] && Date.now() - L.last.t < ROOM_LIFE) return;   // 本來就在這間：首頁有「回到房間」
+  $('joName').value = L.name || ''; $('joCode').value = m[1]; $('joErr').textContent = ''; showOnly('s-join');
+  toast('房號已經填好，打名字按「上桌！」');
+})();
 </script>
 </body>
 </html>
