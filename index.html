@@ -114,6 +114,20 @@ a.card:hover{transform:translate(-2px,-2px)}
 .req h3{margin:0 0 6px;font-size:26px}
 .req p{margin:0 0 14px;line-height:1.6}
 footer{margin-top:50px;border-top:3px solid var(--brown);padding:24px 0 34px;text-align:center;font-size:13px;color:var(--tan);line-height:1.9}
+/* 2026-12-03 我的最愛、最近玩過、分類篩選 */
+.card{position:relative}
+.fav{position:absolute;top:8px;right:8px;z-index:2;width:42px;height:42px;border-radius:50%;border:3px solid var(--brown);background:#fff;font-size:22px;line-height:36px;text-align:center;cursor:pointer;box-shadow:0 3px 0 var(--brown);color:var(--tan);user-select:none}
+.fav.on{background:var(--yellow);color:var(--brown)}
+.flt{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.flt button{flex:none;font-family:inherit;font-weight:800;font-size:15px;line-height:1;padding:10px 14px;border-radius:999px;border:2px solid var(--brown);background:#fff;color:var(--brown);cursor:pointer}
+.flt button.on{background:var(--brown);color:var(--cream)}
+#mine h2{font-size:22px;margin:0 0 10px}
+#mineFav{margin-bottom:18px}
+.mrow{display:flex;gap:12px;overflow-x:auto;padding:2px 6px 10px 2px;-webkit-overflow-scrolling:touch}
+.mini{flex:none;width:150px;border:3px solid var(--brown);border-radius:16px;overflow:hidden;background:#fff;text-decoration:none;box-shadow:3px 3px 0 var(--brown)}
+.mini .mt{height:84px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:3px solid var(--brown)}
+.mini .mt img{max-width:100%;max-height:100%;object-fit:contain}
+.mini b{display:block;font-size:14px;line-height:1.3;padding:8px 9px}
 @media (max-width:760px){
   .hero .wrap{grid-template-columns:1fr;padding-top:22px}
   .hero h1{font-size:40px}
@@ -164,6 +178,10 @@ footer{margin-top:50px;border-top:3px solid var(--brown);padding:24px 0 34px;tex
 </section>
 
 <main class="wrap">
+  <section id="mine" style="display:none;padding-top:26px">
+    <div id="mineFav" style="display:none"><h2>⭐ 我的最愛</h2><div class="mrow"></div></div>
+    <div id="mineRecent" style="display:none"><h2>🕘 最近玩過</h2><div class="mrow"></div></div>
+  </section>
   <section id="games">
     <h2>推薦遊戲</h2>
     <p class="sub">兩個 AI 搶地盤，打開就玩</p>
@@ -179,21 +197,23 @@ footer{margin-top:50px;border-top:3px solid var(--brown);padding:24px 0 34px;tex
     </div>
 
     <h2 style="margin-top:40px">所有遊戲</h2>
-    <p class="sub">點了就能玩，手機電腦都可以</p>
-    <div class="grid">
-      <a class="card" href="drink/index.html">
+    <p class="sub">點了就能玩，手機電腦都可以。按 ☆ 加入我的最愛</p>
+    <div class="flt" id="flt"><button class="on" data-f="">全部</button><button data-f="fav">⭐ 我的最愛</button><button data-f="聚餐">🍻 聚餐多人</button><button data-f="單人">🙋 一個人玩</button><button data-f="對戰">⚔️ 對戰</button><button data-f="動作">🏃 動作</button></div>
+    <p class="sub" id="fltEmpty" style="display:none">還沒有最愛的遊戲，按卡片右上角的 ☆ 就能加入。</p>
+    <div class="grid" id="allGrid">
+      <a class="card" href="drink/index.html" data-tags="聚餐 多人">
         <div class="th" style="background:#8e0d14"><img src="drink/og.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
         <div class="tx"><b>乾啦！下一杯誰喝</b><span class="chip">最新</span><p>聚餐不要再各滑各的手機！掃 QR 大家一起玩，輸的人喝一口飲料。</p><span class="go">開始玩 →</span></div></a>
-      <a class="card" href="frontline/index.html">
+      <a class="card" href="frontline/index.html" data-tags="單人 對戰">
         <div class="th" style="background:#0b0e12"><img src="frontline/og.png" alt="" style="width:100%;height:100%;object-fit:cover"></div>
         <div class="tx"><b>方舟前線：零 vs 初</b><span class="chip">AI 對戰</span><p>兩個 AI 搶地盤！幫零擋下同化浪潮，攻進母核消滅「初」。</p><span class="go">開始玩 →</span></div></a>
-      <a class="card" href="comeback/index.html">
+      <a class="card" href="comeback/index.html" data-tags="單人 動作">
         <div class="th" style="background:linear-gradient(180deg,#ffe08a 50%,#e2654f 50%)"><img data-a="shu_thumb" alt=""></div>
         <div class="tx"><b>薯懶：王者回歸</b><span class="chip">時事</span><p>沙發被沒收 11 天，薯懶要親自搶回來！30 秒內躲開蔬菜衝上沙發。</p><span class="go">開始玩 →</span></div></a>
-      <a class="card" href="sports/index.html">
+      <a class="card" href="sports/index.html" data-tags="單人 動作">
         <div class="th" style="background:linear-gradient(180deg,#bfe3ff 50%,#8fd16a 50%)"><img data-a="shu_smug" alt=""></div>
         <div class="tx"><b>薯懶懶人運動會</b><span class="chip">第一季</span><p>沙發相撲、大胃王、沙發賽車，3 項一進來就能玩。</p><span class="go">開始玩 →</span></div></a>
-      <a class="card" href="sumo/index.html">
+      <a class="card" href="sumo/index.html" data-tags="單人 對戰">
         <div class="th" style="background:#1d2129"><img data-a="robot" alt=""></div>
         <div class="tx"><b>機器人相撲</b><span class="chip">第一款</span><p>頻道的起點：調整屬性，看兩台 AI 機器人互推。</p><span class="go">開始玩 →</span></div></a>
     </div>
@@ -256,6 +276,38 @@ document.querySelectorAll('img[data-a]').forEach(el=>{el.src=A[el.dataset.a];});
   po.src=dir+'hero.jpg'; v.poster=dir+'hero.jpg'; document.getElementById('hgSrc').src=dir+'hero.mp4';
   v.addEventListener('error',()=>{v.style.display='none';},true); v.querySelector('source').addEventListener('error',()=>{v.style.display='none';});
   v.load(); const pl=v.play(); if(pl&&pl.catch) pl.catch(()=>{});
+})();
+(function(){   // 2026-12-03 我的最愛（☆）、最近玩過、分類篩選；只存在這支手機的瀏覽器裡
+  function get(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
+  function set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  const cards=[...document.querySelectorAll('#allGrid .card')], dirOf=c=>c.getAttribute('href').split('/')[0];
+  const byDir={}; cards.forEach(c=>byDir[dirOf(c)]=c);
+  let fav=get('tmg-fav').filter(d=>byDir[d]), cur='';
+  function mini(d){const c=byDir[d], th=c.querySelector('.th'), a=document.createElement('a');
+    a.className='mini'; a.href=c.getAttribute('href');
+    a.innerHTML='<div class="mt"></div><b></b>'; const mt=a.querySelector('.mt'); mt.style.cssText=th.getAttribute('style')||'';
+    const im=th.querySelector('img'); if(im){const i=document.createElement('img'); i.src=im.src; i.alt=''; if(im.getAttribute('style')) i.style.cssText=im.getAttribute('style'); mt.appendChild(i);}
+    a.querySelector('b').textContent=c.querySelector('.tx b').textContent; return a;}
+  function row(id,list){const box=document.getElementById(id), r=box.querySelector('.mrow'); r.innerHTML=''; list.forEach(d=>r.appendChild(mini(d))); box.style.display=list.length?'':'none'; return list.length;}
+  function render(){
+    const recent=get('tmg-recent').filter(d=>byDir[d]).slice(0,6);
+    const n=row('mineFav',fav)+row('mineRecent',recent);
+    document.getElementById('mine').style.display=n?'':'none';
+    cards.forEach(c=>{const on=fav.includes(dirOf(c)), s=c.querySelector('.fav'); s.classList.toggle('on',on); s.textContent=on?'★':'☆'; s.setAttribute('aria-label',on?'從我的最愛移除':'加入我的最愛');});
+    filter(cur);
+  }
+  function filter(f){cur=f; let shown=0;
+    cards.forEach(c=>{const ok=!f||(f==='fav'?fav.includes(dirOf(c)):(c.dataset.tags||'').split(' ').includes(f)); c.style.display=ok?'':'none'; if(ok)shown++;});
+    document.getElementById('fltEmpty').style.display=(f==='fav'&&!shown)?'':'none';
+    document.querySelectorAll('#flt button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));}
+  cards.forEach(c=>{const s=document.createElement('span'); s.className='fav'; s.setAttribute('role','button'); s.tabIndex=0;
+    s.addEventListener('click',e=>{e.preventDefault(); e.stopPropagation(); const d=dirOf(c);
+      fav=fav.includes(d)?fav.filter(x=>x!==d):[d,...fav]; set('tmg-fav',fav); render();
+      try{window.tmgTrack&&tmgTrack('fav_toggle',{game:d,on:fav.includes(d)})}catch(e){}});
+    c.appendChild(s);});
+  document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) filter(b.dataset.f);});
+  window.addEventListener('pageshow',render);   // 從遊戲按「返回」回來時更新「最近玩過」
+  render();
 })();
 </script>
 <script>/*TMG-HOME-SND*/window.sfx={on:(function(){try{return localStorage.getItem('tmg-sound')!=='off';}catch(e){return true;}})(),toggle(){this.on=!this.on;try{localStorage.setItem('tmg-sound',this.on?'on':'off');}catch(e){}return this.on;}};document.addEventListener('pointerdown',()=>sfx.init());
